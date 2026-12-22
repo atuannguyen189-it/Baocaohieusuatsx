@@ -330,6 +330,7 @@ body[data-theme="light"] .tl b.bad{color:var(--bad)}
   </form>
   <button id="syncOpen" class="b" hidden>Mở báo cáo chung</button>
   <button id="showLatest" class="b" hidden>Xem ngày mới nhất</button>
+  <button id="excelRows" class="b" hidden>Xem dữ liệu Excel</button>
   <button id="syncLocal" class="b g" hidden>Dữ liệu trên máy</button>
   <button id="syncLock" class="b g" hidden>Quên mã</button>
 </div>
@@ -945,7 +946,18 @@ all();
   let lastCheck = 0;
   let activeCode = '';
 
-  const localDate = db.length ? latest().split('-').reverse().join('/') : '';
+  const excelRows = $('excelRows');
+  const startInExcel = new URLSearchParams(location.search).get('view') === 'excel';
+
+  function showExcelRows() {
+    if (!latestDay) return;
+    $('f1').value = $('f2').value = latestDay;
+    $('q').value = $('fsh').value = '';
+    $('hv').value = 'x';
+    tab('hs');
+    renderH();
+  }
+  excelRows.onclick = showExcelRows;
 
   function showLatestDay() {
     KP = 'Day';
@@ -984,6 +996,10 @@ all();
   function display(report) {
     const first = !shownVersion;
     const newerDay = report.latest > latestDay;
+    const followExcel = first ? startInExcel :
+      $('hs').classList.contains('on') && $('hv').value === 'x' &&
+      $('f1').value === latestDay && $('f2').value === latestDay &&
+      !$('q').value && !$('fsh').value;
     document.body.classList.remove('awaiting-report');
     document.body.classList.add('shared');
     db = report.rows;
@@ -997,8 +1013,13 @@ all();
     }
     latestDay = report.latest;
     shownVersion = report.updated;
-    $('showLatest').textContent = 'Xem ngày mới nhất · ' + report.latest.slice(5).split('-').reverse().join('/');
-    status.textContent = 'Báo cáo chung · Dữ liệu đến ' + report.latest.split('-').reverse().join('/') +
+    const dateLabel = latestDay.slice(5).split('-').reverse().join('/');
+    const count = db.filter(row => row.date === latestDay).length;
+    $('showLatest').textContent = 'Dashboard · ' + dateLabel;
+    excelRows.textContent = 'Xem ' + count + ' dòng Excel ngày ' + dateLabel;
+    excelRows.hidden = false;
+    if (followExcel) showExcelRows();
+    status.textContent = 'Báo cáo chung · Excel FRONT đến ' + report.latest.split('-').reverse().join('/') +
       ' · Cập nhật ' + new Date(report.updated).toLocaleString('vi-VN', {timeZone:'Asia/Ho_Chi_Minh', dateStyle:'short',timeStyle:'short'});
     open.hidden = form.hidden = true;
     local.hidden = lock.hidden = $('showLatest').hidden = false;
@@ -1092,7 +1113,7 @@ all();
   if (!useLocal) {
     document.body.classList.add('awaiting-report');
     local.hidden = false;
-    local.textContent = localDate ? 'Dữ liệu trên máy · ' + localDate : 'Nhập dữ liệu trên máy';
+    local.textContent = 'Bản riêng trên máy';
     if (code) {
       if ($('in').classList.contains('on')) tab('dk');
       refresh(code);
