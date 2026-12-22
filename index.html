@@ -689,9 +689,9 @@ function render(){
 let ACT=new Set(),RL=new Set(),RM=new Set();
 function dash(){$("emp").style.display=db.length?"none":"flex";const mx=SEL.auto?(db.map(r=>r.date).sort().pop()||""):dayRef(),sn=mx?add(mx,-5):"";ACT=new Set(db.filter(r=>r.date>=sn&&r.date<=mx).map(r=>r.line+"|"+r.model));const s30=mx?add(mx,-30):"",r30=db.filter(r=>r.date>=s30&&r.date<=mx);RL=new Set(r30.map(r=>r.line));RM=new Set(r30.map(r=>r.model));dash0();dash2()}
 function dash2(){
- const sh=$("ss").value,ln=$("sl").value,md=$("so").value,y=+$("sy").value,mo=+$("sm").value;
- const rows=db.filter(r=>(!ln||r.line==ln)&&(!md||r.model==md)&&(ln||md||ACT.has(r.line+"|"+r.model))),inY=rows.filter(r=>+r.date.slice(0,4)==y&&(!mo||+r.date.slice(5,7)==mo));
- const ref=(inY.length?inY:rows).map(r=>r.date).sort().pop()||S(new Date()),P=periods(ref);
+ const sh=$("ss").value,ln=$("sl").value,md=$("so").value;
+ const rows=db.filter(r=>(!ln||r.line==ln)&&(!md||r.model==md)&&(ln||md||ACT.has(r.line+"|"+r.model)));
+ const P=periods(curRef());
  const AA=P.map(p=>agg(rows.filter(r=>r.shift=="A"&&p.t(r)))),CC=P.map(p=>agg(rows.filter(r=>r.shift=="C"&&p.t(r))));
  [["c1","t1","Month","UPH & HS ST BY MONTH"],["c5","t5","Week","UPH & HS ST BY WEEK"],["c6","t6","Day","UPH & HS ST BY DAY"]].forEach(([cv,tb,g,tt])=>{const ix=P.map((p,i)=>p.g==g?i:-1).filter(i=>i>=0),Q=ix.map(i=>P[i]),a=ix.map(i=>AA[i]),c=ix.map(i=>CC[i]);
   pchart(cv,Q,a,c,TC,GC2,tr(tt));
@@ -790,7 +790,18 @@ const SP=[["y","Year",2000,2100],["m","Month",1,12],["w","Week",1,53],["d","Day"
 const selHTML=()=>'<span class="selp"><b>SELECT PERIOD</b>'+SP.map(([k,t,a,b])=>`<span class="spn sp-${k}"><small>${t}</small><span class="rw"><span class="sb"><button type="button" data-k="${k}" data-s="1">▲</button><button type="button" data-k="${k}" data-s="-1">▼</button></span><input type="number" data-k="${k}" min="${a}" max="${b}"></span></span>`).join("")+'<button type="button" class="b g" data-k="auto">Latest</button></span>';
 const syncInputs=()=>{document.querySelectorAll(".selp input").forEach(i=>i.value=SEL[i.dataset.k]);const sy=$("sy");if([...sy.options].some(o=>o.value==SEL.y))sy.value=SEL.y;$("sm").value=SEL.m;$("sw").value=SEL.w};
 function applySel(){if(SEL.auto)selFromDate(curRef());syncInputs();if(!SEL.auto){const sy=$("sy");if([...sy.options].some(o=>o.value==SEL.y))sy.value=SEL.y;$("sm").value=SEL.m}dash();render()}
-function setK(k,v){if(SEL.auto)selFromDate(curRef());SEL.auto=false;const s=SP.find(x=>x[0]==k);SEL[k]=Math.max(s[2],Math.min(s[3],v));applySel()}
+function setK(k,v){
+ if(SEL.auto)selFromDate(curRef());
+ SEL.auto=false;
+ const s=SP.find(x=>x[0]==k);
+ SEL[k]=Math.max(s[2],Math.min(s[3],v));
+ if(k!=="w"){
+   const date=dayRef();
+   selFromDate(date);
+   $("ref").value=date;
+ }
+ applySel();
+}
 document.addEventListener("click",e=>{const t=e.target.closest("button[data-k]");if(!t)return;
  document.querySelectorAll(".selp button[data-k]").forEach(b=>b.classList.remove("tap"));t.classList.add("tap");setTimeout(()=>t.classList.remove("tap"),700);
  const k=t.dataset.k;if(k=="auto"){$("ref").value=latest();SEL.auto=true;applySel()}else setK(k,SEL[k]+(+t.dataset.s))});
@@ -820,7 +831,16 @@ Chart.register(D3P);
 let KP="Month",UI0=null;const KN={Year:"Year",Month:"Month",Week:"Week",Day:"Day"},UIK="uph_f2_ui";
 const uiGet=()=>{const g=id=>$(id)?$(id).value:"",o={tab:document.querySelector(".tab.on").id,SEL:{...SEL},KP};["ref","rm","sy","sm","ss","sl","so","hv","q","f1","f2","fsh","m1","m2"].forEach(k=>o[k]=g(k));return o};
 const uiSave=()=>{try{localStorage.setItem(UIK,JSON.stringify(uiGet()));return true}catch(e){return false}};
-(function(){let s=null;try{s=JSON.parse(localStorage.getItem(UIK)||"null")}catch(e){}if(!s)return;UI0=s;if(s.SEL)Object.assign(SEL,s.SEL);if(s.KP)KP=s.KP;["ref","hv","q","f1","f2","fsh","m1","m2"].forEach(k=>{if(s[k]!=null&&$(k))$(k).value=s[k]})})();
+(function(){
+ if(new URLSearchParams(location.search).get("local")!=="1")return;
+ let s=null;
+ try{s=JSON.parse(localStorage.getItem(UIK)||"null")}catch(e){}
+ if(!s)return;
+ UI0=s;
+ if(s.SEL)Object.assign(SEL,s.SEL);
+ if(s.KP)KP=s.KP;
+ ["ref","hv","q","f1","f2","fsh","m1","m2"].forEach(k=>{if(s[k]!=null&&$(k))$(k).value=s[k]});
+})();
 function uiRestore(){const s=UI0;if(!s)return;["rm","sy","sm","ss","sl","so"].forEach(k=>{const el=$(k);if(el&&s[k]!=null&&[...el.options].some(o=>o.value==s[k]))el.value=s[k]});syncInputs();all();if(s.tab&&$(s.tab))tab(s.tab)}
 document.addEventListener("click",e=>{const k=e.target.closest("[data-kp]");if(k){KP=k.dataset.kp;dash();return}const c=e.target.closest("[data-ca]");if(c){$("ss").value=c.dataset.ca;dash()}});
 $("sw").innerHTML=[...Array(53)].map((_,i)=>`<option value="${i+1}">Week ${i+1}</option>`).join("");
@@ -921,6 +941,7 @@ all();
   const useLocal = new URLSearchParams(location.search).get('local') === '1';
   let busy = false;
   let shownVersion = '';
+  let latestDay = '';
   let lastCheck = 0;
   let activeCode = '';
 
@@ -932,7 +953,7 @@ all();
     $('ref').value = latest();
     selFromDate($('ref').value);
     for (const field of ['rm','ss','sl','so','q','f1','f2','fsh','m1','m2']) $(field).value = '';
-    tab('dk');
+    if (!$('dk').classList.contains('on')) tab('dk');
     all();
   }
 
@@ -962,19 +983,21 @@ all();
 
   function display(report) {
     const first = !shownVersion;
-    const follow = SEL.auto;
+    const newerDay = report.latest > latestDay;
     document.body.classList.remove('awaiting-report');
     document.body.classList.add('shared');
     db = report.rows;
-    if (first) showLatestDay();
+    if (first || (newerDay && $('dk').classList.contains('on'))) showLatestDay();
     else {
-      if (follow) {
+      if (SEL.auto && newerDay) {
         $('ref').value = report.latest;
         selFromDate(report.latest);
       }
       all();
     }
+    latestDay = report.latest;
     shownVersion = report.updated;
+    $('showLatest').textContent = 'Xem ngày mới nhất · ' + report.latest.slice(5).split('-').reverse().join('/');
     status.textContent = 'Báo cáo chung · Dữ liệu đến ' + report.latest.split('-').reverse().join('/') +
       ' · Cập nhật ' + new Date(report.updated).toLocaleString('vi-VN', {timeZone:'Asia/Ho_Chi_Minh', dateStyle:'short',timeStyle:'short'});
     open.hidden = form.hidden = true;
@@ -996,7 +1019,7 @@ all();
     if (!shownVersion) status.textContent = 'Đang tải báo cáo chung…';
     try {
       const url = new URL('front-report.json', location.href);
-      url.searchParams.set('v', Math.floor(Date.now()/300000));
+      url.searchParams.set('v', String(Date.now()));
       const response = await fetch(url, {cache:'no-store', signal:AbortSignal.timeout(30000)});
       if (!response.ok) throw new Error('fetch');
       const report = await decodeReport(await response.json(), code);
@@ -1032,10 +1055,16 @@ all();
     location.replace(location.pathname);
   };
   open.onclick = () => location.assign(location.pathname);
-  $('showLatest').onclick = () => {
+  function returnToLatest() {
+    if (!shownVersion) return;
     showLatestDay();
     refresh(activeCode);
-  };
+  }
+  $('showLatest').onclick = returnToLatest;
+  document.querySelector('nav [data-t="dk"]').addEventListener('click', returnToLatest);
+  window.addEventListener('pageshow', event => {
+    if (event.persisted && $('dk').classList.contains('on')) returnToLatest();
+  });
   form.onsubmit = event => {
     event.preventDefault();
     refresh($('accessCode').value.trim());
@@ -1049,7 +1078,11 @@ all();
   function checkForUpdates() {
     if (activeCode && !document.hidden && Date.now() - lastCheck >= 60000) refresh(activeCode);
   }
-  document.addEventListener('visibilitychange', checkForUpdates);
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && $('dk').classList.contains('on') && latestDay && dayRef() !== latestDay) {
+      returnToLatest();
+    } else checkForUpdates();
+  });
   window.addEventListener('online', () => { if (activeCode) refresh(activeCode); });
   window.addEventListener('storage', event => {
     if (event.key === keyName && !event.newValue && activeCode) location.reload();
