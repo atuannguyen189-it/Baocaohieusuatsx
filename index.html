@@ -303,7 +303,11 @@ body[data-theme="light"] .tl b.bad{color:var(--bad)}
   }
   #frontSync [hidden], #frontSync[hidden], body.shared nav [data-t="in"],
   body.shared #ht button, body.shared #svb, body.shared #db .bar:first-child,
-  body.shared #db p, body.shared #emp, body.awaiting-report #dk {display:none!important}
+  body.shared #db p, body.shared #emp, body.awaiting-report main .tab,
+  body.awaiting-report #cnt, body.awaiting-report #svb, body.awaiting-report .side {display:none!important}
+  body.awaiting-report .content {margin-left:0;width:100%;max-width:100%;grid-column:1/-1}
+  body.awaiting-report #frontSync h2 {margin:0;font-size:21px}
+  body:not(.awaiting-report) #frontSync h2 {display:none}
   #frontSync form {display:flex; flex-wrap:wrap; align-items:center; gap:8px}
   #frontSync input[type=password] {width:min(250px,65vw)}
   #syncStatus {flex:1 1 230px; font-size:13px}
@@ -317,13 +321,15 @@ body[data-theme="light"] .tl b.bad{color:var(--bad)}
   #frontSync input[type=file] {display:none}
 </style>
 <div id="frontSync">
+  <h2>Báo cáo chung FRONT</h2>
   <span id="syncStatus" role="status">Báo cáo chung</span>
   <form id="unlockForm" hidden>
     <input id="accessCode" type="password" autocomplete="off" aria-label="Mã truy cập FRONT" placeholder="Mã truy cập FRONT">
     <button class="b" type="submit">Mở báo cáo</button>
     <label class="b g">Chọn tệp mã<input id="accessFile" type="file" accept=".txt" hidden></label>
   </form>
-  <button id="syncOpen" class="b g" hidden>Mở báo cáo chung</button>
+  <button id="syncOpen" class="b" hidden>Mở báo cáo chung</button>
+  <button id="showLatest" class="b" hidden>Xem ngày mới nhất</button>
   <button id="syncLocal" class="b g" hidden>Dữ liệu trên máy</button>
   <button id="syncLock" class="b g" hidden>Quên mã</button>
 </div>
@@ -787,7 +793,7 @@ function applySel(){if(SEL.auto)selFromDate(curRef());syncInputs();if(!SEL.auto)
 function setK(k,v){if(SEL.auto)selFromDate(curRef());SEL.auto=false;const s=SP.find(x=>x[0]==k);SEL[k]=Math.max(s[2],Math.min(s[3],v));applySel()}
 document.addEventListener("click",e=>{const t=e.target.closest("button[data-k]");if(!t)return;
  document.querySelectorAll(".selp button[data-k]").forEach(b=>b.classList.remove("tap"));t.classList.add("tap");setTimeout(()=>t.classList.remove("tap"),700);
- const k=t.dataset.k;if(k=="auto"){SEL.auto=true;applySel()}else setK(k,SEL[k]+(+t.dataset.s))});
+ const k=t.dataset.k;if(k=="auto"){$("ref").value=latest();SEL.auto=true;applySel()}else setK(k,SEL[k]+(+t.dataset.s))});
 document.addEventListener("change",e=>{const t=e.target;if(t.tagName=="INPUT"&&t.dataset.k)setK(t.dataset.k,+t.value||SEL[t.dataset.k])});
 $("ref").addEventListener("input",()=>{SEL.auto=true;applySel()});
 document.querySelectorAll(".selhost").forEach(h=>h.innerHTML=selHTML());
@@ -830,7 +836,7 @@ $("cl").onclick=clr;
 window.ed=id=>{const r=db.find(x=>x.id==id);edit=id;$("ft").textContent="Edit Record";$("fd").value=r.date;$("fs").value=r.shift;$("fl").value=r.line;$("fm").value=r.model;$("fq").value=r.qty;$("fw").value=r.wt;$("fn").value=r.ql;$("fu").value=r.st;$("fo").value=r.note||"";tab("in")};
 window.del=id=>{if(confirm("Delete this record?")){db=db.filter(x=>x.id!=id);save();all()}};
 ["fd","fs","fl","fm","fq","fw","fn","fu"].forEach(i=>$(i).oninput=prev);
-["q","f1","f2","fsh"].forEach(i=>$(i).oninput=renderH);$("ref").oninput=render;["sy","sm","ss","sl","so"].forEach(i=>$(i).onchange=dash);$("rs0").onclick=()=>{["ss","sl","so"].forEach(i=>$(i).value="");SEL.auto=true;applySel()};
+["q","f1","f2","fsh"].forEach(i=>$(i).oninput=renderH);$("ref").oninput=render;["sy","sm","ss","sl","so"].forEach(i=>$(i).onchange=dash);$("rs0").onclick=()=>{["ss","sl","so"].forEach(i=>$(i).value="");$("ref").value=latest();SEL.auto=true;applySel()};
 function tab(t){document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x.id==t));document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.t==t));if(t=="rp")render();if(t=="dk")dash()}
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>tab(b.dataset.t));
 async function saveFile(name,data){if(!dl){await dlBlob(name,new Blob([data]));return toast("File downloaded")}try{await dl.save({filename:name,data});toast("File saved")}catch(e){if(e.code!="declined")toast("Unable to download: "+(e.message||e.code))}}
@@ -918,12 +924,17 @@ all();
   let lastCheck = 0;
   let activeCode = '';
 
-  function showWelcome() {
-    const waiting = !useLocal && !db.length && $('dk').classList.contains('on');
-    document.body.classList.toggle('awaiting-report', waiting);
-    local.hidden = !shownVersion && !waiting;
+  const localDate = db.length ? latest().split('-').reverse().join('/') : '';
+
+  function showLatestDay() {
+    KP = 'Day';
+    SEL.auto = true;
+    $('ref').value = latest();
+    selFromDate($('ref').value);
+    for (const field of ['rm','ss','sl','so','q','f1','f2','fsh','m1','m2']) $(field).value = '';
+    tab('dk');
+    all();
   }
-  document.querySelector('nav').addEventListener('click', showWelcome);
 
   function storedCode() {
     try { return localStorage.getItem(keyName) || ''; }
@@ -951,26 +962,23 @@ all();
 
   function display(report) {
     const first = !shownVersion;
-    const follow = first || SEL.auto;
+    const follow = SEL.auto;
     document.body.classList.remove('awaiting-report');
     document.body.classList.add('shared');
     db = report.rows;
-    if (first) {
-      KP = 'Day';
-      for (const field of ['rm','ss','sl','so','q','f1','f2','fsh','m1','m2']) $(field).value = '';
-      tab('dk');
+    if (first) showLatestDay();
+    else {
+      if (follow) {
+        $('ref').value = report.latest;
+        selFromDate(report.latest);
+      }
+      all();
     }
-    if (follow) {
-      SEL.auto = true;
-      $('ref').value = report.latest;
-      selFromDate(report.latest);
-    }
-    all();
     shownVersion = report.updated;
-    status.textContent = 'Báo cáo chung · ' + report.latest.split('-').reverse().join('/') +
+    status.textContent = 'Báo cáo chung · Dữ liệu đến ' + report.latest.split('-').reverse().join('/') +
       ' · Cập nhật ' + new Date(report.updated).toLocaleString('vi-VN', {timeZone:'Asia/Ho_Chi_Minh', dateStyle:'short',timeStyle:'short'});
     open.hidden = form.hidden = true;
-    local.hidden = lock.hidden = false;
+    local.hidden = lock.hidden = $('showLatest').hidden = false;
   }
 
   async function refresh(code) {
@@ -1023,13 +1031,10 @@ all();
     localStorage.removeItem(keyName);
     location.replace(location.pathname);
   };
-  open.onclick = () => {
-    if (storedCode()) location.assign(location.pathname);
-    else {
-      open.hidden = true;
-      form.hidden = false;
-      $('accessCode').focus();
-    }
+  open.onclick = () => location.assign(location.pathname);
+  $('showLatest').onclick = () => {
+    showLatestDay();
+    refresh(activeCode);
   };
   form.onsubmit = event => {
     event.preventDefault();
@@ -1051,14 +1056,20 @@ all();
   });
   setInterval(checkForUpdates, 300000);
   const code = storedCode();
-  showWelcome();
-  if (!useLocal && code) {
-    if ($('in').classList.contains('on')) tab('dk');
-    refresh(code);
+  if (!useLocal) {
+    document.body.classList.add('awaiting-report');
+    local.hidden = false;
+    local.textContent = localDate ? 'Dữ liệu trên máy · ' + localDate : 'Nhập dữ liệu trên máy';
+    if (code) {
+      if ($('in').classList.contains('on')) tab('dk');
+      refresh(code);
+    } else {
+      status.textContent = 'Nhập mã hoặc chọn tệp FRONT-access.txt một lần để tự động xem báo cáo mới nhất trên trình duyệt này.';
+      form.hidden = false;
+    }
   } else {
-    status.textContent = db.length || useLocal ? 'Dữ liệu trên máy này' : 'Mở báo cáo chung bằng mã truy cập hoặc tệp FRONT-access.txt. Trình duyệt sẽ ghi nhớ mã trên máy này.';
-    open.hidden = !db.length && !useLocal;
-    form.hidden = !open.hidden;
+    status.textContent = 'Dữ liệu trên máy này · Chỉ cập nhật khi nhập tệp hoặc chỉnh sửa tại đây';
+    open.hidden = false;
   }
 })();
 
