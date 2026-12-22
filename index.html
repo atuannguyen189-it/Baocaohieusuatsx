@@ -295,6 +295,39 @@ body[data-theme="light"] .tl b.bad{color:var(--bad)}
 <div class="sprof"><span class="av">TH</span><div><b>A TUẤN INNOVATION</b><small>0969.846.222</small></div></div></aside>
 <div class="content"><header class="top"><div><h1>PRODUCTION REPORT <span class="fr">FRONT</span></h1><small>H&amp;S TECH · Production data by shift, line and model</small></div><div class="hr"><span class="lang-switch" aria-label="Language"><button type="button" id="langEn" aria-label="English" title="English"><svg viewBox="0 0 60 36" role="img" aria-label="United Kingdom flag"><path fill="#012169" d="M0 0h60v36H0z"/><path stroke="#fff" stroke-width="7" d="m0 0 60 36M60 0 0 36"/><path stroke="#c8102e" stroke-width="3" d="m0 0 60 36M60 0 0 36"/><path stroke="#fff" stroke-width="12" d="M30 0v36M0 18h60"/><path stroke="#c8102e" stroke-width="6" d="M30 0v36M0 18h60"/></svg><span>EN</span></button><button type="button" id="langVi" aria-label="Tiếng Việt" title="Tiếng Việt"><svg viewBox="0 0 60 36" role="img" aria-label="Vietnam flag"><path fill="#da251d" d="M0 0h60v36H0z"/><path fill="#ff0" d="m30 5 3.2 9.2 9.7.2-7.7 5.8 2.8 9.3-8-5.5-8 5.5 2.8-9.3-7.7-5.8 9.7-.2z"/></svg><span>VI</span></button></span><button class="b g" id="themeToggle" type="button" aria-label="Switch to light theme">☀️ Light</button><span id="cnt"></span><button class="b" id="svb"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg>Save</button></div></header>
 <main>
+<style>
+  #frontSync {
+    display:flex; flex-wrap:wrap; align-items:center; gap:10px;
+    padding:10px 14px; margin:0 0 14px; background:var(--gl);
+    border:1px solid var(--bd); border-radius:14px; color:var(--tx);
+  }
+  #frontSync [hidden], #frontSync[hidden], body.shared nav [data-t="in"],
+  body.shared #ht button, body.shared #svb, body.shared #db .bar:first-child,
+  body.shared #db p, body.shared #emp, body.awaiting-report #dk {display:none!important}
+  #frontSync form {display:flex; flex-wrap:wrap; align-items:center; gap:8px}
+  #frontSync input[type=password] {width:min(250px,65vw)}
+  #syncStatus {flex:1 1 230px; font-size:13px}
+  #frontSync label {display:inline-flex; align-items:center; cursor:pointer}
+  #frontSync .b {min-height:34px}
+  body.awaiting-report #frontSync {
+    max-width:660px; margin:8vh auto 24px; padding:28px; gap:18px;
+    align-items:flex-start; flex-direction:column;
+  }
+  body.awaiting-report #syncStatus {flex:auto; font-size:16px}
+  #frontSync input[type=file] {display:none}
+</style>
+<div id="frontSync">
+  <span id="syncStatus" role="status">Báo cáo chung</span>
+  <form id="unlockForm" hidden>
+    <input id="accessCode" type="password" autocomplete="off" aria-label="Mã truy cập FRONT" placeholder="Mã truy cập FRONT">
+    <button class="b" type="submit">Mở báo cáo</button>
+    <label class="b g">Chọn tệp mã<input id="accessFile" type="file" accept=".txt" hidden></label>
+  </form>
+  <button id="syncOpen" class="b g" hidden>Mở báo cáo chung</button>
+  <button id="syncLocal" class="b g" hidden>Dữ liệu trên máy</button>
+  <button id="syncLock" class="b g" hidden>Quên mã</button>
+</div>
+
 <section id="dk" class="tab on"><div class="dk">
 <div id="emp" class="kc" style="display:none;margin-bottom:12px"><b style="font-size:16px">No Data</b><span>Go to <b>Data</b> → Import Excel (xlsx, xlsb…) → select a sheet → Load Data. Or enter records manually in Data Entry.</span></div>
 <div class="sl"><span class="selhost"></span><label>Year<select id="sy"></select></label><label>Month<select id="sm"></select></label><label>Week<select id="sw"></select></label><label>Shift<select id="ss"><option value="">All</option><option>A</option><option>C</option></select></label><label>Line<select id="sl"></select></label><label>Model<select id="so"></select></label><button class="b" id="rs0">Reset</button><button class="b g" onclick="snap(document.querySelector('#dk .dk'),'dashboard.png')">📷 Capture &amp; Copy</button></div>
@@ -473,7 +506,7 @@ languageObserver.observe(document.body,{childList:true,characterData:true,subtre
 const toast=m=>{const t=$("toast");t.textContent=m;t.style.display="block";setTimeout(()=>t.style.display="none",2600)};
 try{db=JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){db=[]}
 {const DM=[["A","Auto 2","A185",420],["A","Auto 3","A366",330],["A","Auto 5","A376",345],["A","Auto 4","A376",350],["C","Auto 2","A185",420],["C","Line 2","A253",410],["C","Auto 3","A366",335],["C","Auto 4","A376",345]],n0=db.length;db=db.filter(r=>!(r.demo||(!r.x&&DM.some(d=>d[0]==r.shift&&d[1]==r.line&&d[2]==r.model&&d[3]==r.st))));if(db.length!=n0)try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){toast("Unable to save to browser")}};
+const save=()=>{if(document.body.classList.contains("shared"))return;try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){toast("Unable to save to browser")}};
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const D=s=>new Date(s+"T00:00:00Z"),S=d=>d.toISOString().slice(0,10);
 const add=(s,n)=>{const d=D(s);d.setUTCDate(d.getUTCDate()+n);return S(d)};
@@ -869,4 +902,164 @@ renderM();
 $("fd").value=S(new Date());
 all();
 (async()=>{try{dl=await claude.use("downloads")}catch(e){dl=null}})();
+</script>
+<script>
+// The shared report is read-only. The Excel importer still works on the local database.
+(() => {
+  const keyName = 'front-shared-key-v1';
+  const status = $('syncStatus');
+  const form = $('unlockForm');
+  const open = $('syncOpen');
+  const local = $('syncLocal');
+  const lock = $('syncLock');
+  const useLocal = new URLSearchParams(location.search).get('local') === '1';
+  let busy = false;
+  let shownVersion = '';
+  let lastCheck = 0;
+  let activeCode = '';
+
+  function showWelcome() {
+    const waiting = !useLocal && !db.length && $('dk').classList.contains('on');
+    document.body.classList.toggle('awaiting-report', waiting);
+    local.hidden = !shownVersion && !waiting;
+  }
+  document.querySelector('nav').addEventListener('click', showWelcome);
+
+  function storedCode() {
+    try { return localStorage.getItem(keyName) || ''; }
+    catch { return ''; }
+  }
+
+  async function decodeReport(packet, code) {
+    if (packet.version !== 1 || typeof packet.payload !== 'string') throw new Error('format');
+    if (!/^[a-zA-Z0-9_-]{43}$/.test(code)) throw new Error('code');
+    const bytes = str => Uint8Array.from(atob(str), ch => ch.charCodeAt(0));
+    const key = await crypto.subtle.importKey('raw', bytes(code.replace(/-/g,'+').replace(/_/g,'/')), 'AES-GCM', false, ['decrypt']);
+    const data = bytes(packet.payload);
+    const plain = await crypto.subtle.decrypt({name:'AES-GCM', iv:data.subarray(0,12)}, key, data.subarray(12));
+    const stream = new Blob([plain]).stream().pipeThrough(new DecompressionStream('gzip'));
+    const report = await new Response(stream).json();
+    if (!Array.isArray(report.rows) || !report.rows.length ||
+        !report.rows.every(row => /^20\d\d-\d\d-\d\d$/.test(row.date) &&
+          /^[\w .()/-]+$/.test(row.line) && /^[\w .()/-]+$/.test(row.model) &&
+          /^\w+$/.test(row.id) && ['A','C'].includes(row.shift) &&
+          [row.qty,row.wt,row.ql,row.st].every(Number.isFinite)) ||
+        report.rows.map(row => row.date).sort().pop() !== report.latest ||
+        !Number.isFinite(Date.parse(report.updated))) throw new Error('format');
+    return report;
+  }
+
+  function display(report) {
+    const first = !shownVersion;
+    const follow = first || SEL.auto;
+    document.body.classList.remove('awaiting-report');
+    document.body.classList.add('shared');
+    db = report.rows;
+    if (first) {
+      KP = 'Day';
+      for (const field of ['rm','ss','sl','so','q','f1','f2','fsh','m1','m2']) $(field).value = '';
+      tab('dk');
+    }
+    if (follow) {
+      SEL.auto = true;
+      $('ref').value = report.latest;
+      selFromDate(report.latest);
+    }
+    all();
+    shownVersion = report.updated;
+    status.textContent = 'Báo cáo chung · ' + report.latest.split('-').reverse().join('/') +
+      ' · Cập nhật ' + new Date(report.updated).toLocaleString('vi-VN', {timeZone:'Asia/Ho_Chi_Minh', dateStyle:'short',timeStyle:'short'});
+    open.hidden = form.hidden = true;
+    local.hidden = lock.hidden = false;
+  }
+
+  async function refresh(code) {
+    if (!code) {
+      status.textContent = 'Nhập mã truy cập hoặc chọn tệp FRONT-access.txt.';
+      return;
+    }
+    if (busy || edit || $('in').classList.contains('on') || $('shb').style.display === 'flex') {
+      if (!busy && !shownVersion) status.textContent = 'Hoàn tất nhập liệu trước khi mở báo cáo chung.';
+      return;
+    }
+    busy = true;
+    lastCheck = Date.now();
+    const previous = status.textContent;
+    if (!shownVersion) status.textContent = 'Đang tải báo cáo chung…';
+    try {
+      const url = new URL('front-report.json', location.href);
+      url.searchParams.set('v', Math.floor(Date.now()/300000));
+      const response = await fetch(url, {cache:'no-store', signal:AbortSignal.timeout(30000)});
+      if (!response.ok) throw new Error('fetch');
+      const report = await decodeReport(await response.json(), code);
+      if (edit || $('in').classList.contains('on') || $('shb').style.display === 'flex') {
+        status.textContent = previous;
+        return;
+      }
+      if (report.updated > shownVersion) display(report);
+      else status.textContent = previous.replace(' · Đang ngoại tuyến', '');
+      activeCode = code;
+      $('accessCode').value = '';
+      if (storedCode() !== code) {
+        try { localStorage.setItem(keyName, code); }
+        catch { status.textContent += ' · Mã chỉ dùng trong phiên này'; }
+      }
+    } catch (error) {
+      const wrongCode = error.name === 'OperationError' || error.message === 'code';
+      if (!shownVersion || wrongCode) {
+        form.hidden = false;
+        open.hidden = true;
+        status.textContent = wrongCode ? 'Kiểm tra lại mã truy cập FRONT.' : 'Chưa tải được báo cáo chung. Hãy thử lại.';
+      } else if (!previous.endsWith('Đang ngoại tuyến')) {
+        status.textContent = previous + ' · Đang ngoại tuyến';
+      }
+    } finally {
+      busy = false;
+    }
+  }
+
+  local.onclick = () => location.assign('?local=1');
+  lock.onclick = () => {
+    localStorage.removeItem(keyName);
+    location.replace(location.pathname);
+  };
+  open.onclick = () => {
+    if (storedCode()) location.assign(location.pathname);
+    else {
+      open.hidden = true;
+      form.hidden = false;
+      $('accessCode').focus();
+    }
+  };
+  form.onsubmit = event => {
+    event.preventDefault();
+    refresh($('accessCode').value.trim());
+  };
+  $('accessFile').onchange = async event => {
+    const file = event.target.files[0];
+    event.target.value = '';
+    if (file && file.size <= 256) await refresh((await file.text()).trim());
+    else status.textContent = 'Chọn tệp FRONT-access.txt.';
+  };
+  function checkForUpdates() {
+    if (activeCode && !document.hidden && Date.now() - lastCheck >= 60000) refresh(activeCode);
+  }
+  document.addEventListener('visibilitychange', checkForUpdates);
+  window.addEventListener('online', () => { if (activeCode) refresh(activeCode); });
+  window.addEventListener('storage', event => {
+    if (event.key === keyName && !event.newValue && activeCode) location.reload();
+  });
+  setInterval(checkForUpdates, 300000);
+  const code = storedCode();
+  showWelcome();
+  if (!useLocal && code) {
+    if ($('in').classList.contains('on')) tab('dk');
+    refresh(code);
+  } else {
+    status.textContent = db.length || useLocal ? 'Dữ liệu trên máy này' : 'Mở báo cáo chung bằng mã truy cập hoặc tệp FRONT-access.txt. Trình duyệt sẽ ghi nhớ mã trên máy này.';
+    open.hidden = !db.length && !useLocal;
+    form.hidden = !open.hidden;
+  }
+})();
+
 </script></body></html>
