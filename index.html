@@ -6,7 +6,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 :root{color-scheme:dark;--tx:#eef3ff;--mu:#9db0d6;--ok:#34d399;--wn:#fbbf24;--bad:#fb7185;--gl:rgba(255,255,255,.07);--gl2:rgba(255,255,255,.13);--bd:rgba(255,255,255,.16);--ln:rgba(255,255,255,.09);--grad:linear-gradient(135deg,#38bdf8,#6366f1 60%,#a855f7)}
 *{box-sizing:border-box}
@@ -295,11 +295,31 @@ body[data-theme="light"] .gt2 tbody tr:hover td{background:rgba(71,85,105,.1)}
 body[data-theme="light"] .tl b.ok{color:var(--ok)}
 body[data-theme="light"] .tl b.wn{color:var(--wn)}
 body[data-theme="light"] .tl b.bad{color:var(--bad)}
-</style></head><body>
+#frontSync,#unlockForm{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+#frontSync{background:var(--gl);border:1px solid var(--bd);padding:10px 14px;border-radius:16px;margin:0 0 14px;color:var(--tx);font-size:13px}
+#frontSync [hidden],#clr[hidden],.lockedFront main,.lockedFront nav,.lockedFront #svb,.lockedFront #cnt{display:none!important}
+.cloudLabel{font-weight:800;letter-spacing:.2px}
+#syncStatus{flex:1 1 240px;color:var(--ok);line-height:1.5}
+#frontSync.warn #syncStatus{color:var(--wn)}
+#frontSync .b{font-size:12px;white-space:nowrap;cursor:pointer}
+#accessCode{width:185px;max-width:100%}
+.lockedFront #frontSync{max-width:730px;align-items:flex-start;margin:6vh auto;padding:clamp(14px,3vw,32px);gap:16px}
+.lockedFront .cloudLabel{font-size:20px;flex-basis:100%}
+.lockedFront #syncStatus{flex-basis:100%;color:var(--tx)}
+.lockedFront #syncLocal{background:transparent}
+#frontSync button:disabled,.b:disabled{opacity:.55;cursor:wait}
+
+</style></head><body class="lockedFront">
 <aside class="side"><div class="sbrand"><span class="logo"><img id="sidebarLogo" alt="H&amp;S TECH logo"></span><div><b>H&amp;S TECH</b><small>PRODUCTION REPORT</small></div></div>
 <nav><button data-t="dk" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Dashboard</button><button data-t="rp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></svg>Report</button><button data-t="in"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>Data Entry</button><button data-t="hs"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>History &amp; Search</button><button data-t="db"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg>Data</button></nav>
 <div class="sprof"><span class="av">TH</span><div><b>A TUẤN INNOVATION</b><small>0969.846.222</small></div></div></aside>
 <div class="content"><header class="top"><div><h1>PRODUCTION REPORT <span class="fr">FRONT</span></h1><small>H&amp;S TECH · Production data by shift, line and model</small></div><div class="hr"><span class="lang-switch" aria-label="Language"><button type="button" id="langEn" aria-label="English" title="English"><svg viewBox="0 0 60 36" role="img" aria-label="United Kingdom flag"><path fill="#012169" d="M0 0h60v36H0z"/><path stroke="#fff" stroke-width="7" d="m0 0 60 36M60 0 0 36"/><path stroke="#c8102e" stroke-width="3" d="m0 0 60 36M60 0 0 36"/><path stroke="#fff" stroke-width="12" d="M30 0v36M0 18h60"/><path stroke="#c8102e" stroke-width="6" d="M30 0v36M0 18h60"/></svg><span>EN</span></button><button type="button" id="langVi" aria-label="Tiếng Việt" title="Tiếng Việt"><svg viewBox="0 0 60 36" role="img" aria-label="Vietnam flag"><path fill="#da251d" d="M0 0h60v36H0z"/><path fill="#ff0" d="m30 5 3.2 9.2 9.7.2-7.7 5.8 2.8 9.3-8-5.5-8 5.5 2.8-9.3-7.7-5.8 9.7-.2z"/></svg><span>VI</span></button></span><button class="b g" id="themeToggle" type="button" aria-label="Switch to light theme">☀️ Light</button><span id="cnt"></span><button class="b" id="svb"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg>Save</button></div></header>
+<div id="frontSync" role="region" aria-label="Báo cáo chung FRONT">
+ <span class="cloudLabel">FRONT · Báo cáo chung</span>
+ <span id="syncStatus" role="status">Đang tải dữ liệu…</span>
+ <button class="b g" id="excelRows" hidden>Dòng Excel</button>
+ <button class="b g" id="syncRefresh">Kiểm tra lại</button>
+</div>
 <main>
 <section id="dk" class="tab on"><div class="dk">
 <div id="emp" class="kc" style="display:none;margin-bottom:12px"><b style="font-size:16px">No Data</b><span>Go to <b>Data</b> → Import Excel (xlsx, xlsb…) → select a sheet → Load Data. Or enter records manually in Data Entry.</span></div>
@@ -352,27 +372,25 @@ body[data-theme="light"] .tl b.bad{color:var(--bad)}
 </section>
 <section id="db" class="tab">
  <div class="bar">
- <label>Import Excel (xlsx, xlsb, xlsm, xls) / CSV<input type="file" id="imp" accept=".xlsx,.xlsb,.xlsm,.xls,.csv"></label><span id="shb" style="display:none;gap:8px;align-items:end"><label>Select Sheet to Load<select id="shs"></select></label><button class="b" id="shl">Load Data</button></span>
+ <label>Import Excel (xlsx, xlsb, xlsm, xls) / CSV<input type="file" id="imp" accept=".xlsx,.xlsb,.xlsm,.xls,.csv"></label><span id="shb" style="display:none;gap:8px;align-items:end"><label>Select Sheet to Load<select id="shs"></select></label><button class="b" id="shl">Load Data</button><button type="button" class="b g" id="cancelLoad">Hủy</button></span>
  <button class="b g" id="bk">Backup JSON</button>
  
- <button class="b d" id="clr">Delete All</button></div>
- <p style="color:var(--mu)">The import file must contain these columns: <b>Day, Shift, Line, Model, Production Qty, W/T, Line Qty, UPH ST</b> (and Notes if available). Data is stored in this browser; back up the JSON periodically.</p>
+ </div>
+ <p style="color:var(--mu)">The import file must contain these columns: <b>Day, Shift, Line, Model, Production Qty, W/T, Line Qty, UPH ST</b> (and Notes if available). Load Data automatically saves the shared report for all devices.</p>
 <h3>PERFORMANCE &amp; UPH BY MODEL</h3>
 <div class="bar"><label>From Date<input type="date" id="m1"></label><label>To Date<input type="date" id="m2"></label><button class="b" id="xm">Export Excel</button></div>
 <div class="wrap"><table id="mt"></table></div>
 </section>
 </main></div><div id="toast"></div>
 <script>
-const KEY="uph_f2_db_v1",$=id=>document.getElementById(id);
+const $=id=>document.getElementById(id);
 const sidebarLogo=$("sidebarLogo"),siteIcon=document.getElementById("siteIcon");
 if(sidebarLogo&&siteIcon)sidebarLogo.src=siteIcon.href;
 let db=[],edit=null,chart=null,dl=null;
 const SUPABASE_URL="https://orpsimbjfetbknddtkxb.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_bFfNY1GHdAsP4NYUJ2VPzQ_mQlxuvDG";
 const SHARED_STATE_ID="production-report";
-const supabaseClient=window.supabase?.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
-let sharedSyncReady=false;
-let sharedUpdatedAt="";
+
 const LANG_KEY="uph_f2_lang_v1";
 let lang="en";
 const VI={
@@ -395,8 +413,8 @@ const VI={
  "Import Excel (xlsx, xlsb, xlsm, xls) / CSV":"Nhập Excel (xlsx, xlsb, xlsm, xls) / CSV","Select Sheet to Load":"Chọn sheet cần nạp","Load Data":"Nạp dữ liệu","Backup JSON":"Sao lưu","Delete All":"Xóa toàn bộ",
  "The import file must contain these columns:":"File nhập cần có các cột:",
  "The import file must contain these columns: ":"File nhập cần có các cột: ",
- " (and Notes if available). Data is stored in this browser; back up the JSON periodically.":" (và Ghi chú nếu có). Dữ liệu lưu trong trình duyệt này; hãy sao lưu định kỳ.",
- "The import file must contain these columns: Day, Shift, Line, Model, Production Qty, W/T, Line Qty, UPH ST (and Notes if available). Data is stored in this browser; back up the JSON periodically.":"File nhập cần có các cột: Day, Shift, Line, Model, Production Qty, W/T, Line Qty, UPH ST (và Ghi chú nếu có). Dữ liệu lưu trong trình duyệt này; hãy sao lưu JSON định kỳ.",
+ " (and Notes if available). Load Data automatically saves the shared report for all devices.":" (và Ghi chú nếu có). Load Data tự lưu báo cáo chung cho tất cả các máy.",
+ "The import file must contain these columns: Day, Shift, Line, Model, Production Qty, W/T, Line Qty, UPH ST (and Notes if available). Load Data automatically saves the shared report for all devices.":"File nhập cần có các cột: Day, Shift, Line, Model, Production Qty, W/T, Line Qty, UPH ST (và Ghi chú nếu có). Dữ liệu lưu trong trình duyệt này; hãy sao lưu JSON định kỳ.",
  "PERFORMANCE & UPH BY MODEL":"HIỆU SUẤT & UPH THEO MODEL","Export Excel":"Xuất Excel",
  "SELECT PERIOD":"CHỌN KỲ","Latest":"Mới nhất","Category":"Phân loại","Row Count":"Số dòng","Overall UPH":"UPH chung","Overall HS ST":"HS ST chung","Shift A UPH":"UPH ca A","Shift A HS ST":"HS ST ca A","Shift C UPH":"UPH ca C","Shift C HS ST":"HS ST ca C",
  "Title":"Tiêu đề","Q’ty":"Q’ty","Average":"Trung bình","Total":"Tổng","Total (A+C)":"Tổng (A+C)","HS ST AVG":"HS ST TB","Q’ty SX":"Q’ty SX","Q’ty line":"Q’ty line","YEAR":"NĂM",
@@ -483,26 +501,161 @@ const languageObserver=new MutationObserver(records=>{
 });
 languageObserver.observe(document.body,{childList:true,characterData:true,subtree:true});
 const toast=m=>{const t=$("toast");t.textContent=m;t.style.display="block";setTimeout(()=>t.style.display="none",2600)};
-try{db=JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){db=[]}
-{const DM=[["A","Auto 2","A185",420],["A","Auto 3","A366",330],["A","Auto 5","A376",345],["A","Auto 4","A376",350],["C","Auto 2","A185",420],["C","Line 2","A253",410],["C","Auto 3","A366",335],["C","Auto 4","A376",345]],n0=db.length;db=db.filter(r=>!(r.demo||(!r.x&&DM.some(d=>d[0]==r.shift&&d[1]==r.line&&d[2]==r.model&&d[3]==r.st))));if(db.length!=n0)try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}}
-const save=async()=>{try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){toast("Unable to save to browser")}
- if(!supabaseClient)return;
- const {error}=await supabaseClient.from("app_state").upsert({id:SHARED_STATE_ID,data:db,updated_at:new Date().toISOString()},{onConflict:"id"});
- if(error){toast("Shared save failed: "+error.message);return}
- toast("Saved and shared to Supabase")};
-async function loadSharedState(autoUpdate=false){
- if(!supabaseClient)return;
- const {data,error}=await supabaseClient.from("app_state").select("data,updated_at").eq("id",SHARED_STATE_ID).maybeSingle();
- if(error){if(!autoUpdate)toast("Unable to load shared data: "+error.message);return}
- if(data&&Array.isArray(data.data)){
-  const changed=sharedUpdatedAt!==String(data.updated_at||"")||JSON.stringify(db)!==JSON.stringify(data.data);
-  db=data.data;sharedUpdatedAt=String(data.updated_at||"");
-  try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}
-  if(autoUpdate&&changed)all();
- }
- sharedSyncReady=true;
+// FRONT 1.1.3 | Supabase is the only source of shared reports.
+const draftKey='front-public-unsent-v2';
+const endpoint=SUPABASE_URL+'/rest/v1/app_state?id=eq.'+encodeURIComponent(SHARED_STATE_ID);
+let stamp='',saved='',reading=false,writing=false,dirty=false,onlineView=false;
+let lastPacket='',pendingId='',revision=0,conflict=false;
+const byTime=s=>new Date(s).toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',dateStyle:'short',timeStyle:'medium'});
+const say=(msg,warn=false)=>{$('syncStatus').textContent=msg;$('frontSync').classList.toggle('warn',warn)};
+function localGet(k){try{return localStorage.getItem(k)||''}catch{return ''}}
+function localSet(k,s){try{if(s)localStorage.setItem(k,s);else localStorage.removeItem(k);return true}catch{return false}}
+const bytes=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+const base64=b=>{let s='';for(let p=0;p<b.length;p+=16384)s+=String.fromCharCode(...b.subarray(p,p+16384));return btoa(s)};
+
+function checkRows(rows){
+ if(!Array.isArray(rows)||!rows.length||!rows.every(r=>r&&typeof r.id==="string"&&typeof r.date==="string"&&typeof (r.note??"")==="string"&&typeof (r.sheet??"")==="string"&&/^[\w-]+$/.test(r.id)&&/^20\d\d-\d\d-\d\d$/.test(r.date)&&
+ ['A','C'].includes(r.shift)&&[r.line,r.model].every(s=>typeof s==='string'&&s.length&&!/[<>"\x00-\x1f]/.test(s))&&
+ [r.qty,r.wt,r.st,r.ql].every(Number.isFinite)&&r.wt>0&&!r.demo)||new Set(rows.map(r=>r.id)).size!==rows.length)throw Error('rows');
 }
-setInterval(()=>loadSharedState(true),10000);
+async function unpack(packet){
+ if(packet?.version!==2||typeof packet.payload!=='string')throw Error('format');
+ const clear=bytes(packet.payload);
+ const obj=await new Response(new Blob([clear]).stream().pipeThrough(new DecompressionStream('gzip'))).json();
+ checkRows(obj.rows);
+ if(obj.latest!==obj.rows.map(r=>r.date).sort().pop()||!Number.isFinite(Date.parse(obj.updated)))throw Error('format');
+ return obj;
+}
+async function pack(rows,updated){
+ const content=JSON.stringify({updated,latest:rows.map(r=>r.date).sort().pop(),rows});
+ const raw=await new Response(new Blob([content]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer();
+ return {version:2,payload:base64(new Uint8Array(raw))};
+}
+async function table(cols,change=null){
+ const headers={apikey:SUPABASE_PUBLISHABLE_KEY};
+ let url=endpoint+'&select='+cols;
+ if(change){
+  url+='&updated_at=eq.'+encodeURIComponent(stamp);
+  Object.assign(headers,{'Content-Type':'application/json',Prefer:'return=representation'});
+ }
+ const r=await fetch(url,{headers,method:change?'PATCH':'GET',body:change?JSON.stringify(change):undefined,cache:'no-store',signal:AbortSignal.timeout(30000)});
+ if(!r.ok)throw Error('HTTP '+r.status);
+ const a=await r.json();
+ if(a.length!==1||!a[0].updated_at)throw Error(change?'conflict':'missing');
+ return a[0];
+}
+function latestView(reset=false){
+ const dt=latest();$('ref').value=dt;SEL.auto=true;selFromDate(dt);
+ if(reset){KP='Day';for(const k of ['rm','ss','sl','so','q','f1','f2','fsh','m1','m2'])$(k).value=''}
+}
+function info(){
+ const day=latest(),fmt=day.split('-').reverse().join('/');
+ $('excelRows').textContent='Dòng Excel · '+fmt;
+ say('Đã đồng bộ · '+fmt+' · '+db.length.toLocaleString('vi-VN')+' dòng · Lưu lúc '+byTime(saved));
+}
+function buttons(){
+ document.body.classList.toggle('lockedFront',!onlineView);
+ $('excelRows').hidden=!onlineView;
+ for(const id of ['svb','shl','sv','imp'])$(id).disabled=conflict||writing||!onlineView;
+ $('syncRefresh').textContent=conflict?'Tải bản chung':'Kiểm tra lại';
+}
+function showExcel(){
+ $('f1').value=$('f2').value=latest();$('q').value=$('fsh').value='';$('hv').value='x';tab('hs');renderH();
+}
+function busyEditing(){return edit||$('in').classList.contains('on')||$('shb').style.display==='flex'}
+function draft(){try{return JSON.parse(localGet(draftKey))}catch{return null}}
+function clearDraft(){if(pendingId&&draft()?.id===pendingId)localSet(draftKey,'');pendingId=''}
+function collision(){
+ conflict=true;say('Máy khác đã lưu trước. Bản sửa chưa gửi. Hãy sao lưu JSON ở Data rồi tải bản chung.',true);buttons();
+}
+async function refresh(force=false){
+ if(reading||writing||dirty||onlineView&&busyEditing())return;
+ reading=true;
+ const first=!onlineView,ver=revision;
+ if(first)say('Đang tải báo cáo chung từ Supabase…');
+ try{
+  if(stamp&&!force&&(await table('updated_at')).updated_at===stamp){if(!dirty&&!writing)info();return}
+  const remote=await table('data,updated_at');
+  const obj=await unpack(remote.data);
+  if(dirty||writing||ver!==revision||!first&&busyEditing())return;
+  const old=db.length?latest():'',follow=old&&$('f1').value===old&&$('f2').value===old;
+  stamp=remote.updated_at;saved=obj.updated;lastPacket=remote.data.payload;onlineView=true;
+  db=obj.rows;
+  const d=first&&draft();
+  if(d){
+   pendingId=d.id;
+   if(d.data.payload===lastPacket)clearDraft();
+   else{db=(await unpack(d.data)).rows;dirty=true;conflict=d.stamp!==stamp}
+  }
+  buttons();
+  if(first||obj.latest!==old&&SEL.auto)latestView(first);
+  if(follow)$('f1').value=$('f2').value=latest();
+  all();
+  if(first&&new URLSearchParams(location.search).get('view')==='excel')showExcel();
+  if(conflict)collision();
+  else if(dirty)say('Còn bản chưa gửi trên máy. Bấm Save để thử lại.',true);
+
+  else info();
+ }catch(e){
+  say('Chưa tải được báo cáo chung. '+(onlineView?'Đang hiển thị bản đã tải. ':'')+'Kiểm tra kết nối và thử lại. '+(e.message.startsWith('HTTP')?e.message:''),true);
+ }finally{reading=false;buttons()}
+}
+async function save(){
+ if(!onlineView||writing||conflict)return false;
+ revision++;writing=dirty=true;buttons();say('Đang gửi dữ liệu đến Supabase…');
+ let cached=false;
+ try{
+  checkRows(db);
+  const updated=new Date(Math.max(Date.now(),Date.parse(stamp)+1,Date.parse(saved)+1)).toISOString();
+  const data=await pack(db,updated);
+  if(draft()&&draft().id!==pendingId)throw Error('second');
+  pendingId=crypto.randomUUID();
+  cached=localSet(draftKey,JSON.stringify({data,stamp,id:pendingId}));
+  const result=await table('updated_at,data',{data,updated_at:updated});
+  if(result.data?.payload!==data.payload)throw Error('verify');
+  stamp=result.updated_at;saved=updated;lastPacket=data.payload;dirty=false;clearDraft();info();return true;
+ }catch(e){
+  if(e.message==='conflict'){
+   try{
+    const remote=await table('data,updated_at');
+    if(pendingId&&draft()?.id===pendingId){
+     const obj=await unpack(remote.data);
+     if(JSON.stringify(obj.rows)===JSON.stringify(db)){
+      stamp=remote.updated_at;saved=obj.updated;lastPacket=remote.data.payload;dirty=false;clearDraft();info();return true;
+     }
+    }
+   }catch{}
+   collision();
+  }
+  else say('Chưa đồng bộ · '+(e.message==='rows'?'Kiểm tra dữ liệu và ca A/C.':e.message==='second'?'Còn bản nháp ở thẻ khác.':'Bấm Save để thử lại. '+(e.message.startsWith('HTTP')?e.message:''))+(cached?' Đã giữ bản nháp.':' Đừng đóng trang.'),true);
+  return false;
+ }finally{writing=false;buttons()}
+}
+function startFront(){
+
+ $('excelRows').onclick=showExcel;
+ $('syncRefresh').onclick=()=>{
+  if(writing||reading)return;
+  if(conflict){if(confirm('Bỏ bản sửa chưa gửi trên máy và tải lại bản chung?')){clearDraft();dirty=false;location.reload()}return}
+  if(dirty)return save();
+  if(onlineView&&busyEditing())return say('Hoàn tất nhập liệu trước khi tải lại.',true);
+  return refresh(true);
+ };
+ $('svb').onclick=async()=>{
+  if(dirty){if(!await save())return}
+  else await refresh(true);
+  if(!dirty&&uiSave())toast('Đã lưu lựa chọn hiển thị trên máy này');
+ };
+ buttons();
+ refresh();
+ const check=()=>{if(!document.hidden)refresh()};
+ setInterval(check,15000);
+ document.addEventListener('visibilitychange',check);
+ window.addEventListener('online',check);
+
+ window.addEventListener('beforeunload',e=>{if(dirty||writing){e.preventDefault();e.returnValue=''}});
+}
+
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const D=s=>new Date(s+"T00:00:00Z"),S=d=>d.toISOString().slice(0,10);
 const add=(s,n)=>{const d=D(s);d.setUTCDate(d.getUTCDate()+n);return S(d)};
@@ -583,7 +736,7 @@ function dash0(){
  const fill=(id,arr,all)=>{const el=$(id),v=el.value;el.innerHTML=(all?`<option value="">${all}</option>`:"")+arr.map(x=>`<option>${x}</option>`).join("");el.value=arr.includes(v)?v:(all?"":arr[arr.length-1]||"")};
  fill("sy",yrs);fill("sl",lines.filter(l=>RL.has(l)),"All");fill("so",mods.filter(m=>RM.has(m)),"All");
  if(!$("sm").options.length){$("sm").innerHTML=[...Array(12)].map((_,i)=>`<option value="${i+1}">Month ${i+1}</option>`).join("")}
- const y=+$("sy").value||new Date().getFullYear(),mo=+$("sm").value,sh=$("ss").value,ln=$("sl").value,md=$("so").value;
+ syncInputs();const y=+$("sy").value||new Date().getFullYear(),mo=+$("sm").value,sh=$("ss").value,ln=$("sl").value,md=$("so").value;
  const base=db.filter(r=>(!sh||r.shift==sh)&&(!ln||r.line==ln)&&(!md||r.model==md)&&(ln||md||ACT.has(r.line+"|"+r.model)));
  const inP=(r,yy,mm)=>+r.date.slice(0,4)==yy&&(!mm||+r.date.slice(5,7)==mm);
  const PP=periods(curRef()),gp=PP.filter(p=>p.g==KP),cur=base.filter(gp[gp.length-1].t),pv=[y-1,0];
@@ -677,11 +830,11 @@ function render(){
  $("mini").innerHTML=summaryTable(P,A,C,B.all,GR);
  B.ref=ref;return B}
 let ACT=new Set(),RL=new Set(),RM=new Set();
-function dash(){$("emp").style.display=db.length?"none":"flex";const mx=SEL.auto?(db.map(r=>r.date).sort().pop()||""):dayRef(),sn=mx?add(mx,-5):"";ACT=new Set(db.filter(r=>r.date>=sn&&r.date<=mx).map(r=>r.line+"|"+r.model));const s30=mx?add(mx,-30):"",r30=db.filter(r=>r.date>=s30&&r.date<=mx);RL=new Set(r30.map(r=>r.line));RM=new Set(r30.map(r=>r.model));dash0();dash2()}
+function dash(){$("emp").style.display=db.length?"none":"flex";const mx=curRef(),sn=mx?add(mx,-5):"";ACT=new Set(db.filter(r=>r.date>=sn&&r.date<=mx).map(r=>r.line+"|"+r.model));const s30=mx?add(mx,-30):"",r30=db.filter(r=>r.date>=s30&&r.date<=mx);RL=new Set(r30.map(r=>r.line));RM=new Set(r30.map(r=>r.model));dash0();dash2()}
 function dash2(){
  const sh=$("ss").value,ln=$("sl").value,md=$("so").value,y=+$("sy").value,mo=+$("sm").value;
  const rows=db.filter(r=>(!ln||r.line==ln)&&(!md||r.model==md)&&(ln||md||ACT.has(r.line+"|"+r.model))),inY=rows.filter(r=>+r.date.slice(0,4)==y&&(!mo||+r.date.slice(5,7)==mo));
- const ref=(inY.length?inY:rows).map(r=>r.date).sort().pop()||S(new Date()),P=periods(ref);
+ const ref=curRef(),P=periods(ref);
  const AA=P.map(p=>agg(rows.filter(r=>r.shift=="A"&&p.t(r)))),CC=P.map(p=>agg(rows.filter(r=>r.shift=="C"&&p.t(r))));
  [["c1","t1","Month","UPH & HS ST BY MONTH"],["c5","t5","Week","UPH & HS ST BY WEEK"],["c6","t6","Day","UPH & HS ST BY DAY"]].forEach(([cv,tb,g,tt])=>{const ix=P.map((p,i)=>p.g==g?i:-1).filter(i=>i>=0),Q=ix.map(i=>P[i]),a=ix.map(i=>AA[i]),c=ix.map(i=>CC[i]);
   pchart(cv,Q,a,c,TC,GC2,tr(tt));
@@ -783,7 +936,7 @@ function applySel(){if(SEL.auto)selFromDate(curRef());syncInputs();if(!SEL.auto)
 function setK(k,v){if(SEL.auto)selFromDate(curRef());SEL.auto=false;const s=SP.find(x=>x[0]==k);SEL[k]=Math.max(s[2],Math.min(s[3],v));applySel()}
 document.addEventListener("click",e=>{const t=e.target.closest("button[data-k]");if(!t)return;
  document.querySelectorAll(".selp button[data-k]").forEach(b=>b.classList.remove("tap"));t.classList.add("tap");setTimeout(()=>t.classList.remove("tap"),700);
- const k=t.dataset.k;if(k=="auto"){SEL.auto=true;applySel()}else setK(k,SEL[k]+(+t.dataset.s))});
+ const k=t.dataset.k;if(k=="auto"){$("ref").value=latest();SEL.auto=true;applySel()}else setK(k,SEL[k]+(+t.dataset.s))});
 document.addEventListener("change",e=>{const t=e.target;if(t.tagName=="INPUT"&&t.dataset.k)setK(t.dataset.k,+t.value||SEL[t.dataset.k])});
 $("ref").addEventListener("input",()=>{SEL.auto=true;applySel()});
 document.querySelectorAll(".selhost").forEach(h=>h.innerHTML=selHTML());
@@ -805,7 +958,8 @@ async function snap(el,name){if(!window.html2canvas)return toast("Capture librar
  catch(x){toast("Capture error: "+(x&&x.message||x))}
  w.forEach((x,i)=>{x.style.maxHeight=sv[i][0];x.style.overflow=sv[i][1]})}
 document.querySelectorAll(".dc h4").forEach(h=>{const b=document.createElement("button");b.className="cam";b.textContent="📷";b.title="Capture and copy";b.onclick=()=>snap(h.closest(".dc"),"chart.png");h.appendChild(b)});
-$("svb").onclick=async()=>{await save();const ok=uiSave();$("svb").textContent="💾 Saved "+new Date().toTimeString().slice(0,5);toast(ok?"Saved data, selected period, filters and current tab. Reopening will restore them.":"Unable to save state in this browser")};
+
+
 const PAL=["#22d3ee","#a78bfa","#fbbf24","#34d399","#f472b6","#60a5fa","#fb923c"];
 const gr=(a,b)=>c=>{const A=c.chart.chartArea;if(!A)return b;const g=c.chart.ctx.createLinearGradient(0,A.top,0,A.bottom);g.addColorStop(0,a);g.addColorStop(1,b);return g};
 const shade=(h,f)=>{const n=parseInt(h.slice(1),16),r=n>>16,g=n>>8&255,b=n&255,t=f<0?0:255,p=Math.abs(f),k=v=>Math.round((t-v)*p+v);return`rgb(${k(r)},${k(g)},${k(b)})`};
@@ -819,7 +973,7 @@ Chart.register(D3P);
 let KP="Month",UI0=null;const KN={Year:"Year",Month:"Month",Week:"Week",Day:"Day"},UIK="uph_f2_ui";
 const uiGet=()=>{const g=id=>$(id)?$(id).value:"",o={tab:document.querySelector(".tab.on").id,SEL:{...SEL},KP};["ref","rm","sy","sm","ss","sl","so","hv","q","f1","f2","fsh","m1","m2"].forEach(k=>o[k]=g(k));return o};
 const uiSave=()=>{try{localStorage.setItem(UIK,JSON.stringify(uiGet()));return true}catch(e){return false}};
-(function(){let s=null;try{s=JSON.parse(localStorage.getItem(UIK)||"null")}catch(e){}if(!s)return;UI0=s;if(s.SEL)Object.assign(SEL,s.SEL);if(s.KP)KP=s.KP;["ref","hv","q","f1","f2","fsh","m1","m2"].forEach(k=>{if(s[k]!=null&&$(k))$(k).value=s[k]})})();
+
 function uiRestore(){const s=UI0;if(!s)return;["rm","sy","sm","ss","sl","so"].forEach(k=>{const el=$(k);if(el&&s[k]!=null&&[...el.options].some(o=>o.value==s[k]))el.value=s[k]});syncInputs();all();if(s.tab&&$(s.tab))tab(s.tab)}
 document.addEventListener("click",e=>{const k=e.target.closest("[data-kp]");if(k){KP=k.dataset.kp;dash();return}const c=e.target.closest("[data-ca]");if(c){$("ss").value=c.dataset.ca;dash()}});
 $("sw").innerHTML=[...Array(53)].map((_,i)=>`<option value="${i+1}">Week ${i+1}</option>`).join("");
@@ -827,13 +981,15 @@ $("sw").innerHTML=[...Array(53)].map((_,i)=>`<option value="${i+1}">Week ${i+1}<
 function all(){lists();if(SEL.auto)selFromDate(curRef());syncInputs();dash();render();renderH();renderM();prev();syncInputs();if(!window._r){window._r=1;uiRestore()}}
 function prev(){const r=form();if(!r){$("prev").textContent="";return}const c=calc(r);$("prev").innerHTML=`<span>UPH: <b>${f0(c.u)}</b></span><span>HS ST: <b class="${cls(c.p)}">${Math.round(c.p*100)}%</b></span>`}
 function form(){const r={date:$("fd").value,shift:$("fs").value,line:$("fl").value.trim(),model:$("fm").value.trim().toUpperCase(),qty:+$("fq").value,wt:+$("fw").value,ql:+$("fn").value||1,st:+$("fu").value,note:$("fo").value.trim()};return r.date&&r.line&&r.model&&r.wt>0?r:null}
-$("sv").onclick=()=>{const r=form();if(!r)return toast("Enter Day, Line, Model and W/T");
- if(edit){Object.assign(db.find(x=>x.id==edit),r);toast("Record updated")}else{db.push({id:uid(),...r});toast("Record saved")}
+$("sv").onclick=()=>{if(writing||conflict||!onlineView)return;const r=form();if(!r)return toast("Enter Day, Line, Model and W/T");
+ if(/[<>"\x00-\x1f]/.test(r.line+r.model)||![r.wt,r.qty,r.st,r.ql].every(Number.isFinite))return toast("Kiểm tra tên line, model và số liệu");
+ if(edit){Object.assign(db.find(x=>x.id==edit),r)}else db.push({id:uid(),...r});
+ latestView();
  save();clr();all()};
 function clr(){edit=null;$("ft").textContent="Add Record";["fl","fm","fq","fw","fu","fo"].forEach(i=>$(i).value="");$("fn").value=1;prev()}
 $("cl").onclick=clr;
 window.ed=id=>{const r=db.find(x=>x.id==id);edit=id;$("ft").textContent="Edit Record";$("fd").value=r.date;$("fs").value=r.shift;$("fl").value=r.line;$("fm").value=r.model;$("fq").value=r.qty;$("fw").value=r.wt;$("fn").value=r.ql;$("fu").value=r.st;$("fo").value=r.note||"";tab("in")};
-window.del=id=>{if(confirm("Delete this record?")){db=db.filter(x=>x.id!=id);save();all()}};
+window.del=id=>{if(writing||conflict||(!onlineView||db.length<=1))return;if(confirm("Xóa dòng này khỏi báo cáo chung trên các máy?")){db=db.filter(x=>x.id!=id);save();all()}};
 ["fd","fs","fl","fm","fq","fw","fn","fu"].forEach(i=>$(i).oninput=prev);
 ["q","f1","f2","fsh"].forEach(i=>$(i).oninput=renderH);$("ref").oninput=render;["sy","sm","ss","sl","so"].forEach(i=>$(i).onchange=dash);$("rs0").onclick=()=>{["ss","sl","so"].forEach(i=>$(i).value="");SEL.auto=true;applySel()};
 function tab(t){document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x.id==t));document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.t==t));if(t=="rp")render();if(t=="dk")dash()}
@@ -855,20 +1011,9 @@ const pd=(v,yr)=>{if(v==null||v==="")return"";if(v instanceof Date)return S(new 
  if(m=v.match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{2,4})$/)){const y=m[3].length==2?"20"+m[3]:m[3];return y+"-"+m[2].padStart(2,"0")+"-"+m[1].padStart(2,"0")}
  if(m=v.match(/^(\d{1,2})[-\/ ]([A-Za-z]{3})/)){const i=MN.findIndex(x=>x.toLowerCase()==m[2].toLowerCase());if(i>=0)return (+yr||new Date().getFullYear())+"-"+String(i+1).padStart(2,"0")+"-"+m[1].padStart(2,"0")}
  return""};
-const _oldImp=async e=>{const f=e.target.files[0];if(!f)return;try{const wb=XLSX.read(await f.arrayBuffer(),{type:"array"}),aoa=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,raw:true,defval:""}),hi=aoa.findIndex(r=>["line","model"].every(k=>r.some(c=>String(c).trim().toLowerCase()==k)));if(hi<0)throw new Error("Header row with Line and Model columns was not found");const js=aoa.slice(hi+1).map(r=>{const o={};aoa[hi].forEach((h,i)=>{if(h!=="")o[h]=r[i]});return o});
- const g=(o,ks)=>{for(const k in o)if(ks.includes(k.toLowerCase().replace(/[’']/g,"'").trim()))return o[k]};let n=0;
- js.forEach(o=>{let d=pd(g(o,["ngày","date"]),g(o,["year","năm"]));
-  const r={id:uid(),date:d,shift:String(g(o,["ca","shift"])||"A").toUpperCase(),line:String(g(o,["line"])||"").trim(),model:String(g(o,["model"])||"").trim().toUpperCase(),qty:+String(g(o,["q'ty sx","qty","sản lượng"])||0).replace(/,/g,""),wt:+g(o,["w/t","wt"])||0,ql:+g(o,["q'ty line"])||1,st:+String(g(o,["uph st","st"])||0).replace(/,/g,""),note:g(o,["ghi chú","note"])||""};
-  if(/^\d{4}-\d\d-\d\d$/.test(r.date||"")&&r.line&&r.model&&r.wt>0){const ex=db.find(x=>x.date==r.date&&x.shift==r.shift&&x.line==r.line&&x.model==r.model);if(ex)Object.assign(ex,r,{id:ex.id});else db.push(r);n++}});
- save();all();toast(n?"Imported "+n+" rows":"No rows imported: check columns Day/Date, Shift, Line, Model, Production Qty, W/T, UPH ST")}catch(x){toast("File read error: "+(x&&x.message||x))}e.target.value=""};
+
 $("bk").onclick=()=>saveFile("uph-f2-backup.json",JSON.stringify(db));
-const _rs=async e=>{try{const a=JSON.parse(await e.target.files[0].text());if(Array.isArray(a)&&confirm(tr("Replace all data with the backup")+" ("+a.length+" "+tr("rows")+")?")){db=a;save();all()}}catch(x){toast("Invalid file")}e.target.value=""};
-$("clr").onclick=()=>{if(confirm("Delete ALL data?")){db=[];save();all()}};
-const _demo=()=>{const cfg=[["A","Auto 2","A185",420],["A","Auto 3","A366",330],["A","Auto 5","A376",345],["A","Auto 4","A376",350],["C","Auto 2","A185",420],["C","Line 2","A253",410],["C","Auto 3","A366",335],["C","Auto 4","A376",345]];
- const end=new Date();let s=1;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;
- for(let i=0;i<75;i++){const d=S(new Date(Date.UTC(end.getFullYear(),end.getMonth(),end.getDate()-i)));if(D(d).getUTCDay()==0)continue;
-  cfg.forEach(c=>{if(rnd()<.1)return;const wt=+(8.5+rnd()*1.3).toFixed(2),u=c[3]*(.6+rnd()*.35);db.push({id:uid(),date:d,shift:c[0],line:c[1],model:c[2],qty:Math.round(u*wt),wt,ql:1,st:c[3],note:"",demo:1})})}
- save();all();toast("Sample data loaded")};
+
 let WB=null;
 const norm=s=>String(s).trim().toLowerCase().replace(/[’']/g,"'");
 const hdr=aoa=>aoa.findIndex(r=>["line","model"].every(k=>r.some(c=>norm(c)==k)));
@@ -877,18 +1022,29 @@ $("imp").onchange=async e=>{const f=e.target.files[0];if(!f)return;
  try{WB=XLSX.read(await f.arrayBuffer(),{type:"array"});
   const ok=WB.SheetNames.filter(n=>hdr(XLSX.utils.sheet_to_json(WB.Sheets[n],{header:1,raw:true,defval:""}))>=0);
   $("shs").innerHTML=WB.SheetNames.map(n=>`<option value="${esc(n)}">${esc(n)}${ok.includes(n)?" ✓":""}</option>`).join("")+(ok.length>1?'<option value="*">All Valid Sheets (✓)</option>':"");
-  $("shs").value=ok.length?ok[0]:WB.SheetNames[0];$("shb").style.display="flex";
+  $("shs").value=ok.find(n=>norm(n)==="data")||ok[0]||WB.SheetNames[0];$("shb").style.display="flex";
   toast(ok.length?"Select a sheet and click Load Data":"No sheet contains Line and Model columns")}
  catch(x){toast("File read error: "+(x&&x.message||x))}e.target.value=""};
-$("shl").onclick=()=>{if(!WB)return;db=db.filter(r=>!r.demo);const v=$("shs").value,names=v=="*"?WB.SheetNames:[v];let n=0,miss=[];
+$("cancelLoad").onclick=()=>{WB=null;$("shb").style.display="none";refresh()};
+$("shl").onclick=()=>{if(!WB||writing||conflict||!onlineView)return;const tableRows=new Map(db.filter(r=>!r.demo).map(r=>[JSON.stringify([r.date,r.shift,r.line,r.model]),r]));const v=$("shs").value,names=v=="*"?WB.SheetNames:[v];let n=0,miss=[];
  try{names.forEach(nm=>{const ws=WB.Sheets[nm],aoa=XLSX.utils.sheet_to_json(ws,{header:1,raw:true,defval:""}),hi=hdr(aoa);if(hi<0){if(v!="*")miss.push(nm);return}
   const txt=XLSX.utils.sheet_to_json(ws,{header:1,raw:false,defval:""}),H=aoa[hi];
-  aoa.slice(hi+1).forEach((row,ri)=>{const o={},x={};H.forEach((h,i)=>{if(h!==""){o[h]=row[i];x[String(h)]=(txt[hi+1+ri]||[])[i]??""}});
+  aoa.slice(hi+1).forEach((row,ri)=>{const o=Object.create(null),x=Object.create(null);H.forEach((h,i)=>{if(h!==""){o[h]=row[i];x[String(h)]=(txt[hi+1+ri]||[])[i]??""}});
    const g=ks=>{for(const k in o)if(ks.includes(norm(k)))return o[k]};
-   const r={id:uid(),date:pd(g(["ngày","date"]),g(["year","năm"])),shift:String(g(["ca","shift"])||"A").toUpperCase(),line:String(g(["line"])||"").trim(),model:String(g(["model"])||"").trim().toUpperCase(),qty:+String(g(["q'ty sx","qty","sản lượng"])||0).replace(/,/g,""),wt:+g(["w/t","wt"])||0,ql:+g(["q'ty line"])||1,st:+String(g(["uph st","st"])||0).replace(/,/g,""),note:g(["ghi chú","note"])||"",x,sheet:nm};
-   if(r.date&&r.line&&r.model&&r.wt>0){const ex=db.find(z=>z.date==r.date&&z.shift==r.shift&&z.line==r.line&&z.model==r.model);if(ex)Object.assign(ex,r,{id:ex.id});else db.push(r);n++}})});
-  save();all();$("shb").style.display="none";toast(n?"Loaded "+n+" rows":"No rows loaded"+(miss.length?": sheet "+miss[0]+" is missing Line/Model columns":""))}
- catch(x){toast("Error: "+(x&&x.message||x))}};
+   const r={id:uid(),date:pd(g(["ngày","date","day"]),g(["year","năm"])),shift:String(g(["ca","shift"])||"A").trim().toUpperCase(),line:String(g(["line"])||"").trim(),model:String(g(["model"])||"").trim().toUpperCase(),qty:+String(g(["q'ty sx","qty","sản lượng","production qty"])||0).replace(/,/g,""),wt:+g(["w/t","wt"])||0,ql:+g(["q'ty line","line qty"])||1,st:+String(g(["uph st","st"])||0).replace(/,/g,""),note:String(g(["ghi chú","note","notes"])||""),x,sheet:nm};
+   if(r.date&&r.line&&r.model&&r.wt>0){
+    const key=JSON.stringify([r.date,r.shift,r.line,r.model]);
+    if(tableRows.has(key))r.id=tableRows.get(key).id;
+    tableRows.set(key,r);n++;
+   }})});
+  if(!n)return toast("Không có dòng hợp lệ. Kiểm tra sheet, ngày, line, model và W/T.");
+  const next=Array.from(tableRows.values());checkRows(next);
+  const changed=JSON.stringify(next)!==JSON.stringify(db);
+  db=next;WB=null;$("shb").style.display="none";latestView(true);all();
+  if(changed)save();else{toast("Dữ liệu không thay đổi");refresh()}
+}
+
+catch(x){toast("Error: "+(x&&x.message||x))}};
 function renderH(){renderH0();if($("hv").value!="x")return;const rs=hist(),cols=xcolsAll();
  $("ht").innerHTML="<thead><tr><th>Sheet</th>"+cols.map(c=>`<th>${esc(c)}</th>`).join("")+"<th></th></tr></thead><tbody>"+rs.slice(0,500).map(r=>`<tr><td>${esc(r.sheet||"Manual Entry")}</td>`+cols.map(c=>`<td>${esc(String((r.x||{})[c]??""))}</td>`).join("")+`<td><button class="b g" onclick="ed('${r.id}')">Edit</button> <button class="b g" onclick="del('${r.id}')">Delete</button></td></tr>`).join("")+"</tbody>"}
 $("hv").onchange=renderH;
@@ -905,6 +1061,6 @@ $("xm").onclick=()=>{const v=(x,k)=>x?(k=="p"?+x.pct.toFixed(2):Math.round(x.uph
  const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(rows),"By Model");saveFile("performance-by-model.xlsx",xl(wb))};
 renderM();
 $("fd").value=S(new Date());
-(async()=>{await loadSharedState();all();})();
+startFront();
 (async()=>{try{dl=await claude.use("downloads")}catch(e){dl=null}})();
 </script></body></html>
