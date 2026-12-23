@@ -372,6 +372,7 @@ const SUPABASE_PUBLISHABLE_KEY="sb_publishable_bFfNY1GHdAsP4NYUJ2VPzQ_mQlxuvDG";
 const SHARED_STATE_ID="production-report";
 const supabaseClient=window.supabase?.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
 let sharedSyncReady=false;
+let sharedUpdatedAt="";
 const LANG_KEY="uph_f2_lang_v1";
 let lang="en";
 const VI={
@@ -489,13 +490,19 @@ const save=async()=>{try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){t
  const {error}=await supabaseClient.from("app_state").upsert({id:SHARED_STATE_ID,data:db,updated_at:new Date().toISOString()},{onConflict:"id"});
  if(error){toast("Shared save failed: "+error.message);return}
  toast("Saved and shared to Supabase")};
-async function loadSharedState(){
+async function loadSharedState(autoUpdate=false){
  if(!supabaseClient)return;
- const {data,error}=await supabaseClient.from("app_state").select("data").eq("id",SHARED_STATE_ID).maybeSingle();
- if(error){toast("Unable to load shared data: "+error.message);return}
- if(data&&Array.isArray(data.data)){db=data.data;try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}} 
+ const {data,error}=await supabaseClient.from("app_state").select("data,updated_at").eq("id",SHARED_STATE_ID).maybeSingle();
+ if(error){if(!autoUpdate)toast("Unable to load shared data: "+error.message);return}
+ if(data&&Array.isArray(data.data)){
+  const changed=sharedUpdatedAt!==String(data.updated_at||"")||JSON.stringify(db)!==JSON.stringify(data.data);
+  db=data.data;sharedUpdatedAt=String(data.updated_at||"");
+  try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}
+  if(autoUpdate&&changed)all();
+ }
  sharedSyncReady=true;
 }
+setInterval(()=>loadSharedState(true),10000);
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const D=s=>new Date(s+"T00:00:00Z"),S=d=>d.toISOString().slice(0,10);
 const add=(s,n)=>{const d=D(s);d.setUTCDate(d.getUTCDate()+n);return S(d)};
@@ -798,7 +805,7 @@ async function snap(el,name){if(!window.html2canvas)return toast("Capture librar
  catch(x){toast("Capture error: "+(x&&x.message||x))}
  w.forEach((x,i)=>{x.style.maxHeight=sv[i][0];x.style.overflow=sv[i][1]})}
 document.querySelectorAll(".dc h4").forEach(h=>{const b=document.createElement("button");b.className="cam";b.textContent="📷";b.title="Capture and copy";b.onclick=()=>snap(h.closest(".dc"),"chart.png");h.appendChild(b)});
-$("svb").onclick=()=>{save();const ok=uiSave();$("svb").textContent="💾 Saved "+new Date().toTimeString().slice(0,5);toast(ok?"Saved data, selected period, filters and current tab. Reopening will restore them.":"Unable to save state in this browser")};
+$("svb").onclick=async()=>{await save();const ok=uiSave();$("svb").textContent="💾 Saved "+new Date().toTimeString().slice(0,5);toast(ok?"Saved data, selected period, filters and current tab. Reopening will restore them.":"Unable to save state in this browser")};
 const PAL=["#22d3ee","#a78bfa","#fbbf24","#34d399","#f472b6","#60a5fa","#fb923c"];
 const gr=(a,b)=>c=>{const A=c.chart.chartArea;if(!A)return b;const g=c.chart.ctx.createLinearGradient(0,A.top,0,A.bottom);g.addColorStop(0,a);g.addColorStop(1,b);return g};
 const shade=(h,f)=>{const n=parseInt(h.slice(1),16),r=n>>16,g=n>>8&255,b=n&255,t=f<0?0:255,p=Math.abs(f),k=v=>Math.round((t-v)*p+v);return`rgb(${k(r)},${k(g)},${k(b)})`};
