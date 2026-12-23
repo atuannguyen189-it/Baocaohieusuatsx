@@ -6,6 +6,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{color-scheme:dark;--tx:#eef3ff;--mu:#9db0d6;--ok:#34d399;--wn:#fbbf24;--bad:#fb7185;--gl:rgba(255,255,255,.07);--gl2:rgba(255,255,255,.13);--bd:rgba(255,255,255,.16);--ln:rgba(255,255,255,.09);--grad:linear-gradient(135deg,#38bdf8,#6366f1 60%,#a855f7)}
 *{box-sizing:border-box}
@@ -26,7 +27,9 @@ header small{color:var(--mu);font-size:12px}
 .lang-switch{display:flex;gap:4px;padding:3px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.05)}
 .lang-switch button{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:0;border-radius:7px;padding:5px 8px;color:var(--mu);background:transparent;font-size:18px;line-height:1;cursor:pointer}
 .lang-switch button span{font-size:9px;font-weight:800;line-height:1}
-.lang-switch svg{display:block;width:28px;height:18px;border-radius:3px;box-shadow:0 0 0 1px rgba(255,255,255,.25)}
+.lang-switch svg{display:block;width:28px;height
+  
+  :18px;border-radius:3px;box-shadow:0 0 0 1px rgba(255,255,255,.25)}
 .lang-switch button.on{color:#fff;background:#2563eb}
 #cnt{padding:6px 12px;border-radius:999px;background:var(--gl2);border:1px solid var(--bd);color:var(--mu);font-size:12px}
 
@@ -100,16 +103,19 @@ button.b.d{background:linear-gradient(135deg,#fb7185,#e11d48);box-shadow:0 6px 1
 .sp2 .a{background:linear-gradient(90deg,#38bdf8,#3b82f6)}.sp2 .c{background:linear-gradient(90deg,#fbbf24,#f59e0b)}
 .t4{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
 .sec h5{margin:0 0 8px;font-size:11px;letter-spacing:.6px;color:var(--mu);font-weight:700}
-.rk{display:grid;grid-template-columns:22px 60px 1fr 46px;gap:3px 8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--ln)}
+.rk{display:grid;grid-template-columns:22px 60px 1fr 46px;gap:3px 8px;align-items:center;min-height:76px;padding:9px 10px;margin-bottom:8px;border:1px solid var(--ln);border-left:4px solid var(--ok);border-radius:14px;background:rgba(255,255,255,.06)}
+.rk.wn{border-left-color:var(--wn)}.rk.bad{border-left-color:var(--bad)}
 .rk .n{color:var(--mu);font-size:11px}
 .rk .br{height:8px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden}
 .rk .br i{display:block;height:100%;border-radius:999px}
 .rk small{grid-column:2/-1;color:var(--mu);font-size:11px}
-.tl{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:9px 12px;margin-bottom:8px;border-radius:14px;background:rgba(255,255,255,.06);border-left:4px solid #34d399}
+.tl{display:grid;grid-template-columns:1fr auto;gap:2px 10px;min-height:76px;padding:9px 12px;margin-bottom:8px;border-radius:14px;background:rgba(255,255,255,.06);border-left:4px solid #34d399}
 .tl.wn{border-left-color:#fbbf24}.tl.bad{border-left-color:#fb7185}
-.tl b{font-size:18px;grid-row:span 2;align-self:center;color:var(--tx)}
+.tl>span{grid-row:1}
+.tl b{font-size:18px;grid-row:1 / span 3;align-self:center;color:var(--tx)}
 .tl b.ok{color:var(--ok)}.tl b.wn{color:var(--wn)}.tl b.bad{color:var(--bad)}
-.tl small{color:var(--mu)}
+.tl small{grid-row:2;color:var(--mu)}
+.tl .model-info{grid-column:1/-1;grid-row:3;line-height:1.35;overflow-wrap:anywhere}
 .hint{color:var(--mu);font-size:12px;margin:12px 0 0}
 .selp{display:inline-flex;align-items:flex-end;gap:8px;padding:8px 10px;border-radius:16px;background:var(--gl);border:1px solid var(--bd)}
 .spn{display:flex;flex-direction:column;align-items:center}
@@ -295,46 +301,6 @@ body[data-theme="light"] .tl b.bad{color:var(--bad)}
 <div class="sprof"><span class="av">TH</span><div><b>A TUẤN INNOVATION</b><small>0969.846.222</small></div></div></aside>
 <div class="content"><header class="top"><div><h1>PRODUCTION REPORT <span class="fr">FRONT</span></h1><small>H&amp;S TECH · Production data by shift, line and model</small></div><div class="hr"><span class="lang-switch" aria-label="Language"><button type="button" id="langEn" aria-label="English" title="English"><svg viewBox="0 0 60 36" role="img" aria-label="United Kingdom flag"><path fill="#012169" d="M0 0h60v36H0z"/><path stroke="#fff" stroke-width="7" d="m0 0 60 36M60 0 0 36"/><path stroke="#c8102e" stroke-width="3" d="m0 0 60 36M60 0 0 36"/><path stroke="#fff" stroke-width="12" d="M30 0v36M0 18h60"/><path stroke="#c8102e" stroke-width="6" d="M30 0v36M0 18h60"/></svg><span>EN</span></button><button type="button" id="langVi" aria-label="Tiếng Việt" title="Tiếng Việt"><svg viewBox="0 0 60 36" role="img" aria-label="Vietnam flag"><path fill="#da251d" d="M0 0h60v36H0z"/><path fill="#ff0" d="m30 5 3.2 9.2 9.7.2-7.7 5.8 2.8 9.3-8-5.5-8 5.5 2.8-9.3-7.7-5.8 9.7-.2z"/></svg><span>VI</span></button></span><button class="b g" id="themeToggle" type="button" aria-label="Switch to light theme">☀️ Light</button><span id="cnt"></span><button class="b" id="svb"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg>Save</button></div></header>
 <main>
-<style>
-  #frontSync {
-    display:flex; flex-wrap:wrap; align-items:center; gap:10px;
-    padding:10px 14px; margin:0 0 14px; background:var(--gl);
-    border:1px solid var(--bd); border-radius:14px; color:var(--tx);
-  }
-  #frontSync [hidden], #frontSync[hidden], body.shared nav [data-t="in"],
-  body.shared #ht button, body.shared #svb, body.shared #db .bar:first-child,
-  body.shared #db p, body.shared #emp, body.awaiting-report main .tab,
-  body.awaiting-report #cnt, body.awaiting-report #svb, body.awaiting-report .side {display:none!important}
-  body.awaiting-report .content {margin-left:0;width:100%;max-width:100%;grid-column:1/-1}
-  body.awaiting-report #frontSync h2 {margin:0;font-size:21px}
-  body:not(.awaiting-report) #frontSync h2 {display:none}
-  #frontSync form {display:flex; flex-wrap:wrap; align-items:center; gap:8px}
-  #frontSync input[type=password] {width:min(250px,65vw)}
-  #syncStatus {flex:1 1 230px; font-size:13px}
-  #frontSync label {display:inline-flex; align-items:center; cursor:pointer}
-  #frontSync .b {min-height:34px}
-  body.awaiting-report #frontSync {
-    max-width:660px; margin:8vh auto 24px; padding:28px; gap:18px;
-    align-items:flex-start; flex-direction:column;
-  }
-  body.awaiting-report #syncStatus {flex:auto; font-size:16px}
-  #frontSync input[type=file] {display:none}
-</style>
-<div id="frontSync">
-  <h2>Báo cáo chung FRONT</h2>
-  <span id="syncStatus" role="status">Báo cáo chung</span>
-  <form id="unlockForm" hidden>
-    <input id="accessCode" type="password" autocomplete="off" aria-label="Mã truy cập FRONT" placeholder="Mã truy cập FRONT">
-    <button class="b" type="submit">Mở báo cáo</button>
-    <label class="b g">Chọn tệp mã<input id="accessFile" type="file" accept=".txt" hidden></label>
-  </form>
-  <button id="syncOpen" class="b" hidden>Mở báo cáo chung</button>
-  <button id="showLatest" class="b" hidden>Xem ngày mới nhất</button>
-  <button id="excelRows" class="b" hidden>Xem dữ liệu Excel</button>
-  <button id="syncLocal" class="b g" hidden>Dữ liệu trên máy</button>
-  <button id="syncLock" class="b g" hidden>Quên mã</button>
-</div>
-
 <section id="dk" class="tab on"><div class="dk">
 <div id="emp" class="kc" style="display:none;margin-bottom:12px"><b style="font-size:16px">No Data</b><span>Go to <b>Data</b> → Import Excel (xlsx, xlsb…) → select a sheet → Load Data. Or enter records manually in Data Entry.</span></div>
 <div class="sl"><span class="selhost"></span><label>Year<select id="sy"></select></label><label>Month<select id="sm"></select></label><label>Week<select id="sw"></select></label><label>Shift<select id="ss"><option value="">All</option><option>A</option><option>C</option></select></label><label>Line<select id="sl"></select></label><label>Model<select id="so"></select></label><button class="b" id="rs0">Reset</button><button class="b g" onclick="snap(document.querySelector('#dk .dk'),'dashboard.png')">📷 Capture &amp; Copy</button></div>
@@ -401,6 +367,11 @@ const KEY="uph_f2_db_v1",$=id=>document.getElementById(id);
 const sidebarLogo=$("sidebarLogo"),siteIcon=document.getElementById("siteIcon");
 if(sidebarLogo&&siteIcon)sidebarLogo.src=siteIcon.href;
 let db=[],edit=null,chart=null,dl=null;
+const SUPABASE_URL="https://orpsimbfjetbknddtxb.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY="sb_publishable_bFfNY1GHdAsP4NYUJ2VPzQ_mQlxuvDG";
+const SHARED_STATE_ID="production-report";
+const supabaseClient=window.supabase?.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+let sharedSyncReady=false;
 const LANG_KEY="uph_f2_lang_v1";
 let lang="en";
 const VI={
@@ -513,7 +484,18 @@ languageObserver.observe(document.body,{childList:true,characterData:true,subtre
 const toast=m=>{const t=$("toast");t.textContent=m;t.style.display="block";setTimeout(()=>t.style.display="none",2600)};
 try{db=JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){db=[]}
 {const DM=[["A","Auto 2","A185",420],["A","Auto 3","A366",330],["A","Auto 5","A376",345],["A","Auto 4","A376",350],["C","Auto 2","A185",420],["C","Line 2","A253",410],["C","Auto 3","A366",335],["C","Auto 4","A376",345]],n0=db.length;db=db.filter(r=>!(r.demo||(!r.x&&DM.some(d=>d[0]==r.shift&&d[1]==r.line&&d[2]==r.model&&d[3]==r.st))));if(db.length!=n0)try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}}
-const save=()=>{if(document.body.classList.contains("shared"))return;try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){toast("Unable to save to browser")}};
+const save=async()=>{try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){toast("Unable to save to browser")}
+ if(!supabaseClient)return;
+ const {error}=await supabaseClient.from("app_state").upsert({id:SHARED_STATE_ID,data:db,updated_at:new Date().toISOString()},{onConflict:"id"});
+ if(error){toast("Shared save failed: "+error.message);return}
+ toast("Saved and shared to Supabase")};
+async function loadSharedState(){
+ if(!supabaseClient)return;
+ const {data,error}=await supabaseClient.from("app_state").select("data").eq("id",SHARED_STATE_ID).maybeSingle();
+ if(error){toast("Unable to load shared data: "+error.message);return}
+ if(data&&Array.isArray(data.data)){db=data.data;try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}} 
+ sharedSyncReady=true;
+}
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const D=s=>new Date(s+"T00:00:00Z"),S=d=>d.toISOString().slice(0,10);
 const add=(s,n)=>{const d=D(s);d.setUTCDate(d.getUTCDate()+n);return S(d)};
@@ -690,9 +672,9 @@ function render(){
 let ACT=new Set(),RL=new Set(),RM=new Set();
 function dash(){$("emp").style.display=db.length?"none":"flex";const mx=SEL.auto?(db.map(r=>r.date).sort().pop()||""):dayRef(),sn=mx?add(mx,-5):"";ACT=new Set(db.filter(r=>r.date>=sn&&r.date<=mx).map(r=>r.line+"|"+r.model));const s30=mx?add(mx,-30):"",r30=db.filter(r=>r.date>=s30&&r.date<=mx);RL=new Set(r30.map(r=>r.line));RM=new Set(r30.map(r=>r.model));dash0();dash2()}
 function dash2(){
- const sh=$("ss").value,ln=$("sl").value,md=$("so").value;
- const rows=db.filter(r=>(!ln||r.line==ln)&&(!md||r.model==md)&&(ln||md||ACT.has(r.line+"|"+r.model)));
- const P=periods(curRef());
+ const sh=$("ss").value,ln=$("sl").value,md=$("so").value,y=+$("sy").value,mo=+$("sm").value;
+ const rows=db.filter(r=>(!ln||r.line==ln)&&(!md||r.model==md)&&(ln||md||ACT.has(r.line+"|"+r.model))),inY=rows.filter(r=>+r.date.slice(0,4)==y&&(!mo||+r.date.slice(5,7)==mo));
+ const ref=(inY.length?inY:rows).map(r=>r.date).sort().pop()||S(new Date()),P=periods(ref);
  const AA=P.map(p=>agg(rows.filter(r=>r.shift=="A"&&p.t(r)))),CC=P.map(p=>agg(rows.filter(r=>r.shift=="C"&&p.t(r))));
  [["c1","t1","Month","UPH & HS ST BY MONTH"],["c5","t5","Week","UPH & HS ST BY WEEK"],["c6","t6","Day","UPH & HS ST BY DAY"]].forEach(([cv,tb,g,tt])=>{const ix=P.map((p,i)=>p.g==g?i:-1).filter(i=>i>=0),Q=ix.map(i=>P[i]),a=ix.map(i=>AA[i]),c=ix.map(i=>CC[i]);
   pchart(cv,Q,a,c,TC,GC2,tr(tt));
@@ -700,7 +682,7 @@ function dash2(){
   table.classList.add("summary-table");table.innerHTML=summaryTable(Q,a,c,total,null,"–");
  });
  const selectedPeriods=P.filter(p=>p.g==KP),selectedPeriod=selectedPeriods[selectedPeriods.length-1]||P[P.length-1];
- const ct=rows.filter(selectedPeriod.t).filter(r=>!sh||r.shift==sh),t5=(shift,key)=>{const m=new Map();ct.filter(r=>r.shift==shift).forEach(r=>{(m.get(r[key])||m.set(r[key],[]).get(r[key])).push(r)});return[...m].map(([k,a])=>({k,v:agg(a)})).filter(x=>x.v).sort((p,q)=>p.v.pct-q.v.pct).slice(0,5)};
+ const ct=rows.filter(selectedPeriod.t).filter(r=>!sh||r.shift==sh),t5=(shift,key)=>{const m=new Map();ct.filter(r=>r.shift==shift).forEach(r=>{(m.get(r[key])||m.set(r[key],[]).get(r[key])).push(r)});return[...m].map(([k,a])=>({k,v:agg(a),models:key=="line"?[...new Set(a.map(r=>r.model))].sort():[]})).filter(x=>x.v).sort((p,q)=>p.v.pct-q.v.pct).slice(0,5)};
  const tb5=(el,arr,nm)=>{$(el).innerHTML=`<thead><tr><th>${nm}</th><th>Production Qty</th><th>UPH</th><th>HS ST</th></tr></thead><tbody>`+(arr.length?arr.map(x=>`<tr><td>${esc(String(x.k))}</td><td>${f0(x.v.q)}</td><td>${f0(x.v.uph)}</td><td class="pct ${cls(x.v.pct)}">${Math.round(x.v.pct*100)}%</td></tr>`).join(""):'<tr><td colspan="4">No Data</td></tr>')+"</tbody>"};
  $("tA").innerHTML=rk(t5("A","model"));$("tC").innerHTML=rk(t5("C","model"));$("lA").innerHTML=tl(t5("A","line"));$("lC").innerHTML=tl(t5("C","line"));
  {const gi=P.map((p,i)=>p.g==KP?i:-1).filter(i=>i>=0),cp=P[gi[gi.length-1]],pp=P[gi[gi.length-2]]||{l:"",t:()=>false},sr=rows.filter(r=>!sh||r.shift==sh),ag=p=>agg(sr.filter(p.t)),a=ag(cp),b=ag(pp),ser=gi.map(i=>ag(P[i]));
@@ -778,8 +760,8 @@ const LBL2={id:"lbl2",afterDatasetsDraw(c){
 }};
 Chart.register(LBL2);
 const nd='<div class="hint">No Data</div>';
-const rk=a=>a.length?a.map((x,i)=>{const p=Math.round(x.v.pct*100);return`<div class="rk"><span class="n">${i+1}</span><span>${esc(String(x.k))}</span><div class="br"><i style="width:${Math.min(100,p)}%;background:${x.v.pct>=.9?"#34d399":x.v.pct>=.7?"#fbbf24":"#f87171"}"></i></div><b class="${cls(x.v.pct)}">${p}%</b><small>UPH ${f0(x.v.uph)} · SX ${f0(x.v.q)}</small></div>`}).join(""):nd;
-const tl=a=>a.length?a.map(x=>`<div class="tl ${cls(x.v.pct)}"><span>${esc(String(x.k))}</span><b class="${cls(x.v.pct)}">${Math.round(x.v.pct*100)}%</b><small>UPH ${f0(x.v.uph)} · SX ${f0(x.v.q)}</small></div>`).join(""):nd;
+const rk=a=>a.length?a.map((x,i)=>{const p=Math.round(x.v.pct*100);return`<div class="rk ${cls(x.v.pct)}"><span class="n">${i+1}</span><span>${esc(String(x.k))}</span><div class="br"><i style="width:${Math.min(100,p)}%;background:${x.v.pct>=.9?"#34d399":x.v.pct>=.7?"#fbbf24":"#f87171"}"></i></div><b class="${cls(x.v.pct)}">${p}%</b><small>UPH ${f0(x.v.uph)} · SX ${f0(x.v.q)}</small></div>`}).join(""):nd;
+const tl=a=>a.length?a.map(x=>`<div class="tl ${cls(x.v.pct)}"><span>${esc(String(x.k))}</span><b class="${cls(x.v.pct)}">${Math.round(x.v.pct*100)}%</b><small>UPH ${f0(x.v.uph)} · SX ${f0(x.v.q)}</small><small class="model-info">${tr("Model")}: ${x.models.map(m=>esc(String(m))).join(", ")}</small></div>`).join(""):nd;
 let SEL={auto:true,y:0,m:0,w:0,d:0};
 const mm=n=>String(n).padStart(2,"0"),latest=()=>db.length?db.map(r=>r.date).sort().pop():S(new Date());
 const selFromDate=s=>{SEL.y=+s.slice(0,4);SEL.m=+s.slice(5,7);SEL.w=iso(s)[1];SEL.d=+s.slice(8)};
@@ -791,29 +773,27 @@ const SP=[["y","Year",2000,2100],["m","Month",1,12],["w","Week",1,53],["d","Day"
 const selHTML=()=>'<span class="selp"><b>SELECT PERIOD</b>'+SP.map(([k,t,a,b])=>`<span class="spn sp-${k}"><small>${t}</small><span class="rw"><span class="sb"><button type="button" data-k="${k}" data-s="1">▲</button><button type="button" data-k="${k}" data-s="-1">▼</button></span><input type="number" data-k="${k}" min="${a}" max="${b}"></span></span>`).join("")+'<button type="button" class="b g" data-k="auto">Latest</button></span>';
 const syncInputs=()=>{document.querySelectorAll(".selp input").forEach(i=>i.value=SEL[i.dataset.k]);const sy=$("sy");if([...sy.options].some(o=>o.value==SEL.y))sy.value=SEL.y;$("sm").value=SEL.m;$("sw").value=SEL.w};
 function applySel(){if(SEL.auto)selFromDate(curRef());syncInputs();if(!SEL.auto){const sy=$("sy");if([...sy.options].some(o=>o.value==SEL.y))sy.value=SEL.y;$("sm").value=SEL.m}dash();render()}
-function setK(k,v){
- if(SEL.auto)selFromDate(curRef());
- SEL.auto=false;
- const s=SP.find(x=>x[0]==k);
- SEL[k]=Math.max(s[2],Math.min(s[3],v));
- if(k!=="w"){
-   const date=dayRef();
-   selFromDate(date);
-   $("ref").value=date;
- }
- applySel();
-}
+function setK(k,v){if(SEL.auto)selFromDate(curRef());SEL.auto=false;const s=SP.find(x=>x[0]==k);SEL[k]=Math.max(s[2],Math.min(s[3],v));applySel()}
 document.addEventListener("click",e=>{const t=e.target.closest("button[data-k]");if(!t)return;
  document.querySelectorAll(".selp button[data-k]").forEach(b=>b.classList.remove("tap"));t.classList.add("tap");setTimeout(()=>t.classList.remove("tap"),700);
- const k=t.dataset.k;if(k=="auto"){$("ref").value=latest();SEL.auto=true;applySel()}else setK(k,SEL[k]+(+t.dataset.s))});
+ const k=t.dataset.k;if(k=="auto"){SEL.auto=true;applySel()}else setK(k,SEL[k]+(+t.dataset.s))});
 document.addEventListener("change",e=>{const t=e.target;if(t.tagName=="INPUT"&&t.dataset.k)setK(t.dataset.k,+t.value||SEL[t.dataset.k])});
 $("ref").addEventListener("input",()=>{SEL.auto=true;applySel()});
 document.querySelectorAll(".selhost").forEach(h=>h.innerHTML=selHTML());
 async function dlBlob(name,b){if(dl){try{await dl.save({filename:name,data:await b.arrayBuffer()});return}catch(e){if(e.code=="declined")return}}const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
 async function snap(el,name){if(!window.html2canvas)return toast("Capture library has not loaded");toast("Capturing…");
  const w=[...el.querySelectorAll(".wrap")].concat(el.classList.contains("wrap")?[el]:[]),sv=w.map(x=>[x.style.maxHeight,x.style.overflow]);w.forEach(x=>{x.style.maxHeight="none";x.style.overflow="visible"});
- try{const bg=getComputedStyle(el).backgroundColor,cv=await html2canvas(el,{scale:2,backgroundColor:el.closest(".dk")?"#0b1636":(bg&&bg!="rgba(0, 0, 0, 0)"?bg:getComputedStyle(document.body).backgroundColor),ignoreElements:e=>e.classList&&e.classList.contains("cam")});
-  const blob=await new Promise(r=>cv.toBlob(r,"image/png"));
+ try{if(document.fonts&&document.fonts.ready)await document.fonts.ready;await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+  const rect=el.getBoundingClientRect(),bg=getComputedStyle(el).backgroundColor,dpr=window.devicePixelRatio||1,scale=Math.min(4,Math.max(3,dpr));
+  const captureWidth=Math.ceil(Math.max(el.clientWidth,el.scrollWidth,rect.width)),captureHeight=Math.ceil(Math.max(el.clientHeight,el.scrollHeight,rect.height));
+  const captured=await html2canvas(el,{scale,width:captureWidth,height:captureHeight,useCORS:true,logging:false,backgroundColor:el.closest(".dk")?"#0b1636":(bg&&bg!="rgba(0, 0, 0, 0)"?bg:getComputedStyle(document.body).backgroundColor),ignoreElements:e=>e.classList&&e.classList.contains("cam"),onclone:(doc,clone)=>{
+   clone.querySelectorAll(".cam").forEach(x=>x.style.display="none");
+   clone.querySelectorAll("*").forEach(x=>{const s=getComputedStyle(x);if(s.backdropFilter!="none"||s.webkitBackdropFilter!="none"){x.style.backdropFilter="none";x.style.webkitBackdropFilter="none"}});
+  }});
+  const cv=document.createElement("canvas"),targetWidth=Math.ceil(captureWidth*scale),targetHeight=Math.ceil(captureHeight*scale);
+  cv.width=targetWidth;cv.height=targetHeight;
+  cv.getContext("2d").drawImage(captured,0,0,targetWidth,targetHeight);
+  const blob=await new Promise(r=>cv.toBlob(r,"image/png",1));
   try{await navigator.clipboard.write([new ClipboardItem({"image/png":blob})]);toast("Image copied – paste (Ctrl+V) into Word/Excel")}catch(e){await dlBlob(name||"image.png",blob);toast("Copy failed; PNG downloaded")}}
  catch(x){toast("Capture error: "+(x&&x.message||x))}
  w.forEach((x,i)=>{x.style.maxHeight=sv[i][0];x.style.overflow=sv[i][1]})}
@@ -832,16 +812,7 @@ Chart.register(D3P);
 let KP="Month",UI0=null;const KN={Year:"Year",Month:"Month",Week:"Week",Day:"Day"},UIK="uph_f2_ui";
 const uiGet=()=>{const g=id=>$(id)?$(id).value:"",o={tab:document.querySelector(".tab.on").id,SEL:{...SEL},KP};["ref","rm","sy","sm","ss","sl","so","hv","q","f1","f2","fsh","m1","m2"].forEach(k=>o[k]=g(k));return o};
 const uiSave=()=>{try{localStorage.setItem(UIK,JSON.stringify(uiGet()));return true}catch(e){return false}};
-(function(){
- if(new URLSearchParams(location.search).get("local")!=="1")return;
- let s=null;
- try{s=JSON.parse(localStorage.getItem(UIK)||"null")}catch(e){}
- if(!s)return;
- UI0=s;
- if(s.SEL)Object.assign(SEL,s.SEL);
- if(s.KP)KP=s.KP;
- ["ref","hv","q","f1","f2","fsh","m1","m2"].forEach(k=>{if(s[k]!=null&&$(k))$(k).value=s[k]});
-})();
+(function(){let s=null;try{s=JSON.parse(localStorage.getItem(UIK)||"null")}catch(e){}if(!s)return;UI0=s;if(s.SEL)Object.assign(SEL,s.SEL);if(s.KP)KP=s.KP;["ref","hv","q","f1","f2","fsh","m1","m2"].forEach(k=>{if(s[k]!=null&&$(k))$(k).value=s[k]})})();
 function uiRestore(){const s=UI0;if(!s)return;["rm","sy","sm","ss","sl","so"].forEach(k=>{const el=$(k);if(el&&s[k]!=null&&[...el.options].some(o=>o.value==s[k]))el.value=s[k]});syncInputs();all();if(s.tab&&$(s.tab))tab(s.tab)}
 document.addEventListener("click",e=>{const k=e.target.closest("[data-kp]");if(k){KP=k.dataset.kp;dash();return}const c=e.target.closest("[data-ca]");if(c){$("ss").value=c.dataset.ca;dash()}});
 $("sw").innerHTML=[...Array(53)].map((_,i)=>`<option value="${i+1}">Week ${i+1}</option>`).join("");
@@ -857,7 +828,7 @@ $("cl").onclick=clr;
 window.ed=id=>{const r=db.find(x=>x.id==id);edit=id;$("ft").textContent="Edit Record";$("fd").value=r.date;$("fs").value=r.shift;$("fl").value=r.line;$("fm").value=r.model;$("fq").value=r.qty;$("fw").value=r.wt;$("fn").value=r.ql;$("fu").value=r.st;$("fo").value=r.note||"";tab("in")};
 window.del=id=>{if(confirm("Delete this record?")){db=db.filter(x=>x.id!=id);save();all()}};
 ["fd","fs","fl","fm","fq","fw","fn","fu"].forEach(i=>$(i).oninput=prev);
-["q","f1","f2","fsh"].forEach(i=>$(i).oninput=renderH);$("ref").oninput=render;["sy","sm","ss","sl","so"].forEach(i=>$(i).onchange=dash);$("rs0").onclick=()=>{["ss","sl","so"].forEach(i=>$(i).value="");$("ref").value=latest();SEL.auto=true;applySel()};
+["q","f1","f2","fsh"].forEach(i=>$(i).oninput=renderH);$("ref").oninput=render;["sy","sm","ss","sl","so"].forEach(i=>$(i).onchange=dash);$("rs0").onclick=()=>{["ss","sl","so"].forEach(i=>$(i).value="");SEL.auto=true;applySel()};
 function tab(t){document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x.id==t));document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.t==t));if(t=="rp")render();if(t=="dk")dash()}
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>tab(b.dataset.t));
 async function saveFile(name,data){if(!dl){await dlBlob(name,new Blob([data]));return toast("File downloaded")}try{await dl.save({filename:name,data});toast("File saved")}catch(e){if(e.code!="declined")toast("Unable to download: "+(e.message||e.code))}}
@@ -927,204 +898,6 @@ $("xm").onclick=()=>{const v=(x,k)=>x?(k=="p"?+x.pct.toFixed(2):Math.round(x.uph
  const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(rows),"By Model");saveFile("performance-by-model.xlsx",xl(wb))};
 renderM();
 $("fd").value=S(new Date());
-all();
+(async()=>{await loadSharedState();all();})();
 (async()=>{try{dl=await claude.use("downloads")}catch(e){dl=null}})();
-</script>
-<script>
-// The shared report is read-only. The Excel importer still works on the local database.
-(() => {
-  const keyName = 'front-shared-key-v1';
-  const status = $('syncStatus');
-  const form = $('unlockForm');
-  const open = $('syncOpen');
-  const local = $('syncLocal');
-  const lock = $('syncLock');
-  const useLocal = new URLSearchParams(location.search).get('local') === '1';
-  let busy = false;
-  let shownVersion = '';
-  let latestDay = '';
-  let lastCheck = 0;
-  let activeCode = '';
-
-  const excelRows = $('excelRows');
-  const startInExcel = new URLSearchParams(location.search).get('view') === 'excel';
-
-  function showExcelRows() {
-    if (!latestDay) return;
-    $('f1').value = $('f2').value = latestDay;
-    $('q').value = $('fsh').value = '';
-    $('hv').value = 'x';
-    tab('hs');
-    renderH();
-  }
-  excelRows.onclick = showExcelRows;
-
-  function showLatestDay() {
-    KP = 'Day';
-    SEL.auto = true;
-    $('ref').value = latest();
-    selFromDate($('ref').value);
-    for (const field of ['rm','ss','sl','so','q','f1','f2','fsh','m1','m2']) $(field).value = '';
-    if (!$('dk').classList.contains('on')) tab('dk');
-    all();
-  }
-
-  function storedCode() {
-    try { return localStorage.getItem(keyName) || ''; }
-    catch { return ''; }
-  }
-
-  async function decodeReport(packet, code) {
-    if (packet.version !== 1 || typeof packet.payload !== 'string') throw new Error('format');
-    if (!/^[a-zA-Z0-9_-]{43}$/.test(code)) throw new Error('code');
-    const bytes = str => Uint8Array.from(atob(str), ch => ch.charCodeAt(0));
-    const key = await crypto.subtle.importKey('raw', bytes(code.replace(/-/g,'+').replace(/_/g,'/')), 'AES-GCM', false, ['decrypt']);
-    const data = bytes(packet.payload);
-    const plain = await crypto.subtle.decrypt({name:'AES-GCM', iv:data.subarray(0,12)}, key, data.subarray(12));
-    const stream = new Blob([plain]).stream().pipeThrough(new DecompressionStream('gzip'));
-    const report = await new Response(stream).json();
-    if (!Array.isArray(report.rows) || !report.rows.length ||
-        !report.rows.every(row => /^20\d\d-\d\d-\d\d$/.test(row.date) &&
-          /^[\w .()/-]+$/.test(row.line) && /^[\w .()/-]+$/.test(row.model) &&
-          /^\w+$/.test(row.id) && ['A','C'].includes(row.shift) &&
-          [row.qty,row.wt,row.ql,row.st].every(Number.isFinite)) ||
-        report.rows.map(row => row.date).sort().pop() !== report.latest ||
-        !Number.isFinite(Date.parse(report.updated))) throw new Error('format');
-    return report;
-  }
-
-  function display(report) {
-    const first = !shownVersion;
-    const newerDay = report.latest > latestDay;
-    const followExcel = first ? startInExcel :
-      $('hs').classList.contains('on') && $('hv').value === 'x' &&
-      $('f1').value === latestDay && $('f2').value === latestDay &&
-      !$('q').value && !$('fsh').value;
-    document.body.classList.remove('awaiting-report');
-    document.body.classList.add('shared');
-    db = report.rows;
-    if (first || (newerDay && $('dk').classList.contains('on'))) showLatestDay();
-    else {
-      if (SEL.auto && newerDay) {
-        $('ref').value = report.latest;
-        selFromDate(report.latest);
-      }
-      all();
-    }
-    latestDay = report.latest;
-    shownVersion = report.updated;
-    const dateLabel = latestDay.slice(5).split('-').reverse().join('/');
-    const count = db.filter(row => row.date === latestDay).length;
-    $('showLatest').textContent = 'Dashboard · ' + dateLabel;
-    excelRows.textContent = 'Xem ' + count + ' dòng Excel ngày ' + dateLabel;
-    excelRows.hidden = false;
-    if (followExcel) showExcelRows();
-    status.textContent = 'Báo cáo chung · Excel FRONT đến ' + report.latest.split('-').reverse().join('/') +
-      ' · Cập nhật ' + new Date(report.updated).toLocaleString('vi-VN', {timeZone:'Asia/Ho_Chi_Minh', dateStyle:'short',timeStyle:'short'});
-    open.hidden = form.hidden = true;
-    local.hidden = lock.hidden = $('showLatest').hidden = false;
-  }
-
-  async function refresh(code) {
-    if (!code) {
-      status.textContent = 'Nhập mã truy cập hoặc chọn tệp FRONT-access.txt.';
-      return;
-    }
-    if (busy || edit || $('in').classList.contains('on') || $('shb').style.display === 'flex') {
-      if (!busy && !shownVersion) status.textContent = 'Hoàn tất nhập liệu trước khi mở báo cáo chung.';
-      return;
-    }
-    busy = true;
-    lastCheck = Date.now();
-    const previous = status.textContent;
-    if (!shownVersion) status.textContent = 'Đang tải báo cáo chung…';
-    try {
-      const url = new URL('front-report.json', location.href);
-      url.searchParams.set('v', String(Date.now()));
-      const response = await fetch(url, {cache:'no-store', signal:AbortSignal.timeout(30000)});
-      if (!response.ok) throw new Error('fetch');
-      const report = await decodeReport(await response.json(), code);
-      if (edit || $('in').classList.contains('on') || $('shb').style.display === 'flex') {
-        status.textContent = previous;
-        return;
-      }
-      if (report.updated > shownVersion) display(report);
-      else status.textContent = previous.replace(' · Đang ngoại tuyến', '');
-      activeCode = code;
-      $('accessCode').value = '';
-      if (storedCode() !== code) {
-        try { localStorage.setItem(keyName, code); }
-        catch { status.textContent += ' · Mã chỉ dùng trong phiên này'; }
-      }
-    } catch (error) {
-      const wrongCode = error.name === 'OperationError' || error.message === 'code';
-      if (!shownVersion || wrongCode) {
-        form.hidden = false;
-        open.hidden = true;
-        status.textContent = wrongCode ? 'Kiểm tra lại mã truy cập FRONT.' : 'Chưa tải được báo cáo chung. Hãy thử lại.';
-      } else if (!previous.endsWith('Đang ngoại tuyến')) {
-        status.textContent = previous + ' · Đang ngoại tuyến';
-      }
-    } finally {
-      busy = false;
-    }
-  }
-
-  local.onclick = () => location.assign('?local=1');
-  lock.onclick = () => {
-    localStorage.removeItem(keyName);
-    location.replace(location.pathname);
-  };
-  open.onclick = () => location.assign(location.pathname);
-  function returnToLatest() {
-    if (!shownVersion) return;
-    showLatestDay();
-    refresh(activeCode);
-  }
-  $('showLatest').onclick = returnToLatest;
-  document.querySelector('nav [data-t="dk"]').addEventListener('click', returnToLatest);
-  window.addEventListener('pageshow', event => {
-    if (event.persisted && $('dk').classList.contains('on')) returnToLatest();
-  });
-  form.onsubmit = event => {
-    event.preventDefault();
-    refresh($('accessCode').value.trim());
-  };
-  $('accessFile').onchange = async event => {
-    const file = event.target.files[0];
-    event.target.value = '';
-    if (file && file.size <= 256) await refresh((await file.text()).trim());
-    else status.textContent = 'Chọn tệp FRONT-access.txt.';
-  };
-  function checkForUpdates() {
-    if (activeCode && !document.hidden && Date.now() - lastCheck >= 60000) refresh(activeCode);
-  }
-  document.addEventListener('visibilitychange', () => {
-    if (!document.hidden && $('dk').classList.contains('on') && latestDay && dayRef() !== latestDay) {
-      returnToLatest();
-    } else checkForUpdates();
-  });
-  window.addEventListener('online', () => { if (activeCode) refresh(activeCode); });
-  window.addEventListener('storage', event => {
-    if (event.key === keyName && !event.newValue && activeCode) location.reload();
-  });
-  setInterval(checkForUpdates, 300000);
-  const code = storedCode();
-  if (!useLocal) {
-    document.body.classList.add('awaiting-report');
-    local.hidden = false;
-    local.textContent = 'Bản riêng trên máy';
-    if (code) {
-      if ($('in').classList.contains('on')) tab('dk');
-      refresh(code);
-    } else {
-      status.textContent = 'Nhập mã hoặc chọn tệp FRONT-access.txt một lần để tự động xem báo cáo mới nhất trên trình duyệt này.';
-      form.hidden = false;
-    }
-  } else {
-    status.textContent = 'Dữ liệu trên máy này · Chỉ cập nhật khi nhập tệp hoặc chỉnh sửa tại đây';
-    open.hidden = false;
-  }
-})();
-
 </script></body></html>
