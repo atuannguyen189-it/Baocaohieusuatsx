@@ -10,7 +10,7 @@
 <style>
 :root{color-scheme:dark;--tx:#eef3ff;--mu:#9db0d6;--ok:#34d399;--wn:#fbbf24;--bad:#fb7185;--gl:rgba(255,255,255,.07);--gl2:rgba(255,255,255,.13);--bd:rgba(255,255,255,.16);--ln:rgba(255,255,255,.09);--grad:linear-gradient(135deg,#38bdf8,#6366f1 60%,#a855f7)}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;color:var(--tx);font:14px/1.45 "Segoe UI",Roboto,Arial,sans-serif;background:radial-gradient(circle at 12% 0%,rgba(99,102,241,.38),transparent 38%),radial-gradient(circle at 92% 8%,rgba(56,189,248,.26),transparent 36%),radial-gradient(circle at 60% 100%,rgba(168,85,247,.3),transparent 42%),linear-gradient(160deg,#080c24,#12124a 55%,#0a1a3a) fixed;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+body{margin:0;min-height:100vh;color:var(--tx);font:14px/1.45 system-ui,"Segoe UI",Roboto,sans-serif;background:radial-gradient(circle at 12% 0%,rgba(99,102,241,.38),transparent 38%),radial-gradient(circle at 92% 8%,rgba(56,189,248,.26),transparent 36%),radial-gradient(circle at 60% 100%,rgba(168,85,247,.3),transparent 42%),linear-gradient(160deg,#080c24,#12124a 55%,#0a1a3a) fixed;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
 p{color:var(--mu)}
 h3{margin:4px 0 12px;font-size:16px;font-weight:700}
 
@@ -20,13 +20,13 @@ header{margin:14px 18px 0;padding:14px 18px;border-radius:24px;background:var(--
 .logo{width:44px;height:44px;border-radius:14px;background:#fff;display:grid;place-items:center;box-shadow:0 8px 24px rgba(99,102,241,.35);flex:none;overflow:hidden}
 .logo img{width:100%;height:100%;object-fit:cover}
 .logo svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-header h1{margin:0;font-size:18px;font-weight:600;letter-spacing:.3px;color:#fff}
+header h1{margin:0;font-size:18px;font-weight:800;letter-spacing:.3px;color:#fff}
 header small{color:var(--mu);font-size:12px}
 .fr{display:inline-block;margin-left:10px;font:inherit;vertical-align:baseline;color:inherit;letter-spacing:inherit}
 .hr{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .lang-switch{display:flex;gap:4px;padding:3px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.05)}
 .lang-switch button{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:0;border-radius:7px;padding:5px 8px;color:var(--mu);background:transparent;font-size:18px;line-height:1;cursor:pointer}
-.lang-switch button span{font-size:9px;font-weight:600;line-height:1}
+.lang-switch button span{font-size:9px;font-weight:800;line-height:1}
 .lang-switch svg{display:block;width:28px;height
   
   :18px;border-radius:3px;box-shadow:0 0 0 1px rgba(255,255,255,.25)}
@@ -76,7 +76,7 @@ button.b.d{background:linear-gradient(135deg,#fb7185,#e11d48);box-shadow:0 6px 1
 .kg .kc:nth-child(3)::before{content:"🎯"}
 .kg .kc:nth-child(4)::before{content:"🏭"}
 .kg .kc>span{color:var(--mu);font-size:15px;font-weight:600;letter-spacing:.3px}
-.kc b{font-size:48px;font-weight:600;color:#fff;letter-spacing:-.5px}
+.kc b{font-size:48px;font-weight:800;color:#fff;letter-spacing:-.5px}
 .kc small{font-size:18px}
 .kc svg{width:100%;height:30px;margin-top:6px}
 
@@ -96,7 +96,7 @@ button.b.d{background:linear-gradient(135deg,#fb7185,#e11d48);box-shadow:0 6px 1
 .tot3{flex:1;display:flex;flex-direction:column;gap:10px;min-height:260px}
 .tb{flex:1;padding:12px 14px;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid var(--ln);display:flex;flex-direction:column;justify-content:center}
 .tot3 .tt{color:var(--mu);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.5px}
-.tot3 .tn{font-size:28px;font-weight:600;color:#fff;letter-spacing:-.5px}
+.tot3 .tn{font-size:28px;font-weight:800;color:#fff;letter-spacing:-.5px}
 .tot3 .tr{display:flex;gap:12px;font-size:12px;font-weight:700;margin-top:2px}
 .tot3 .tr .a{color:#7dd3fc}.tot3 .tr .c{color:#fcd34d}
 .sp2{display:flex;height:8px;border-radius:999px;overflow:hidden;margin-top:8px;background:rgba(255,255,255,.08)}
@@ -129,7 +129,7 @@ button.b.d{background:linear-gradient(135deg,#fb7185,#e11d48);box-shadow:0 6px 1
 .rw{display:flex;align-items:center;gap:4px}
 .cam{float:right;background:var(--gl2);border:1px solid var(--bd);color:var(--tx);border-radius:999px;padding:2px 10px;font-size:12px;cursor:pointer}
 .cv{height:320px;position:relative}
-.report-section-title{display:flex;align-items:center;gap:10px;margin:2px 0 8px;padding:0 0 8px;border-bottom:1px solid var(--ln);color:var(--tx);font-size:14px;font-weight:600;letter-spacing:.5px}
+.report-section-title{display:flex;align-items:center;gap:10px;margin:2px 0 8px;padding:0 0 8px;border-bottom:1px solid var(--ln);color:var(--tx);font-size:14px;font-weight:800;letter-spacing:.5px}
 .report-section-title .num{display:grid;place-items:center;width:26px;height:26px;border-radius:9px;background:var(--grad);color:#fff;font-size:12px;flex:none}
 
 /* Bảng */
@@ -148,22 +148,22 @@ td.qb{color:#93c5fd}
 tbody.cb tr:last-child td{border-bottom:2px solid var(--bd)}
 tr.e td{border-bottom:2px solid var(--bd)}
 tr.ta td{background:rgba(52,211,153,.14);font-weight:700}
-tr.tt td{background:rgba(96,165,250,.2);font-weight:600}
+tr.tt td{background:rgba(96,165,250,.2);font-weight:800}
 #mini td:first-child,#mini th:first-child{font-weight:700;color:var(--tx)}
 .summary-table td.mtitle{background:var(--gl)}
 .summary-table tr.avg td,.summary-table tr.total td{background:rgba(251,191,36,.22);font-weight:700}
 .mini td:first-child{text-align:center;font-weight:600}
 
 /* Bảng tổng hợp nhóm (gt2) */
-.gt2 td.mg{background:transparent;color:var(--tx);font-weight:600;vertical-align:middle;font-size:15px}
+.gt2 td.mg{background:transparent;color:var(--tx);font-weight:800;vertical-align:middle;font-size:15px}
 .gt2 td.mg.gA{color:#60a5fa}
 .gt2 td.mg.gC{color:#c084fc}
 .gt2 tbody tr:not(.tr9) td:first-child:not(.mg){font-weight:500;color:var(--tx)}
 .gt2 tr.gs td{border-top:3px solid rgba(255,255,255,.5)}
 .gt2 tbody tr{cursor:pointer}
 .gt2 tbody tr:hover td{background:rgba(255,255,255,.12)}
-.gt2 tr.travg td{background:rgba(251,191,36,.16);color:#fde68a;font-weight:600}
-.gt2 tr.tr9 td,.tr9 td{background:rgba(251,191,36,.22);color:#fde68a;font-weight:600}
+.gt2 tr.travg td{background:rgba(251,191,36,.16);color:#fde68a;font-weight:800}
+.gt2 tr.tr9 td,.tr9 td{background:rgba(251,191,36,.22);color:#fde68a;font-weight:800}
 
 @media print{header,nav,.bar,.noprint{display:none}main{margin:0;border:0;background:#fff;box-shadow:none}}
 @media(max-width:900px){.dc,.dc.w2{grid-column:1/-1}.r3{grid-template-columns:1fr}}
@@ -174,7 +174,7 @@ tr.tt td{background:rgba(96,165,250,.2);font-weight:600}
 body{display:grid;grid-template-columns:278px minmax(0,1fr);align-items:start}
 .side{position:sticky;top:14px;height:calc(100vh - 28px);margin:14px 0 14px 14px;padding:22px 18px;display:flex;flex-direction:column;border-radius:26px;background:rgba(20,24,56,.55);border:1px solid var(--bd);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 20px 50px rgba(2,6,30,.5);overflow:auto}
 .sbrand{display:flex;align-items:center;gap:12px;padding:4px 6px 6px}
-.sbrand b{display:block;font-size:20px;font-weight:600;color:#fff;letter-spacing:.3px}
+.sbrand b{display:block;font-size:20px;font-weight:800;color:#fff;letter-spacing:.3px}
 .sbrand small{color:var(--mu);font-size:11px;letter-spacing:1.4px}
 .side nav{display:flex;flex-direction:column;gap:10px;padding:26px 0 0;margin:0}
 .side nav button{width:100%;justify-content:flex-start;padding:13px 16px;border-radius:16px;background:rgba(255,255,255,.07);border:1px solid var(--bd);font-size:15px;color:#dbe4ff;box-shadow:none}
@@ -184,11 +184,11 @@ body{display:grid;grid-template-columns:278px minmax(0,1fr);align-items:start}
 .sprof{margin-top:auto;display:flex;gap:12px;align-items:center;padding:14px;border-radius:18px;background:rgba(255,255,255,.07);border:1px solid var(--bd)}
 .sprof b{display:block;font-size:13px;color:#fff}
 .sprof small{color:var(--mu);font-size:12px}
-.av{width:42px;height:42px;border-radius:50%;background:var(--grad);display:grid;place-items:center;font-weight:600;color:#fff;flex:none}
+.av{width:42px;height:42px;border-radius:50%;background:var(--grad);display:grid;place-items:center;font-weight:800;color:#fff;flex:none}
 .content{min-width:0;padding:14px 18px 18px 14px}
 .content main{margin:0}
 header.top{margin:0 0 16px;padding:8px 4px;background:none;border:0;border-radius:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
-header.top h1{font-size:26px;font-weight:600;letter-spacing:0}
+header.top h1{font-size:26px;font-weight:800;letter-spacing:0}
 header.top small{font-size:13px}
 @media(max-width:900px){
  body{grid-template-columns:1fr}
@@ -298,7 +298,7 @@ body[data-theme="light"] .tl b.bad{color:var(--bad)}
 #frontSync,#unlockForm{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
 #frontSync{background:var(--gl);border:1px solid var(--bd);padding:10px 14px;border-radius:16px;margin:0 0 14px;color:var(--tx);font-size:13px}
 #frontSync [hidden],#clr[hidden],.lockedFront main,.lockedFront nav,.lockedFront #svb,.lockedFront #cnt{display:none!important}
-.cloudLabel{font-weight:600;letter-spacing:.2px}
+.cloudLabel{font-weight:800;letter-spacing:.2px}
 #syncStatus{flex:1 1 240px;color:var(--ok);line-height:1.5}
 #frontSync.warn #syncStatus{color:var(--wn)}
 #frontSync .b{font-size:12px;white-space:nowrap;cursor:pointer}
@@ -309,22 +309,149 @@ body[data-theme="light"] .tl b.bad{color:var(--bad)}
 .lockedFront #syncLocal{background:transparent}
 #frontSync button:disabled,.b:disabled{opacity:.55;cursor:wait}
 
+/* FRONT */
+body,button,input,select,textarea{font-family:Tahoma,"Malgun Gothic",Arial,sans-serif}
+html:lang(ko) body,html:lang(ko) :is(button,input,select){font-family:"Malgun Gothic","Apple SD Gothic Neo",sans-serif;word-break:keep-all}
+body[data-theme=light]{background:#fff6cf;--grad:linear-gradient(110deg,#13455a,#09665f);--bd:#d8dfe0;--mu:#465965;--tx:#162f3a}
+body[data-theme=light] :is(.side,main,.dc,.kc,#frontSync,.sl,.sec,.sprof,.seg,.selp,.lang-switch){background:white;box-shadow:0 2px 5px #4739150a;border-color:#dde2df}
+body[data-theme=light] .side,body[data-theme=light] main{box-shadow:0 5px 18px #58471a0c;border-color:#e5dec2}
+.side,.content main,#frontSync,.dc,.kc,.sl,.sprof{border-radius:14px}
+header.top h1{font-size:clamp(21px,2.35vw,34px);font-weight:900;line-height:1.25;letter-spacing:-.4px}
+header.top h1 .fr{font:inherit;vertical-align:baseline;margin:0 0 0 5px;letter-spacing:inherit;border-left:3px solid #ecad24;padding-left:10px}
+.side nav{gap:6px}
+.side nav button,button.b,.seg button,.lang-switch button{border-radius:9px;transition:background-color .24s,color .2s,box-shadow .24s,border-color .24s,transform .18s}
+body[data-theme=light] .side nav button{background:transparent;border-color:transparent;color:#344e58}
+body[data-theme=light] .side nav button:hover,body[data-theme=light] :is(.lang-switch,.seg) button:hover{background:#fff1be;color:#40350e}
+body[data-theme=light] .side nav button.on,body[data-theme=light] :is(.lang-switch,.seg) button.on{background:#114e54;color:white;border-color:#114e54;box-shadow:inset 4px 0 #ffc747,0 3px 7px #143c4117}
+body[data-theme=light] button.b{box-shadow:none}
+body[data-theme=light] .lang-switch button{color:#304653}
+body[data-theme=light] .dc h4{border-left:3px solid #e5ad2c;padding-left:9px;letter-spacing:0}
+body[data-theme=light] th{background:#edf4f3;color:#183f45}
+button:focus-visible{outline:3px solid #d39400;outline-offset:2px}
+.lang-switch svg{height:18px}
+@media screen and (prefers-reduced-motion:no-preference){
 
-@media (hover:hover) and (pointer:fine){
- .kc,.dc{transition:border-color .16s ease}
- .kc:hover,.dc:hover{border-color:rgba(165,221,255,.68)}
- body[data-theme="light"] :is(.kc,.dc):hover{border-color:#76acd5}
- button:enabled:hover{filter:brightness(1.09);outline:1px solid rgba(152,211,255,.58);outline-offset:1px}
- body[data-theme="light"] button:enabled:hover{outline-color:#76acd5}
+ .seg button.on,.lang-switch button.on{animation:selectItem .26s ease-out}
+
+ @keyframes selectItem{50%{transform:translateY(-2px)}}
 }
-@media (prefers-reduced-motion:reduce){
- .kc,.dc{transition:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media(max-width:900px){body{grid-template-columns:minmax(0,1fr)}.side nav button{padding:9px;font-size:13px}.hr,.bar,.sl{max-width:100%;gap:6px}.sprof{display:none}.side{padding:10px}.side nav{padding-top:6px}.grid>* ,label,input,select{min-width:0;max-width:100%}}
+.kg .kc::before,.dc h4::before{display:none}
+.kg .kc{display:flex;flex-direction:column;align-items:flex-start;gap:4px;border-top:3px solid #389a91}
+.kg .kc:nth-child(2){border-top-color:#4088bf}
+.kg .kc:nth-child(3){border-top-color:#eab032}
+.kg .kc:nth-child(4){border-top-color:#cc7956}
+.kg .kc>span{font-size:14px;min-height:2.9em}
+.kg .kc b{font-size:clamp(28px,2.6vw,44px);font-variant-numeric:tabular-nums}
+.kg .kc small{font-size:15px}
+body[data-theme=light] .selp button[data-k="auto"]{background:#11565b;box-shadow:none}
+.seg,.selp{border-radius:12px}
+.selhost,.selp,.seg{max-width:100%;flex-wrap:wrap;min-width:0}
+@media(max-width:700px){.selp{width:100%;justify-content:space-between}.r3,.dg,.bar>*{max-width:100%;min-width:0}.r3{grid-template-columns:minmax(0,1fr)}.seg button{padding:6px 9px}.sl{padding:8px}.bar{flex-wrap:wrap}.t4{grid-template-columns:minmax(0,1fr)}}
+/* Graphite */
+body[data-theme=dark]{
+ background:#121212;--tx:#f7f7f5;--mu:#c3c3c0;--gl:#292929;--gl2:#383838;--bd:#515151;--ln:#414141;
+ --grad:linear-gradient(120deg,#efb440,#ffd782);--ok:#53e0ac;--bad:#ff858e;--wn:#ffcf6c
+}
+body[data-theme=dark] :is(.side,main,#frontSync){background:#1d1d1d;border:1px solid #444;box-shadow:0 5px 16px #0005}
+body[data-theme=dark] :is(.dc,.sl,.kc,.sec,.sprof,.selp,.tl){background:#292929;border-color:#515151;box-shadow:0 3px 9px #0003,inset 0 1px #ffffff09}
+body[data-theme=dark] .kg .kc{background:linear-gradient(145deg,#343434,#252525);border-top-color:#52d5b4}
+body[data-theme=dark] .kg .kc:nth-child(2){border-top-color:#8cbdea}
+body[data-theme=dark] .kg .kc:nth-child(3){border-top-color:#ffd174}
+body[data-theme=dark] .kg .kc:nth-child(4){border-top-color:#f49483}
+body[data-theme=dark] :is(.seg,.lang-switch,input,select,select option,.wrap,.rk){background:#1c1c1c;color:#f5f5f3;border-color:#575757}
+body[data-theme=dark] :is(.side nav button,.seg button,.lang-switch button,button.b.g,.cam,[id=cnt]){background:#343434;color:#eee;border-color:#555;box-shadow:none}
+body[data-theme=dark] :is(.side nav button,.seg button,.lang-switch button,button.b.g):hover{background:#494437;border-color:#d6a84f;color:#ffdf9f}
+body[data-theme=dark] :is(.side nav button.on,.seg button.on,.lang-switch button.on,button.b:not(.g),.av,.selp button[data-k=auto],.num){background:#ffce70;color:#231b0c;border-color:#ffce70;box-shadow:none}
+body[data-theme=dark] .side nav button.on{box-shadow:inset 4px 0 #fff0b9}
+body[data-theme=dark] .dc h4{border-left:3px solid #ffce70;padding-left:9px}
+body[data-theme=dark] th{background:#383838;color:#fff}
+body[data-theme=dark] :is(.sbrand b,.kc b,.dc h4,.sprof b,.tl b:not(.ok,.bad,.wn)){color:#fafafa}
+body[data-theme=dark] :is(.seg,.selp) button:not(.on):not([data-k=auto]){background:transparent;color:#ddd}
+body[data-theme=dark] :is(.seg,.selp) button:not(.on):hover{background:#514732;color:white}
+body[data-theme=dark] .side nav button.on svg{stroke:currentColor}
+
+body[data-theme=dark] :is(.side nav,.seg,.lang-switch) button.on:hover{background:#ffd888;color:#211a0a;border-color:#ffd888}
+body[data-theme=dark] .side nav button.on svg{color:inherit}
+@media(prefers-reduced-motion:no-preference){body,body :is(.side,main,.dc,.kc,.sl,#frontSync){transition:background-color .25s,color .2s,border-color .25s}}
+/* Light theme: leave the page visible between independent panels. */
+.filter-panel{display:contents}
+@media screen{
+ body[data-theme=light] .side,body[data-theme=light] .content main,body[data-theme=light] .sl.filter-row{
+  padding:0;background:transparent!important;border:0;box-shadow:none!important;backdrop-filter:none;-webkit-backdrop-filter:none
+ }
+ body[data-theme=light] .side nav{padding:14px 0;gap:10px}
+ body[data-theme=light] .side nav button:not(.on):not(:hover),body[data-theme=light] :is(.sbrand,.sprof,.filter-panel,.bar,.grid,.cv,.wrap,.kpi span){
+  background:#fff;border:1px solid #e3dfce;box-shadow:0 2px 5px #4739150a;border-radius:12px
+ }
+ body[data-theme=light] .side nav button{border-radius:12px}
+ body[data-theme=light] .side nav button:not(.on):hover{background:#fffdf4;border-color:#dfb957}
+ body[data-theme=light] :is(.sbrand,.bar,.grid,.cv){padding:14px}
+ body[data-theme=light] .filter-row{gap:12px}
+ body[data-theme=light] .filter-panel{display:flex;align-items:end;flex-wrap:wrap;gap:10px;max-width:100%;min-width:0;padding:12px}
+ body[data-theme=light] .filter-panel:first-child{flex:1 1 auto}
+ body[data-theme=light] .filter-panel .selp{padding:0;border:none;box-shadow:none}
+ body[data-theme=light] .filter-panel label{flex:1 0 auto}
+ body[data-theme=light] .filter-panel select{width:100%}
+ body[data-theme=light] #kp .kc{border-top-color:var(--accent,#389a91)}
+ body[data-theme=light] .kg .kc:nth-child(2){--accent:#4088bf}
+ body[data-theme=light] .kg .kc:nth-child(3){--accent:#e5ad2c}
+ body[data-theme=light] .kg .kc:nth-child(4){--accent:#cc7956}
+}
+@media screen and (max-width:900px){
+ body[data-theme=light] .side nav{padding:10px 0 2px;gap:8px}
+ body[data-theme=light] .side nav button{flex:auto;justify-content:center}
+ body[data-theme=light] .filter-panel{width:100%;gap:8px}
+}
+
+/* Pointer feedback and section navigation */
+@media screen {
+ body[data-theme=light]{--highlight:#127570;--hover-fill:#d8f2e9;--hover-ink:#073f40;--halo:#12757033}
+ body[data-theme=dark]{--highlight:#ffcb66;--hover-fill:#594729;--hover-ink:#fff1c9;--halo:#ffcb6636}
+ button:enabled,select:enabled,input:is([type=date],[type=file]){cursor:pointer}
+ body[data-theme] .side nav button,body[data-theme] button.b,body[data-theme] .seg button,body[data-theme] .lang-switch button,.cam,.sb button{
+  transition:background-color .2s,color .18s,border-color .2s,box-shadow .22s,transform .18s,filter .18s;
+ }
+ body[data-theme] :is(.dc,.kg .kc){
+  transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease,background-color .22s;
+ }
+ body[data-theme] :is(input,select):focus-visible{outline:2px solid var(--highlight);outline-offset:2px}
+ body[data-theme] .side nav button svg{transition:transform .22s}
+}
+@media screen and (hover:hover) and (pointer:fine){
+ body[data-theme] .side nav button:not(.on):hover,
+ body[data-theme] :is(.lang-switch,.seg) button:not(.on):enabled:hover{
+  background:var(--hover-fill)!important;color:var(--hover-ink)!important;border-color:var(--highlight)!important;
+  box-shadow:inset 5px 0 var(--highlight),0 3px 10px var(--halo)!important
+ }
+ body[data-theme] :is(button.b,.cam,.sb button,.lang-switch button,.seg button):enabled:hover{
+  box-shadow:0 0 0 2px var(--highlight),0 4px 10px var(--halo)!important;filter:brightness(1.08)
+ }
+ body[data-theme] :is(input,select):enabled:hover{border-color:var(--highlight);box-shadow:0 0 0 3px var(--halo)}
+ body[data-theme] :is(.dc,.kg .kc):hover{box-shadow:0 0 0 2px var(--highlight),0 7px 16px var(--halo)!important}
+ body[data-theme] .wrap tbody tr:hover td{background-color:var(--halo)}
+}
+@media screen and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ body[data-theme] .side nav button:hover svg{transform:scale(1.16)}
+ body[data-theme] .side nav button:hover{transform:translateX(3px)}
+ body[data-theme] :is(.dc,.kg .kc):hover{transform:translateY(-3px)}
+ body[data-theme] :is(button.b,.cam,.sb button,.seg button,.lang-switch button):enabled:hover{transform:translateY(-2px)}
+}
+@media screen and (prefers-reduced-motion:no-preference){
+ body[data-theme] button:enabled:active{transform:scale(.94)!important;transition-duration:.07s}
+ .tab.on{animation:openTab .42s cubic-bezier(.2,.78,.28,1)}
+ @keyframes openTab{from{opacity:.08;transform:translateY(18px)}to{opacity:1;transform:none}}
+ .side nav button.on{animation:tabPulse .48s ease-out}
+ @keyframes tabPulse{0%{outline:0 solid var(--highlight)}100%{outline:6px solid transparent}}
+ .tab.on > :is(.grid,.wrap,#rpc,.kpi),.tab.on .kg,.tab.on .dg{animation:showDetails .38s .08s ease-out backwards}
+ @keyframes showDetails{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 }
 </style></head><body class="lockedFront">
 <aside class="side"><div class="sbrand"><span class="logo"><img id="sidebarLogo" alt="H&amp;S TECH logo"></span><div><b>H&amp;S TECH</b><small>PRODUCTION REPORT</small></div></div>
 <nav><button data-t="dk" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Dashboard</button><button data-t="rp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></svg>Report</button><button data-t="in"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>Data Entry</button><button data-t="hs"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>History &amp; Search</button><button data-t="db"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg>Data</button></nav>
 <div class="sprof"><span class="av">TH</span><div><b>A TUẤN INNOVATION</b><small>0969.846.222</small></div></div></aside>
-<div class="content"><header class="top"><div><h1>PRODUCTION REPORT <span class="fr">FRONT</span></h1><small>H&amp;S TECH · Production data by shift, line and model</small></div><div class="hr"><span class="lang-switch" aria-label="Language"><button type="button" id="langEn" aria-label="English" title="English"><svg viewBox="0 0 60 36" role="img" aria-label="United Kingdom flag"><path fill="#012169" d="M0 0h60v36H0z"/><path stroke="#fff" stroke-width="7" d="m0 0 60 36M60 0 0 36"/><path stroke="#c8102e" stroke-width="3" d="m0 0 60 36M60 0 0 36"/><path stroke="#fff" stroke-width="12" d="M30 0v36M0 18h60"/><path stroke="#c8102e" stroke-width="6" d="M30 0v36M0 18h60"/></svg><span>EN</span></button><button type="button" id="langVi" aria-label="Tiếng Việt" title="Tiếng Việt"><svg viewBox="0 0 60 36" role="img" aria-label="Vietnam flag"><path fill="#da251d" d="M0 0h60v36H0z"/><path fill="#ff0" d="m30 5 3.2 9.2 9.7.2-7.7 5.8 2.8 9.3-8-5.5-8 5.5 2.8-9.3-7.7-5.8 9.7-.2z"/></svg><span>VI</span></button></span><button class="b g" id="themeToggle" type="button" aria-label="Switch to light theme">☀️ Light</button><span id="cnt"></span><button class="b" id="svb"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg>Save</button></div></header>
+<div class="content"><header class="top"><div><h1>PRODUCTION REPORT <span class="fr">FRONT</span></h1><small>H&amp;S TECH · Production data by shift, line and model</small></div><div class="hr"><span class="lang-switch" aria-label="Language"><button type="button" id="langEn" aria-label="English" title="English"><svg viewBox="0 0 60 36" role="img" aria-label="United Kingdom flag"><path fill="#012169" d="M0 0h60v36H0z"/><path stroke="#fff" stroke-width="7" d="m0 0 60 36M60 0 0 36"/><path stroke="#c8102e" stroke-width="3" d="m0 0 60 36M60 0 0 36"/><path stroke="#fff" stroke-width="12" d="M30 0v36M0 18h60"/><path stroke="#c8102e" stroke-width="6" d="M30 0v36M0 18h60"/></svg><span>EN</span></button><button type="button" id="langVi" aria-label="Tiếng Việt" title="Tiếng Việt"><svg viewBox="0 0 60 36" role="img" aria-label="Vietnam flag"><path fill="#da251d" d="M0 0h60v36H0z"/><path fill="#ff0" d="m30 5 3.2 9.2 9.7.2-7.7 5.8 2.8 9.3-8-5.5-8 5.5 2.8-9.3-7.7-5.8 9.7-.2z"/></svg><span>VI</span></button><button type="button" id="langKo" aria-label="한국어" title="한국어"><svg viewBox="0 0 60 40" aria-hidden="true"><path fill="white" d="M0 0h60v40H0z"/><g transform="translate(30 20) rotate(33.69)"><circle r="10" fill="#cd2e3a"/><path fill="#0047a0" d="M-10 0a5 5 0 0 0 10 0a5 5 0 0 1 10 0a10 10 0 0 1-20 0"/><path stroke="#111" stroke-width="1.65" d="M-19 -5v10m2.5 -10v10m2.5 -10v10M14 -5v4.5m0 1v4.5M16.5 -5v4.5m0 1v4.5M19 -5v4.5m0 1v4.5"/><path transform="rotate(-67.38)" stroke="#111" stroke-width="1.65" d="M-19 -5v10m2.5 -10v4.5m0 1v4.5M-14 -5v10M14 -5v4.5m0 1v4.5M16.5 -5v10M19 -5v4.5m0 1v4.5"/></g></svg><span>KO</span></button></span><button class="b g" id="themeToggle" type="button" aria-label="Switch to light theme">☀️ Light</button><span id="cnt"></span><button class="b" id="svb"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg>Save</button></div></header>
 <div id="frontSync" role="region" aria-label="Báo cáo chung FRONT">
  <span class="cloudLabel">FRONT · Báo cáo chung</span>
  <span id="syncStatus" role="status">Đang tải dữ liệu…</span>
@@ -334,7 +461,7 @@ body[data-theme="light"] .tl b.bad{color:var(--bad)}
 <main>
 <section id="dk" class="tab on"><div class="dk">
 <div id="emp" class="kc" style="display:none;margin-bottom:12px"><b style="font-size:16px">No Data</b><span>Go to <b>Data</b> → Import Excel (xlsx, xlsb…) → select a sheet → Load Data. Or enter records manually in Data Entry.</span></div>
-<div class="sl"><span class="selhost"></span><label>Year<select id="sy"></select></label><label>Month<select id="sm"></select></label><label>Week<select id="sw"></select></label><label>Shift<select id="ss"><option value="">All</option><option>A</option><option>C</option></select></label><label>Line<select id="sl"></select></label><label>Model<select id="so"></select></label><button class="b" id="rs0">Reset</button><button class="b g" onclick="snap(document.querySelector('#dk .dk'),'dashboard.png')">📷 Capture &amp; Copy</button></div>
+<div class="sl filter-row"><div class="filter-panel"><span class="selhost"></span><label>Year<select id="sy"></select></label><label>Month<select id="sm"></select></label><label>Week<select id="sw"></select></label><label>Shift<select id="ss"><option value="">All</option><option>A</option><option>C</option></select></label></div><div class="filter-panel"><label>Line<select id="sl"></select></label><label>Model<select id="so"></select></label><button class="b" id="rs0">Reset</button><button class="b g" onclick="snap(document.querySelector('#dk .dk'),'dashboard.png')">📷 Capture &amp; Copy</button></div></div>
 <div class="sl"><span class="seg" id="kseg"><button type="button" data-kp="Year">Year</button><button type="button" data-kp="Month">Month</button><button type="button" data-kp="Week">Week</button><button type="button" data-kp="Day">Day</button></span><span class="seg" id="cseg"><button type="button" data-ca="">All Shifts</button><button type="button" data-ca="A">Shift A</button><button type="button" data-ca="C">Shift C</button></span><b id="kcap"></b></div><div class="kg" id="kp"></div>
 <div class="dg"><div class="r3"><div class="dc"><h4>Month · Latest 3 Months</h4><div class="cb2"><canvas id="c1"></canvas></div><div class="wrap"><table id="t1"></table></div></div>
 <div class="dc"><h4>Week · Latest 4 Weeks</h4><div class="cb2"><canvas id="c5"></canvas></div><div class="wrap"><table id="t5"></table></div></div>
@@ -342,12 +469,13 @@ body[data-theme="light"] .tl b.bad{color:var(--bad)}
 <div class="dc"><h4>PRODUCTION BY MODEL <span class="pc"></span></h4><div class="cb2"><canvas id="c3"></canvas></div></div>
 <div class="dc"><h4>HS ST BY LINE <span class="pc"></span></h4><div class="cb2"><canvas id="c2"></canvas></div></div>
 <div class="dc dct"><h4>TOTAL PRODUCTION BY SHIFT</h4><div id="tot" class="tot3"></div></div>
-<div class="dc wf"><h4>HS ST · Line × Month</h4><div class="wrap"><table id="hm"></table></div></div>
+
 <div class="dc wf"><h4>TOP 5 LOWEST PERFORMANCE BY SHIFT</h4>
 <div class="t4"><div class="sec"><h5>BY MODEL · SHIFT A</h5><div id="tA"></div></div><div class="sec"><h5>BY MODEL · SHIFT C</h5><div id="tC"></div></div><div class="sec"><h5>BY LINE · SHIFT A</h5><div id="lA"></div></div><div class="sec"><h5>BY LINE · SHIFT C</h5><div id="lC"></div></div></div>
 <table style="display:none"><tbody id="hot"></tbody></table></div>
 <div class="dc wf"><h4>UPH &amp; HS ST BY SHIFT · LINE</h4>
-<div class="wrap"><table id="gt" class="gt2"></table></div></div></div></section>
+<div class="wrap"><table id="gt" class="gt2"></table></div></div>
+<div class="dc wf"><h4>HS ST · Line × Month</h4><div class="wrap"><table id="hm"></table></div></div></div></section>
 <section id="rp" class="tab">
  <div class="bar"><span class="selhost"></span><label>Day report (reference)<input type="date" id="ref"></label>
  <label>Displayed Model<select id="rm" onchange="render()"></select></label><button class="b" id="xr">Export Report to Excel</button><button class="b g" onclick="print()">Print</button><button class="b g" onclick="snap(document.getElementById('rpc'),'report.png')">📷 Capture &amp; Copy</button></div>
@@ -441,12 +569,200 @@ const VI={
  "Switch to light theme":"Chuyển sang giao diện sáng","Switch to dark theme":"Chuyển sang giao diện tối","Capture and copy":"Chụp ảnh & sao chép",
  "UPH F2 C/F GMES RESULTS · Reference ":"KẾT QUẢ UPH F2 C/F GMES · mốc "
 };
+const KO={
+ "H&S TECH · Production Report FRONT": "H&S TECH · FRONT 생산 보고서",
+ "PRODUCTION REPORT": "생산 보고서",
+ "H&S TECH · Production data by shift, line and model": "H&S TECH · 근무조별, 라인별, 모델별 생산 데이터",
+ "Dashboard": "대시보드",
+ "Report": "보고서",
+ "Data Entry": "데이터 입력",
+ "History & Search": "이력 조회",
+ "Data": "데이터",
+ "Light": "라이트 모드",
+ "Dark": "다크 모드",
+ "Save": "저장",
+ "Reset": "초기화",
+ "Capture & Copy": "화면 캡처 및 복사",
+ "No Data": "데이터 없음",
+ "Go to Data → Import Excel (xlsx, xlsb…) → select a sheet → Load Data. Or enter records manually in Data Entry.": "데이터 메뉴에서 Excel 파일을 가져온 후 시트를 선택하고 데이터 불러오기를 누르세요. 데이터 입력에서 직접 입력할 수도 있습니다.",
+ "Year": "연도",
+ "Month": "월",
+ "Week": "주",
+ "Day": "일",
+ "Shift": "근무조",
+ "Line": "라인",
+ "Model": "모델",
+ "All": "전체",
+ "All Shifts": "전체 근무조",
+ "Shift A": "A조",
+ "Shift C": "C조",
+ "Month · Latest 3 Months": "월별 · 최근 3개월",
+ "Week · Latest 4 Weeks": "주별 · 최근 4주",
+ "Day · Latest 6 Days": "일별 · 최근 6일",
+ "PRODUCTION BY MODEL": "모델별 생산량",
+ "HS ST BY LINE": "라인별 HS ST",
+ "TOTAL PRODUCTION BY SHIFT": "근무조별 총생산량",
+ "HS ST · Line × Month": "HS ST · 라인별 월간 실적",
+ "TOP 5 LOWEST PERFORMANCE BY SHIFT": "근무조별 효율 하위 5개 항목",
+ "BY MODEL · SHIFT A": "모델별 · A조",
+ "BY MODEL · SHIFT C": "모델별 · C조",
+ "BY LINE · SHIFT A": "라인별 · A조",
+ "BY LINE · SHIFT C": "라인별 · C조",
+ "UPH & HS ST BY SHIFT · LINE": "근무조 및 라인별 UPH와 HS ST",
+ "PERFORMANCE BY SHIFT": "근무조별 효율",
+ "PERFORMANCE BY LINE": "라인별 효율",
+ "Day report (reference)": "보고서 기준일",
+ "Displayed Model": "표시할 모델",
+ "Export Report to Excel": "보고서 Excel 내보내기",
+ "Print": "인쇄",
+ "Columns: 2 years · 3 months · 4 weeks · 6 latest days from the reference date. UPH = Production Qty ÷ (W/T × Line Qty). HS ST = UPH ÷ UPH ST (weighted average by run hours). HS ST values below 80% are shown in red. Line Qty in the Total row is the total number of operating line-days.": "기준일을 기준으로 최근 2년, 3개월, 4주, 6일의 실적을 표시합니다. UPH = 생산량 ÷ (W/T × 라인 수). HS ST = UPH ÷ 기준 UPH (가동 시간 가중평균). HS ST가 80% 미만이면 빨간색으로 표시합니다. 합계 행의 라인 수는 일별 가동 라인 수의 합계입니다.",
+ "Add Record": "생산 실적 추가",
+ "Edit Record": "생산 실적 수정",
+ "Production Qty": "생산량",
+ "W/T (Hours)": "W/T (시간)",
+ "Line Qty": "라인 수",
+ "UPH ST (Standard)": "UPH ST (기준)",
+ "Notes": "비고",
+ "Save Record": "실적 저장",
+ "Clear Form": "입력 내용 지우기",
+ "Search": "검색",
+ "From Date": "시작일",
+ "To Date": "종료일",
+ "Display Type": "표시 방식",
+ "Standard": "기본",
+ "Original Excel Columns": "Excel 원본 열",
+ "Export Excel (Filtered Results)": "검색 결과 Excel 내보내기",
+ "Import Excel (xlsx, xlsb, xlsm, xls) / CSV": "Excel (xlsx, xlsb, xlsm, xls) / CSV 가져오기",
+ "Select Sheet to Load": "불러올 시트 선택",
+ "Load Data": "데이터 불러오기",
+ "Backup JSON": "JSON 백업",
+ "Delete All": "전체 삭제",
+ "The import file must contain these columns:": "필수 열은 다음과 같습니다.",
+ "The import file must contain these columns: ": "필수 열은 다음과 같습니다. ",
+ " (and Notes if available). Load Data automatically saves the shared report for all devices.": " (선택 사항: Notes). 데이터를 불러오면 모든 기기에 공유 보고서가 자동 저장됩니다.",
+ "The import file must contain these columns: Day, Shift, Line, Model, Production Qty, W/T, Line Qty, UPH ST (and Notes if available). Load Data automatically saves the shared report for all devices.": "필수 열: Day, Shift, Line, Model, Production Qty, W/T, Line Qty, UPH ST (선택 사항: Notes). 데이터를 불러오면 공유 보고서가 자동 저장됩니다.",
+ "PERFORMANCE & UPH BY MODEL": "모델별 효율 및 UPH",
+ "Export Excel": "Excel 내보내기",
+ "SELECT PERIOD": "기간 선택",
+ "Latest": "최신",
+ "Category": "구분",
+ "Row Count": "행 수",
+ "Overall UPH": "전체 UPH",
+ "Overall HS ST": "전체 HS ST",
+ "Shift A UPH": "A조 UPH",
+ "Shift A HS ST": "A조 HS ST",
+ "Shift C UPH": "C조 UPH",
+ "Shift C HS ST": "C조 HS ST",
+ "Title": "항목",
+ "Q’ty": "수량",
+ "Average": "평균",
+ "Total": "합계",
+ "Total (A+C)": "합계 (A+C)",
+ "HS ST AVG": "평균 HS ST",
+ "Q’ty SX": "생산량",
+ "Q’ty line": "라인 수",
+ "YEAR": "연도",
+ "Language": "언어",
+ "All Valid Sheets (✓)": "유효한 모든 시트 (✓)",
+ "Manual Entry": "직접 입력",
+ "Replace all data with the backup": "모든 데이터를 백업본으로 교체",
+ "rows": "행",
+ "Total Production": "총생산량",
+ "Average UPH": "평균 UPH",
+ "Performance (HS ST)": "생산 효율 (HS ST)",
+ "Lines With Low HS (<80%) / Operating Lines": "저효율 라인 (80% 미만) / 가동 라인",
+ "Total A+C": "A+C 합계",
+ "Sheet": "시트",
+ "UPH A": "A조 UPH",
+ "UPH C": "C조 UPH",
+ "ST% A": "A조 ST%",
+ "ST% C": "C조 ST%",
+ "UPH & HS ST BY MONTH": "월별 UPH 및 HS ST",
+ "UPH & HS ST BY WEEK": "주별 UPH 및 HS ST",
+ "UPH & HS ST BY DAY": "일별 UPH 및 HS ST",
+ "Capture library has not loaded": "캡처 라이브러리를 불러오지 못했습니다",
+ "Capturing…": "캡처 중…",
+ "Image copied – paste (Ctrl+V) into Word/Excel": "이미지 복사 완료 · Word 또는 Excel에 붙여넣으세요 (Ctrl+V)",
+ "Copy failed; PNG downloaded": "복사 실패 · PNG 다운로드 완료",
+ "Capture error:": "캡처 오류:",
+ "Unable to save to browser": "브라우저에 저장할 수 없습니다",
+ "Unable to save theme preference": "테마를 저장할 수 없습니다",
+ "Unable to read saved theme": "저장된 테마를 읽을 수 없습니다",
+ "Enter Day, Line, Model and W/T": "날짜, 라인, 모델, W/T를 입력하세요",
+ "Record updated": "수정 완료",
+ "Record saved": "저장 완료",
+ "Delete this record?": "이 항목을 삭제하시겠습니까?",
+ "File downloaded": "다운로드 완료",
+ "File saved": "파일 저장 완료",
+ "Unable to download:": "다운로드 실패:",
+ "Header row with Line and Model columns was not found": "Line과 Model 열이 있는 헤더를 찾을 수 없습니다",
+ "No rows imported: check columns Day/Date, Shift, Line, Model, Production Qty, W/T, UPH ST": "가져온 행이 없습니다. Day/Date, Shift, Line, Model, Production Qty, W/T, UPH ST 열을 확인하세요",
+ "Invalid file": "잘못된 파일입니다",
+ "Delete ALL data?": "모든 데이터를 삭제하시겠습니까?",
+ "Sample data loaded": "예시 데이터 로드 완료",
+ "Select a sheet and click Load Data": "시트를 선택하고 데이터 불러오기를 누르세요",
+ "No sheet contains Line and Model columns": "Line과 Model 열이 있는 시트가 없습니다",
+ "File read error:": "파일 읽기 오류:",
+ "Loaded": "불러오기 완료",
+ "No rows loaded": "불러온 행 없음",
+ "Error:": "오류:",
+ "Switch to light theme": "라이트 모드로 전환",
+ "Switch to dark theme": "다크 모드로 전환",
+ "Capture and copy": "화면 캡처 및 복사",
+ "UPH F2 C/F GMES RESULTS · Reference ": "UPH F2 C/F GMES 실적 · 기준일 ",
+ "AVERAGE": "평균",
+ "Total A": "A조 합계",
+ "Total C": "C조 합계",
+ "Edit": "수정",
+ "Delete": "삭제",
+ "Hủy": "취소",
+ "FRONT · Báo cáo chung": "FRONT · 공유 보고서",
+ "Đang tải dữ liệu…": "데이터 불러오는 중…",
+ "Dòng Excel": "Excel 행",
+ "Kiểm tra lại": "다시 확인",
+ "Tải bản chung": "공유본 불러오기",
+ "Đang tải báo cáo chung từ Supabase…": "Supabase에서 공유 보고서를 불러오는 중…",
+ "Máy khác đã lưu trước. Bản sửa chưa gửi. Hãy sao lưu JSON ở Data rồi tải bản chung.": "다른 기기에서 먼저 저장했습니다. 변경 사항을 전송하지 못했습니다. 데이터 메뉴에서 JSON으로 백업한 후 공유본을 불러오세요.",
+ "Còn bản chưa gửi trên máy. Bấm Save để thử lại.": "전송하지 않은 변경 사항이 있습니다. 저장을 눌러 다시 시도하세요.",
+ "Đang gửi dữ liệu đến Supabase…": "Supabase로 데이터 전송 중…",
+ "Bỏ bản sửa chưa gửi trên máy và tải lại bản chung?": "전송하지 않은 변경 사항을 버리고 공유본을 다시 불러오시겠습니까?",
+ "Hoàn tất nhập liệu trước khi tải lại.": "입력을 완료한 후 다시 불러오세요.",
+ "Đã lưu lựa chọn hiển thị trên máy này": "이 기기에 화면 설정을 저장했습니다",
+ "Kiểm tra tên line, model và số liệu": "라인명, 모델명 및 수치를 확인하세요",
+ "Xóa dòng này khỏi báo cáo chung trên các máy?": "모든 기기의 공유 보고서에서 이 행을 삭제하시겠습니까?",
+ "Không có dòng hợp lệ. Kiểm tra sheet, ngày, line, model và W/T.": "유효한 행이 없습니다. 시트, 날짜, 라인, 모델 및 W/T를 확인하세요.",
+ "Dữ liệu không thay đổi": "데이터 변경 사항이 없습니다",
+ "Go to": "다음 메뉴에서",
+ "→ Import Excel (xlsx, xlsb…) → select a sheet → Load Data. Or enter records manually in Data Entry.": "→ Excel 가져오기 → 시트 선택 → 데이터 불러오기 순으로 진행하거나 데이터 입력 메뉴에서 직접 입력하세요.",
+ "Total Production:": "총생산량:",
+ "☀️ Light": "☀ 라이트 모드",
+ "🌙 Dark": "☾ 다크 모드",
+ "📷 Capture & Copy": "화면 캡처 및 복사"
+};
+Object.assign(VI,{"Edit":"Sửa","Delete":"Xóa","☀️ Light":"☀ Sáng","🌙 Dark":"☾ Tối","📷 Capture & Copy":"Chụp & sao chép","Total Production:":"Tổng sản lượng:"});
 const REV=Object.fromEntries(Object.entries(VI).map(([en,vi])=>[vi,en]));
 const originalText=new WeakMap();
 const translatedNodes=new WeakSet();
-const tr=text=>lang==="vi"?(VI[text]||text):text;
+const tr=text=>lang==="ko"?(Object.hasOwn(KO,text)?KO[text]:text):lang==="vi"?(VI[text]||text):text;
+function korean(t){
+ if(Object.hasOwn(KO,t))return KO[t];
+ if(KO[t+" "])return KO[t+" "].trim();
+ if(KO[" "+t])return KO[" "+t].trim();
+ if(t.startsWith("Chưa tải được báo cáo chung."))return "공유 보고서를 불러오지 못했습니다. "+(t.includes("Đang hiển thị")?"이전에 불러온 보고서를 표시합니다. ":"")+"연결 상태를 확인하고 다시 시도하세요. "+(t.match(/HTTP \d+/)?.[0]||"");
+ if(t.startsWith("Chưa đồng bộ"))return "동기화 실패 · "+(t.includes("Kiểm tra")?"데이터와 A/C조를 확인하세요.":t.includes("thẻ khác")?"다른 탭에 임시 저장된 내용이 있습니다.":"저장을 눌러 다시 시도하세요. "+(t.match(/HTTP \d+/)?.[0]||""))+(t.includes("Đã giữ")?" 임시 저장되었습니다.":" 페이지를 닫지 마세요.");
+ if(/^(Day|Month|Week) /.test(t)&&!t.includes(" · ")&&!/^(Month|Week) \d+$/.test(t))return t.replace(/^Day /,"일별 ").replace(/^Month M(\d+)$/,"$1월").replace(/^Week W(\d+)$/,"$1주차");
+ return t.replace(/^Đã đồng bộ · (.+) · (.+) dòng · Lưu lúc (.+)$/,"동기화 완료 · $1 · $2행 · 저장 시각 $3")
+ .replace(/^Dòng Excel · /,"Excel 행 · ").replace(/^([\d.,]+) records$/,"$1건").replace(/^([\d.,]+) rows$/,"$1행")
+ .replace(/^(· )?(Year|Month|Week|Day) (.+) · Shift: (.+)$/,(_,dot,k,d,h)=>(dot||"")+tr(k)+" "+d+" · "+(h==="All"?"전체 근무조":h+"조"))
+ .replace(/^Month (\d+)$/,"$1월").replace(/^Week (\d+)$/,"$1주차").replace(/^Shift: (.+)$/,"근무조: $1")
+ .replace(/^(.+) vs (.+)$/,"$2 대비 $1").replace(/^(.+) of lines need improvement$/,"라인의 $1 개선 필요")
+ .replace(/^(Capture error:|File read error:|Unable to download:|Error:)/,k=>tr(k));
+}
+
+
 function translateText(text){
- if(lang==="en")return REV[text]||text;
+ if(lang==="ko")return korean(text);
+ if(lang==="en")return text;
  if(VI[text])return VI[text];
  let m=text.match(/^(\d+) records$/);if(m)return m[1]+" bản ghi";
  m=text.match(/^(\d+) rows$/);if(m)return m[1]+" dòng";
@@ -468,9 +784,14 @@ function translateText(text){
 function translateNode(node){
  const raw=node.nodeValue;
  if(!raw||!raw.trim())return;
+ const el=node.parentElement;
+ if(el?.matches('#pv td[rowspan="4"],.rk span:nth-child(2),#gt tbody tr:not(.travg,.tr9) td,#hm tbody td:first-child'))return;
+ if(!el||el.closest('script,style,svg,datalist,.lang-switch'))return;
+ if(el.matches('option')&&el.value&&el.value!=="*"&&['sl','so','rm','shs'].includes(el.parentElement.id))return;
+ if(el.matches('#ht tbody td,#mt tbody td:first-child')||($("hv").value==="x"&&el.matches('#ht th:not(:first-child)')))return;
  if(!originalText.has(node))originalText.set(node,raw);
  const original=originalText.get(node);
- const next=lang==="vi"?translateText(original):original;
+ const next=original.replace(/^(\s*)([\s\S]*?)(\s*)$/,(_,a,t,b)=>a+translateText(t)+b);
  if(raw!==next){translatedNodes.add(node);node.nodeValue=next}
 }
 function applyLanguage(){
@@ -478,14 +799,19 @@ function applyLanguage(){
  document.title=tr("H&S TECH · Production Report FRONT");
  $("langEn").classList.toggle("on",lang==="en");
  $("langVi").classList.toggle("on",lang==="vi");
+ $("langKo").classList.toggle("on",lang==="ko");
+ for(const btn of document.querySelectorAll(".lang-switch button"))btn.setAttribute("aria-pressed",String(btn.classList.contains("on")));
+ $("q").placeholder=lang==="ko"?"라인, 모델, 비고…":lang==="vi"?"Line, model, ghi chú…":"line, model, notes…";
+ $("frontSync").setAttribute("aria-label",tr("FRONT · Báo cáo chung"));
  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
  while(walker.nextNode())translateNode(walker.currentNode);
+ document.querySelectorAll(".cam").forEach(b=>b.title=tr("Capture and copy"));
  const theme=$("themeToggle");
  theme.setAttribute("aria-label",tr(document.body.dataset.theme==="light"?"Switch to dark theme":"Switch to light theme"));
  document.querySelector(".lang-switch").setAttribute("aria-label",tr("Language"));
 }
 const setLanguage=value=>{
- lang=value==="vi"?"vi":"en";
+ lang=["ko","vi"].includes(value)?value:"en";
  try{localStorage.setItem(LANG_KEY,lang)}catch(e){}
  applyLanguage();
  if(typeof dash==="function")dash();
@@ -493,7 +819,7 @@ const setLanguage=value=>{
  if(typeof renderH==="function")renderH();
  if(typeof renderM==="function")renderM();
 };
-try{lang=localStorage.getItem(LANG_KEY)==="vi"?"vi":"en"}catch(e){lang="en"}
+try{lang=localStorage.getItem(LANG_KEY);if(!["vi","ko"].includes(lang))lang="en"}catch(e){lang="en"}
 const languageObserver=new MutationObserver(records=>{
  for(const record of records){
   if(record.type==="characterData"){
@@ -647,7 +973,7 @@ function startFront(){
  $('excelRows').onclick=showExcel;
  $('syncRefresh').onclick=()=>{
   if(writing||reading)return;
-  if(conflict){if(confirm('Bỏ bản sửa chưa gửi trên máy và tải lại bản chung?')){clearDraft();dirty=false;location.reload()}return}
+  if(conflict){if(confirm(tr('Bỏ bản sửa chưa gửi trên máy và tải lại bản chung?'))){clearDraft();dirty=false;location.reload()}return}
   if(dirty)return save();
   if(onlineView&&busyEditing())return say('Hoàn tất nhập liệu trước khi tải lại.',true);
   return refresh(true);
@@ -678,7 +1004,7 @@ function periodsOld(ref){const out=[],y=+ref.slice(0,4),m=+ref.slice(5,7);
  for(let i=1;i>=0;i--){const k=String(y-i);out.push({g:"Year",l:k,t:r=>r.date.slice(0,4)==k})}
  for(let i=2;i>=0;i--){let mm=m-i,yy=y;if(mm<1){mm+=12;yy--}const k=yy+"-"+String(mm).padStart(2,"0");out.push({g:"Month",l:"M"+mm,t:r=>r.date.slice(0,7)==k})}
  for(let i=3;i>=0;i--){const w=iso(add(ref,-7*i)),k=w[0]*100+w[1];out.push({g:"Week",l:"W"+w[1],t:r=>{const x=iso(r.date);return x[0]*100+x[1]==k}})}
- for(let i=5;i>=0;i--){const k=add(ref,-i);out.push({g:"Day",l:k.slice(8)+"-"+MN[+k.slice(5,7)-1],t:r=>r.date==k})}
+ for(let i=5;i>=0;i--){const k=add(ref,-i);out.push({g:"Day",l:lang==="ko"?+k.slice(5,7)+"월 "+ +k.slice(8)+"일":k.slice(8)+"-"+MN[+k.slice(5,7)-1],t:r=>r.date==k})}
  return out}
 function agg(rows){rows=rows.filter(r=>r.wt>0&&r.ql>0);if(!rows.length)return null;
  let q=0,h=0,sq=0,su=0,sp=0,ss=0,np=0;rows.forEach(r=>{q+=r.qty;h+=r.wt*r.ql;sq+=r.ql;const u=r.qty/(r.wt*r.ql);su+=u;ss+=r.st;if(r.st>0){sp+=u/r.st;np++}});
@@ -724,22 +1050,21 @@ function renderH0(){const rs=hist(),t=agg(rs);
  $("ht").innerHTML="<thead><tr>"+["Day","Week","Shift","Line","Model","Production Qty","W/T","Line Qty","UPH","UPH ST","HS ST","Notes",""].map(x=>`<th>${x}</th>`).join("")+"</tr></thead><tbody>"+rs.slice(0,500).map(r=>{const c=calc(r);return`<tr><td>${r.date}</td><td>W${iso(r.date)[1]}</td><td>${r.shift}</td><td>${r.line}</td><td>${r.model}</td><td>${f0(r.qty)}</td><td>${f2(r.wt)}</td><td>${r.ql}</td><td>${f0(c.u)}</td><td>${f0(r.st)}</td><td class="pct ${cls(c.p)}">${Math.round(c.p*100)}%</td><td class="l">${esc(r.note||"")}</td><td><button class="b g" onclick="ed('${r.id}')">Edit</button> <button class="b g" onclick="del('${r.id}')">Delete</button></td></tr>`}).join("")+"</tbody>"}
 const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function lists(){const u=k=>[...new Set(db.map(r=>r[k]))].sort().map(v=>`<option value="${esc(v)}">`).join("");$("ll").innerHTML=u("line");$("lm").innerHTML=u("model");{const el=$("rm"),v=el.value,ms=[...new Set(db.map(r=>r.model))].sort();el.innerHTML='<option value="">All</option>'+ms.map(m=>`<option>${m}</option>`).join("");el.value=ms.includes(v)?v:""}}
-const reportFont=getComputedStyle(document.body).fontFamily;
-if(window.Chart) Chart.defaults.font.family=reportFont;
 const CH={},THEME_KEY="uph_f2_theme_v1";
-let TC="#e6efff",GC2="#2f5597";
+let TC="#e6efff",GC2="#505050";
 function setTheme(theme,remember){
  const light=theme==="light";
  document.body.dataset.theme=light?"light":"dark";
- TC=light?"#172033":"#e6efff";GC2=light?"#d1d9e6":"#2f5597";
+ TC=light?"#172033":"#e6efff";GC2=light?"#d1d9e6":"#505050";
  const button=$("themeToggle");
  button.textContent=light?"🌙 Dark":"☀️ Light";
- button.setAttribute("aria-label",light?"Switch to dark theme":"Switch to light theme");
+ button.setAttribute("aria-label",tr(light?"Switch to dark theme":"Switch to light theme"));
  button.setAttribute("aria-pressed",String(light));
  if(remember)try{localStorage.setItem(THEME_KEY,light?"light":"dark")}catch(e){toast("Unable to save theme preference")}
 }
 try{setTheme(localStorage.getItem(THEME_KEY)==="light"?"light":"dark",false)}catch(e){setTheme("dark",false);toast("Unable to read saved theme")}
 $("themeToggle").onclick=()=>{setTheme(document.body.dataset.theme==="light"?"dark":"light",true);dash();render()};
+$("langKo").onclick=()=>setLanguage("ko");
 $("langEn").onclick=()=>setLanguage("en");
 $("langVi").onclick=()=>setLanguage("vi");
 applyLanguage();
@@ -792,7 +1117,7 @@ function dash0(){
  $("hm").innerHTML=h+"</tbody>";
  $("hot").innerHTML=[...new Set(cur.map(r=>r.line+"|"+r.model))].map(k=>{const[l,m]=k.split("|");return{l,m,v:agg(cur.filter(r=>r.line==l&&r.model==m))}}).filter(x=>x.v).sort((p,q)=>p.v.pct-q.v.pct).slice(0,5).map(x=>`<tr><td>${x.l} · ${x.m}</td><td>${f0(x.v.uph)}</td><td class="pct ${cls(x.v.pct)}">${Math.round(x.v.pct*100)}%</td></tr>`).join("")}
 let RT=[];
-const LBL0={id:"lbl",afterDatasetsDraw(c){const x=c.ctx;x.save();x.font="bold 10px "+reportFont;x.textAlign="center";x.textBaseline="middle";c.data.datasets.forEach((d,i)=>c.getDatasetMeta(i).data.forEach((p,j)=>{const v=d.data[j];if(v==null||p.skip)return;if(d.type=="bar"){x.fillStyle="#333";x.fillText(v,p.x,(p.y+p.base)/2)}else{x.fillStyle=d.lblc;x.fillText(v+"%",p.x,p.y+(i==2?-11:12))}}));x.restore()}};
+const LBL0={id:"lbl",afterDatasetsDraw(c){const x=c.ctx;x.save();x.font="bold 10px sans-serif";x.textAlign="center";x.textBaseline="middle";c.data.datasets.forEach((d,i)=>c.getDatasetMeta(i).data.forEach((p,j)=>{const v=d.data[j];if(v==null||p.skip)return;if(d.type=="bar"){x.fillStyle="#333";x.fillText(v,p.x,(p.y+p.base)/2)}else{x.fillStyle=d.lblc;x.fillText(v+"%",p.x,p.y+(i==2?-11:12))}}));x.restore()}};
 function pchart(id,P,A,C,tc,gc,title){
  const u=a=>a.map(v=>v?Math.round(v.uph):null),p=a=>a.map(v=>v?Math.round(v.pct*100):null),av=[...p(A),...p(C)].filter(x=>x!=null);
  const mn=Math.min(50,Math.floor(Math.min(...av,50)/5)*5),mx=Math.max(90,Math.ceil(Math.max(...av,90)/5)*5),um=Math.max(350,Math.ceil(Math.max(0,...u(A).concat(u(C)).filter(x=>x!=null))/50)*50);
@@ -882,7 +1207,7 @@ function dash2(){
  const avg2=!sh&&shiftAverages.A&&shiftAverages.C?average([shiftAverages.A,shiftAverages.C]):null;
  $("gt").innerHTML="<thead><tr>"+nm.map(n=>`<th>${n}</th>`).join("")+"<th>Q’ty SX</th><th>W/T</th><th>UPH</th><th>UPH ST</th><th>HS ST</th></tr></thead><tbody>"+body.join("")+(avg2?`<tr class="tr9"><td colspan="${nm.length}"><b>AVERAGE<br>(A&amp;C)</b></td>`+rh(avg2)+"</tr>":"")+"</tbody>"}
 window.pick=i=>{const [shift,line]=RT[i].k;$("ss").value=shift;$("sl").value=line;dash()};
-const LBL1={id:"lbl",afterDatasetsDraw(c){const x=c.ctx,ds=c.data.datasets;x.save();x.font="bold 10px "+reportFont;x.textAlign="center";x.textBaseline="middle";
+const LBL1={id:"lbl",afterDatasetsDraw(c){const x=c.ctx,ds=c.data.datasets;x.save();x.font="bold 10px sans-serif";x.textAlign="center";x.textBaseline="middle";
  ds.forEach((d,i)=>{if(d.type=="bar")c.getDatasetMeta(i).data.forEach((p,j)=>{const v=d.data[j];if(v!=null&&!p.skip){x.fillStyle="#333";x.fillText(v,p.x,(p.y+p.base)/2)}})});
  const pill=(t,px,py,col)=>{const w=x.measureText(t).width+8;x.fillStyle="rgba(255,255,255,.93)";x.strokeStyle=col;x.lineWidth=1;x.beginPath();(x.roundRect||x.rect).call(x,px-w/2,py-8,w,16,4);x.fill();x.stroke();x.fillStyle=col;x.fillText(t,px,py)};
  const mA=c.getDatasetMeta(2).data,mC=c.getDatasetMeta(3).data;
@@ -892,7 +1217,7 @@ const LBL1={id:"lbl",afterDatasetsDraw(c){const x=c.ctx,ds=c.data.datasets;x.sav
  x.restore()}};
 const LBL={id:"lbl",afterDatasetsDraw(c){
  const x=c.ctx,ds=c.data.datasets,area=c.chartArea,fs=c.width<500?10:11;
- x.save();x.font="bold "+fs+"px "+reportFont;x.textAlign="center";x.textBaseline="middle";
+ x.save();x.font="bold "+fs+"px sans-serif";x.textAlign="center";x.textBaseline="middle";
  [0,1].forEach(i=>c.getDatasetMeta(i).data.forEach((bar,j)=>{
   const value=ds[i].data[j];
   if(value==null||bar.skip||bar.height<16)return;
@@ -919,14 +1244,14 @@ const LBL2={id:"lbl2",afterDatasetsDraw(c){
  const id=c.canvas.id;if(id!="c2"&&id!="c3")return;
  const x=c.ctx,m=c.getDatasetMeta(0),d=c.data.datasets[0].data;x.save();x.textBaseline="middle";
  if(id=="c2"){
-  x.font="bold 12px "+reportFont;x.textAlign="right";
+  x.font="bold 12px sans-serif";x.textAlign="right";
   m.data.forEach((p,j)=>{if(p.skip||d[j]==null)return;x.fillStyle=d[j]<80?"#9f1239":"#172033";x.fillText(d[j]+"%",p.x-8,p.y)})
  }else{
-  const s=d.reduce((a,b)=>a+b,0)||1;x.textAlign="center";x.font="bold 12px "+reportFont;x.fillStyle="#172033";
+  const s=d.reduce((a,b)=>a+b,0)||1;x.textAlign="center";x.font="bold 12px sans-serif";x.fillStyle="#172033";
   m.data.forEach((p,j)=>{const pc=Math.round(d[j]/s*100);if(pc<4)return;const a=(p.startAngle+p.endAngle)/2,r=(p.innerRadius+p.outerRadius)/2;x.fillText(pc+"%",p.x+Math.cos(a)*r,p.y+Math.sin(a)*r)});
   if(m.data[0]){
-   x.fillStyle=TC;x.font="bold 19px "+reportFont;x.fillText(f0(s),m.data[0].x,m.data[0].y-5);
-   x.font="600 11px "+reportFont;x.fillStyle=getComputedStyle(document.body).getPropertyValue("--mu").trim()||"#8fb0e8";x.fillText("Q’ty SX",m.data[0].x,m.data[0].y+14)
+   x.fillStyle=TC;x.font="bold 19px sans-serif";x.fillText(f0(s),m.data[0].x,m.data[0].y-5);
+   x.font="600 11px sans-serif";x.fillStyle=getComputedStyle(document.body).getPropertyValue("--mu").trim()||"#8fb0e8";x.fillText("Q’ty SX",m.data[0].x,m.data[0].y+14)
   }
  }
  x.restore()
@@ -959,7 +1284,7 @@ async function snap(el,name){if(!window.html2canvas)return toast("Capture librar
  try{if(document.fonts&&document.fonts.ready)await document.fonts.ready;await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
   const rect=el.getBoundingClientRect(),bg=getComputedStyle(el).backgroundColor,dpr=window.devicePixelRatio||1,scale=Math.min(4,Math.max(3,dpr));
   const captureWidth=Math.ceil(Math.max(el.clientWidth,el.scrollWidth,rect.width)),captureHeight=Math.ceil(Math.max(el.clientHeight,el.scrollHeight,rect.height));
-  const captured=await html2canvas(el,{scale,width:captureWidth,height:captureHeight,useCORS:true,logging:false,backgroundColor:el.closest(".dk")?"#0b1636":(bg&&bg!="rgba(0, 0, 0, 0)"?bg:getComputedStyle(document.body).backgroundColor),ignoreElements:e=>e.classList&&e.classList.contains("cam"),onclone:(doc,clone)=>{
+  const captured=await html2canvas(el,{scale,width:captureWidth,height:captureHeight,useCORS:true,logging:false,backgroundColor:el.closest(".dk")?(document.body.dataset.theme==="light"?"#fff6cf":"#1d1d1d"):(bg&&bg!="rgba(0, 0, 0, 0)"?bg:getComputedStyle(document.body).backgroundColor),ignoreElements:e=>e.classList&&e.classList.contains("cam"),onclone:(doc,clone)=>{
    clone.querySelectorAll(".cam").forEach(x=>x.style.display="none");
    clone.querySelectorAll("*").forEach(x=>{const s=getComputedStyle(x);if(s.backdropFilter!="none"||s.webkitBackdropFilter!="none"){x.style.backdropFilter="none";x.style.webkitBackdropFilter="none"}});
   }});
@@ -970,7 +1295,7 @@ async function snap(el,name){if(!window.html2canvas)return toast("Capture librar
   try{await navigator.clipboard.write([new ClipboardItem({"image/png":blob})]);toast("Image copied – paste (Ctrl+V) into Word/Excel")}catch(e){await dlBlob(name||"image.png",blob);toast("Copy failed; PNG downloaded")}}
  catch(x){toast("Capture error: "+(x&&x.message||x))}
  w.forEach((x,i)=>{x.style.maxHeight=sv[i][0];x.style.overflow=sv[i][1]})}
-document.querySelectorAll(".dc h4").forEach(h=>{const b=document.createElement("button");b.className="cam";b.textContent="📷";b.title="Capture and copy";b.onclick=()=>snap(h.closest(".dc"),"chart.png");h.appendChild(b)});
+document.querySelectorAll(".dc h4").forEach(h=>{const b=document.createElement("button");b.className="cam";b.textContent="📷";b.title=tr("Capture and copy");b.onclick=()=>snap(h.closest(".dc"),"chart.png");h.appendChild(b)});
 
 
 const PAL=["#22d3ee","#a78bfa","#fbbf24","#34d399","#f472b6","#60a5fa","#fb923c"];
@@ -1002,7 +1327,7 @@ $("sv").onclick=()=>{if(writing||conflict||!onlineView)return;const r=form();if(
 function clr(){edit=null;$("ft").textContent="Add Record";["fl","fm","fq","fw","fu","fo"].forEach(i=>$(i).value="");$("fn").value=1;prev()}
 $("cl").onclick=clr;
 window.ed=id=>{const r=db.find(x=>x.id==id);edit=id;$("ft").textContent="Edit Record";$("fd").value=r.date;$("fs").value=r.shift;$("fl").value=r.line;$("fm").value=r.model;$("fq").value=r.qty;$("fw").value=r.wt;$("fn").value=r.ql;$("fu").value=r.st;$("fo").value=r.note||"";tab("in")};
-window.del=id=>{if(writing||conflict||(!onlineView||db.length<=1))return;if(confirm("Xóa dòng này khỏi báo cáo chung trên các máy?")){db=db.filter(x=>x.id!=id);save();all()}};
+window.del=id=>{if(writing||conflict||(!onlineView||db.length<=1))return;if(confirm(tr("Xóa dòng này khỏi báo cáo chung trên các máy?"))){db=db.filter(x=>x.id!=id);save();all()}};
 ["fd","fs","fl","fm","fq","fw","fn","fu"].forEach(i=>$(i).oninput=prev);
 ["q","f1","f2","fsh"].forEach(i=>$(i).oninput=renderH);$("ref").oninput=render;["sy","sm","ss","sl","so"].forEach(i=>$(i).onchange=dash);$("rs0").onclick=()=>{["ss","sl","so"].forEach(i=>$(i).value="");SEL.auto=true;applySel()};
 function tab(t){document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x.id==t));document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.t==t));if(t=="rp")render();if(t=="dk")dash()}
