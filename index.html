@@ -449,6 +449,48 @@ body[data-theme=dark] .side nav button.on svg{color:inherit}
 }
 /* HS ST at or above 80%, including subtotal and average rows */
 body[data-theme] :is(td.ok,b.ok,.rk.ok,.tl.ok){color:var(--ok)!important}
+/* Keep shift totals inside their card even in desktop mode on phones. */
+#tot{display:block;min-width:0;max-width:100%;overflow-x:auto;min-height:0;flex:auto}
+#tot th,#tot td:first-child{white-space:normal}
+.dg,.r3,.r3>.dc,.cb2,.sec{min-width:0}
+@media screen and (max-width:1100px){
+ body{grid-template-columns:minmax(0,1fr)}
+ .side{position:static;margin:8px;height:auto;padding:10px;overflow:visible}
+ .side nav{flex-direction:row;flex-wrap:wrap;padding-top:8px}
+ .side nav button{width:auto;flex:1 1 auto;justify-content:center;padding:10px;font-size:13px}
+ .side .sprof{display:none}
+ .content{padding:0 8px 8px}
+}
+@media screen and (max-width:1500px){
+ .dg>.dc:not(.wf){grid-column:span 6}
+ .dg>.dc.dct{grid-column:1/-1}
+ .r3{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .r3>.dc:last-child{grid-column:1/-1}
+}
+@media screen and (max-width:760px){
+ .dg>.dc:not(.wf){grid-column:1/-1}
+ .r3{grid-template-columns:minmax(0,1fr)}
+ .kg{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .kg .kc{padding:10px}
+ .kg .kc b{font-size:clamp(20px,5.6vw,28px);overflow-wrap:anywhere}
+ .kg .kc>span,.kg .kc small{font-size:12px;letter-spacing:0}
+ .dg,.r3{gap:10px}
+ .dg .dc{padding:10px}
+ #tot th,#tot td{padding:7px 3px;font-size:12px}
+ .selhost,.selp{width:100%}
+ .sl .filter-panel label{min-width:0}
+ .r3 td,.r3 th{padding:5px 3px;font-size:11px}
+ .wrap,#tot{-webkit-overflow-scrolling:touch}
+ .bar,.bar>*{min-width:0;max-width:100%}
+}
+@media screen and (max-width:370px){
+ #tot th,#tot td{font-size:11px;padding:6px 2px}
+ .kg .kc{padding:8px}
+}
+.cb2 canvas,.cv canvas{max-width:100%}
+@media screen and (min-width:1101px) and (max-width:1210px){
+ .kg{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 </style></head><body class="lockedFront">
 <aside class="side"><div class="sbrand"><span class="logo"><img id="sidebarLogo" alt="H&amp;S TECH logo"></span><div><b>H&amp;S TECH</b><small>PRODUCTION REPORT</small></div></div>
 <nav><button data-t="dk" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Dashboard</button><button data-t="rp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></svg>Report</button><button data-t="in"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>Data Entry</button><button data-t="hs"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>History &amp; Search</button><button data-t="db"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg>Data</button></nav>
