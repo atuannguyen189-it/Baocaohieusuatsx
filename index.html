@@ -447,7 +447,7 @@ body[data-theme=dark] .side nav button.on svg{color:inherit}
  .tab.on > :is(.grid,.wrap,#rpc,.kpi),.tab.on .kg,.tab.on .dg{animation:showDetails .38s .08s ease-out backwards}
  @keyframes showDetails{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 }
-/* HS ST above 80%, including subtotal and average rows */
+/* HS ST at or above 80%, including subtotal and average rows */
 body[data-theme] :is(td.ok,b.ok,.rk.ok,.tl.ok){color:var(--ok)!important}
 </style></head><body class="lockedFront">
 <aside class="side"><div class="sbrand"><span class="logo"><img id="sidebarLogo" alt="H&amp;S TECH logo"></span><div><b>H&amp;S TECH</b><small>PRODUCTION REPORT</small></div></div>
@@ -1001,8 +1001,8 @@ const add=(s,n)=>{const d=D(s);d.setUTCDate(d.getUTCDate()+n);return S(d)};
 function iso(s){const d=D(s);const n=(d.getUTCDay()+6)%7;d.setUTCDate(d.getUTCDate()-n+3);const y=d.getUTCFullYear(),j=new Date(Date.UTC(y,0,4));return [y,1+Math.round(((d-j)/864e5-3+((j.getUTCDay()+6)%7))/7)]}
 const MN=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 const f0=n=>Math.round(n).toLocaleString("en-US"),f2=n=>n.toFixed(2);
-const aboveTarget=(p,decimals=0)=>(decimals?Number((p*100).toFixed(decimals)):Math.round(p*100))>80;
-const cls=(p,decimals=0)=>aboveTarget(p,decimals)?"ok":p>=.8?"wn":"bad";
+const meetsTarget=(p,decimals=0)=>(decimals?Number((p*100).toFixed(decimals)):Math.round(p*100))>=80;
+const cls=(p,decimals=0)=>meetsTarget(p,decimals)?"ok":"bad";
 function periodsOld(ref){const out=[],y=+ref.slice(0,4),m=+ref.slice(5,7);
  for(let i=1;i>=0;i--){const k=String(y-i);out.push({g:"Year",l:k,t:r=>r.date.slice(0,4)==k})}
  for(let i=2;i>=0;i--){let mm=m-i,yy=y;if(mm<1){mm+=12;yy--}const k=yy+"-"+String(mm).padStart(2,"0");out.push({g:"Month",l:"M"+mm,t:r=>r.date.slice(0,7)==k})}
@@ -1089,7 +1089,7 @@ function dash0(){
  const sp=f=>{const v=ser.map(s=>s?f(s):null),nn=v.filter(x=>x!=null);if(nn.length<2)return"";const mn=Math.min(...nn),rg=(Math.max(...nn)-mn)||1;return `<svg viewBox="0 0 100 28" preserveAspectRatio="none"><polyline fill="none" stroke="#22d3ee" stroke-width="2" points="${v.map((x,i)=>x==null?"":(i*100/11).toFixed(1)+","+(26-(x-mn)/rg*24).toFixed(1)).filter(Boolean).join(" ")}"/></svg>`};
  const dt=(x,z,pc)=>{if(x==null||!z)return"";const d=pc?(x-z)*100:(x-z)/z*100;return `<small class="${d>=0?"up":"dn"}">${d>=0?"▲":"▼"} ${Math.abs(d).toFixed(1)}% vs previous period</small>`};
  const K=[["Average UPH",a?f0(a.uph):"–",dt(a&&a.uph,b&&b.uph),sp(s=>s.uph)],["Performance (HS ST)",a?Math.round(a.pct*100)+"%":"–",dt(a&&a.pct,b&&b.pct,1),sp(s=>s.pct)],["Total Production",a?f0(a.q):"–",dt(a&&a.q,b&&b.q),sp(s=>s.q)],["Lines Below 70%",low+" / "+lA.length,"",""]];
- $("kp").innerHTML=K.map(k=>`<div class="kc"><span>${k[0]}</span><b class="${k[0]==="Performance (HS ST)"&&parseFloat(k[1])>80?"ok":""}">${k[1]}</b>${k[2]}${k[3]}</div>`).join("");
+ $("kp").innerHTML=K.map(k=>`<div class="kc"><span>${k[0]}</span><b class="${k[0]==="Performance (HS ST)"&&parseFloat(k[1])>=80?"ok":""}">${k[1]}</b>${k[2]}${k[3]}</div>`).join("");
  const ax={x:{ticks:{color:TC},grid:{display:false}},y:{ticks:{color:TC},grid:{color:GC2},beginAtZero:true}},op={responsive:true,maintainAspectRatio:false};
  mk("c1",{data:{labels:ms.map(([yy,m])=>m==1?"T1/"+String(yy).slice(2):"T"+m),datasets:[{type:"bar",label:"UPH",data:ser.map(s=>s?Math.round(s.uph):null),backgroundColor:"#22d3ee",borderRadius:4,yAxisID:"y"},{type:"line",label:"HS ST %",data:ser.map(s=>s?Math.round(s.pct*100):null),borderColor:"#fbbf24",backgroundColor:"#fbbf24",tension:.35,yAxisID:"y2"}]},options:{...op,plugins:{legend:{labels:{color:TC}}},scales:{...ax,y2:{position:"right",min:40,max:100,grid:{drawOnChartArea:false},ticks:{color:TC,callback:v=>v+"%"}}}}});
  const effColors=lA.map(x=>x.v.pct>=.9?"#22c55e":x.v.pct>=.8?"#fbbf24":"#fca5a5");
@@ -1116,7 +1116,7 @@ function dash0(){
  },onClick:(e,el)=>{if(el.length){$("so").value=mA[el[0].index].m;dash()}}}});
  let h="<thead><tr><th>Line</th>"+[...Array(12)].map((_,i)=>`<th>T${i+1}</th>`).join("")+"</tr></thead><tbody>";
  lines.filter(l=>base.some(r=>r.line==l)).forEach(l=>{h+=`<tr><td>${l}</td>`+[...Array(12)].map((_,i)=>{const v=agg(base.filter(r=>r.line==l&&inP(r,y,i+1)));return v?`<td class="${rc(v.pct)}">${Math.round(v.pct*100)}%</td>`:"<td></td>"}).join("")+"</tr>"});
- {const tr=(t,f)=>`<tr class="tr9"><td>${t}</td>`+[...Array(12)].map((_,i)=>{const v=agg(base.filter(r=>inP(r,y,i+1)));return`<td>${v?f(v):"–"}</td>`}).join("")+"</tr>";  h+=tr(translateText("HS ST AVG"),v=>aboveTarget(v.pct)?`<span class="ok">${Math.round(v.pct*100)}%</span>`:Math.round(v.pct*100)+"%")}
+ {const tr=(t,f)=>`<tr class="tr9"><td>${t}</td>`+[...Array(12)].map((_,i)=>{const v=agg(base.filter(r=>inP(r,y,i+1)));return`<td>${v?f(v):"–"}</td>`}).join("")+"</tr>";  h+=tr(translateText("HS ST AVG"),v=>meetsTarget(v.pct)?`<span class="ok">${Math.round(v.pct*100)}%</span>`:Math.round(v.pct*100)+"%")}
  $("hm").innerHTML=h+"</tbody>";
  $("hot").innerHTML=[...new Set(cur.map(r=>r.line+"|"+r.model))].map(k=>{const[l,m]=k.split("|");return{l,m,v:agg(cur.filter(r=>r.line==l&&r.model==m))}}).filter(x=>x.v).sort((p,q)=>p.v.pct-q.v.pct).slice(0,5).map(x=>`<tr><td>${x.l} · ${x.m}</td><td>${f0(x.v.uph)}</td><td class="pct ${cls(x.v.pct)}">${Math.round(x.v.pct*100)}%</td></tr>`).join("")}
 let RT=[];
@@ -1138,7 +1138,7 @@ function pchart(id,P,A,C,tc,gc,title){
    y:{min:0,max:um,ticks:{color:tc,stepSize:50,padding:8,font:{size:11}},grid:{color:gc},border:{display:false}},
    y2:{position:"right",min:mn,max:mx,grid:{drawOnChartArea:false},ticks:{color:tc,stepSize:5,padding:8,font:{size:11},callback:v=>v+"%"},border:{display:false}}
   }},plugins:[LBL]})}
-const rc=p=>aboveTarget(p)?"ok":p<.8?"bad":"";
+const rc=p=>meetsTarget(p)?"ok":p<.8?"bad":"";
 function c2(v,k,p,t){if(!v)return"<td></td>";if(k=="q")return"<td>"+f0(v.q)+"</td>";if(k=="w")return"<td>"+v.wt.toFixed(p.g=="Month"&&t!="all"?1:2)+"</td>";if(k=="n")return"<td>"+v.ql.toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1})+"</td>";if(k=="u")return"<td>"+f0(v.uph)+"</td>";return`<td class="pct ${rc(v.pct)}">${Math.round(v.pct*100)}%</td>`}
 function summaryTable(P,A,C,total,groups,empty="-"){
  const u=a=>a.map(v=>v?f0(v.uph):empty),p=a=>a.map(v=>v?Math.round(v.pct*100)+"%":empty),q=a=>a.map(v=>v?f0(v.q):empty);
@@ -1151,7 +1151,7 @@ function summaryTable(P,A,C,total,groups,empty="-"){
  const head=groups
   ?"<thead><tr><th rowspan=\"2\">Title</th><th rowspan=\"2\">Shift</th>"+groups.map(([g,t,n])=>`<th colspan="${n}" class="${GC[g]}">${t}</th>`).join("")+"</tr><tr>"+P.map(x=>`<th class="${GC[x.g]}">${x.l}</th>`).join("")+"</tr></thead>"
   :"<thead><tr><th>Title</th><th>Shift</th>"+P.map(x=>`<th class="${GC[x.g]||""}">${x.l}</th>`).join("")+"</tr></thead>";
- return head+"<tbody>"+rows.map((r,i)=>`<tr class="${r[1]=="Average"?"avg":r[1]=="Total"?"total":""}">${i%3==0?`<td class="mtitle" rowspan="3">${r[0]}</td>`:""}<td>${r[1]}</td>${r[2].map(v=>`<td${r[0]=="HS ST"&&parseFloat(v)>80?' class="ok"':r[0]=="HS ST"&&parseFloat(v)<80?' class="bad"':""}>${v}</td>`).join("")}</tr>`).join("")+"</tbody>"
+ return head+"<tbody>"+rows.map((r,i)=>`<tr class="${r[1]=="Average"?"avg":r[1]=="Total"?"total":""}">${i%3==0?`<td class="mtitle" rowspan="3">${r[0]}</td>`:""}<td>${r[1]}</td>${r[2].map(v=>`<td${r[0]=="HS ST"&&parseFloat(v)>=80?' class="ok"':r[0]=="HS ST"&&parseFloat(v)<80?' class="bad"':""}>${v}</td>`).join("")}</tr>`).join("")+"</tbody>"
 }
 function render(){
  $("cnt").textContent=db.length+" records";
@@ -1191,7 +1191,7 @@ function dash2(){
  const dt=(x,z,pc)=>{if(x==null||!z)return"";const d=pc=="ea"?(x-z):pc?(x-z)*100:(x-z)/z*100;return `<small class="${d>=0?"up":"dn"}">${d>=0?"▲":"▼"} ${pc=="ea"?f0(Math.abs(d))+" EA":Math.abs(d).toFixed(1)+"%"} vs ${pp.l}</small>`};
  const m=new Map();sr.filter(cp.t).forEach(r=>{(m.get(r.line)||m.set(r.line,[]).get(r.line)).push(r)});const LL=[...m.values()].map(agg).filter(Boolean),lo=LL.filter(x=>x.pct<.8).length,nl=LL.length;
  const K=[["Total Production",a?f0(a.q):"–",dt(a&&a.q,b&&b.q,"ea"),spk(ser.map(s=>s?s.q:null))],["Average UPH",a?f0(a.uph):"–",dt(a&&a.uph,b&&b.uph,"ea"),spk(ser.map(s=>s?s.uph:null))],["Performance (HS ST)",a?Math.round(a.pct*100)+"%":"–",dt(a&&a.pct,b&&b.pct,1),spk(ser.map(s=>s?s.pct:null))],["Lines With Low HS (<80%) / Operating Lines",lo+" / "+nl,`<small class="${lo?"dn":"up"}">${nl?Math.round(lo/nl*100):0}% of lines need improvement</small>`,""]];
- $("kp").innerHTML=K.map(k=>`<div class="kc"><span>${k[0]}</span><b class="${k[0]==="Performance (HS ST)"&&parseFloat(k[1])>80?"ok":""}">${k[1]}</b>${k[2]}${k[3]}</div>`).join("");
+ $("kp").innerHTML=K.map(k=>`<div class="kc"><span>${k[0]}</span><b class="${k[0]==="Performance (HS ST)"&&parseFloat(k[1])>=80?"ok":""}">${k[1]}</b>${k[2]}${k[3]}</div>`).join("");
  $("kcap").textContent=KN[KP]+" "+cp.l+" · Shift: "+(sh||"All");document.querySelectorAll(".pc").forEach(s=>s.textContent="· "+$("kcap").textContent);
  document.querySelectorAll("#kseg button").forEach(b=>b.classList.toggle("on",b.dataset.kp==KP));document.querySelectorAll("#cseg button").forEach(b=>b.classList.toggle("on",b.dataset.ca==sh))}
 {const li=g=>{let k=-1;P.forEach((p,i)=>{if(p.g==g)k=i});return P[k]},sm=(s,p)=>rows.filter(r=>r.shift==s&&p.t(r)).reduce((t,r)=>t+r.qty,0),blk=(t,p)=>{const qa=sm("A",p),qc=sm("C",p),s=qa+qc,pa=s?Math.round(qa/s*100):50;return`<div class="tb"><div class="tt">${t} · ${p.l}</div><div class="tn">${f0(s)}</div><div class="tr"><span class="a">Shift A: ${f0(qa)}</span><span class="c">Shift C: ${f0(qc)}</span></div><div class="sp2"><i class="a" style="width:${pa}%"></i><i class="c" style="width:${100-pa}%"></i></div></div>`};const ps=[["Day",li("Day")],["Week",li("Week")],["Month",li("Month")]],QQ=ps.map(([t,p])=>({A:sm("A",p),C:sm("C",p)}));
@@ -1232,7 +1232,7 @@ const LBL={id:"lbl",afterDatasetsDraw(c){
   py=Math.max(area.top+h/2,Math.min(area.bottom-h/2,py));
   x.fillStyle="rgba(255,255,255,.96)";x.strokeStyle="rgba(71,85,105,.28)";x.lineWidth=1;
   x.beginPath();(x.roundRect||x.rect).call(x,px-w/2,py-h/2,w,h,4);x.fill();x.stroke();
-  x.fillStyle=parseFloat(text)>80?"#047047":color;x.fillText(text,px,py)
+  x.fillStyle=parseFloat(text)>=80?"#047047":color;x.fillText(text,px,py)
  };
  const lineA=c.getDatasetMeta(2).data,lineC=c.getDatasetMeta(3).data,barA=c.getDatasetMeta(0).data,barC=c.getDatasetMeta(1).data;
  ds[2].data.forEach((va,j)=>{
@@ -1248,7 +1248,7 @@ const LBL2={id:"lbl2",afterDatasetsDraw(c){
  const x=c.ctx,m=c.getDatasetMeta(0),d=c.data.datasets[0].data;x.save();x.textBaseline="middle";
  if(id=="c2"){
   x.font="bold 12px sans-serif";x.textAlign="right";
-  m.data.forEach((p,j)=>{if(p.skip||d[j]==null)return;x.fillStyle=d[j]>80?"#004329":d[j]<80?"#9f1239":"#172033";x.fillText(d[j]+"%",p.x-8,p.y)})
+  m.data.forEach((p,j)=>{if(p.skip||d[j]==null)return;x.fillStyle=d[j]>=80?"#004329":d[j]<80?"#9f1239":"#172033";x.fillText(d[j]+"%",p.x-8,p.y)})
  }else{
   const s=d.reduce((a,b)=>a+b,0)||1;x.textAlign="center";x.font="bold 12px sans-serif";x.fillStyle="#172033";
   m.data.forEach((p,j)=>{const pc=Math.round(d[j]/s*100);if(pc<4)return;const a=(p.startAngle+p.endAngle)/2,r=(p.innerRadius+p.outerRadius)/2;x.fillText(pc+"%",p.x+Math.cos(a)*r,p.y+Math.sin(a)*r)});
@@ -1261,7 +1261,7 @@ const LBL2={id:"lbl2",afterDatasetsDraw(c){
 }};
 Chart.register(LBL2);
 const nd='<div class="hint">No Data</div>';
-const rk=a=>a.length?a.map((x,i)=>{const p=Math.round(x.v.pct*100);return`<div class="rk ${cls(x.v.pct)}"><span class="n">${i+1}</span><span>${esc(String(x.k))}</span><div class="br"><i style="width:${Math.min(100,p)}%;background:${aboveTarget(x.v.pct)?"#34d399":x.v.pct>=.7?"#fbbf24":"#f87171"}"></i></div><b class="${cls(x.v.pct)}">${p}%</b><small>UPH ${f0(x.v.uph)} · SX ${f0(x.v.q)}</small></div>`}).join(""):nd;
+const rk=a=>a.length?a.map((x,i)=>{const p=Math.round(x.v.pct*100);return`<div class="rk ${cls(x.v.pct)}"><span class="n">${i+1}</span><span>${esc(String(x.k))}</span><div class="br"><i style="width:${Math.min(100,p)}%;background:${meetsTarget(x.v.pct)?"#34d399":x.v.pct>=.7?"#fbbf24":"#f87171"}"></i></div><b class="${cls(x.v.pct)}">${p}%</b><small>UPH ${f0(x.v.uph)} · SX ${f0(x.v.q)}</small></div>`}).join(""):nd;
 const tl=a=>a.length?a.map(x=>`<div class="tl ${cls(x.v.pct)}"><span>${esc(String(x.k))}</span><b class="${cls(x.v.pct)}">${Math.round(x.v.pct*100)}%</b><small>UPH ${f0(x.v.uph)} · SX ${f0(x.v.q)}</small><small class="model-info">${tr("Model")}: ${x.models.map(m=>esc(String(m))).join(", ")}</small></div>`).join(""):nd;
 let SEL={auto:true,y:0,m:0,w:0,d:0};
 const mm=n=>String(n).padStart(2,"0"),latest=()=>db.length?db.map(r=>r.date).sort().pop():S(new Date());
