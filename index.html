@@ -447,7 +447,7 @@ body[data-theme=dark] .side nav button.on svg{color:inherit}
  .tab.on > :is(.grid,.wrap,#rpc,.kpi),.tab.on .kg,.tab.on .dg{animation:showDetails .38s .08s ease-out backwards}
  @keyframes showDetails{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 }
-/* HS ST at or above 80%, including subtotal and average rows */
+/* ST Efficiency at or above 80%, including subtotal and average rows */
 body[data-theme] :is(td.ok,b.ok,.rk.ok,.tl.ok){color:var(--ok)!important}
 /* Keep shift totals inside their card even in desktop mode on phones. */
 #tot{display:block;min-width:0;max-width:100%;overflow-x:auto;min-height:0;flex:auto}
@@ -491,10 +491,20 @@ body[data-theme] :is(td.ok,b.ok,.rk.ok,.tl.ok){color:var(--ok)!important}
 @media screen and (min-width:1101px) and (max-width:1210px){
  .kg{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+#siteClock{margin:auto 0 12px;flex:none;display:grid;justify-items:center;gap:3px;padding:12px 5px;cursor:pointer;color:var(--tx);background:#292929;border:1px solid var(--bd);border-radius:13px;transition:border-color .2s,box-shadow .2s}
+#siteClock+.sprof{margin-top:0}
+body[data-theme=light] #siteClock{background:white}
+#siteClock:hover{border-color:var(--highlight);box-shadow:0 0 0 2px var(--halo)}
+#zoneName{font-size:12px;font-weight:700;color:var(--mu)}
+#clockTime{font-size:36px;line-height:1.18;letter-spacing:1px;font-variant-numeric:tabular-nums;color:var(--highlight)}
+#clockDate{font-size:15px;font-weight:600}
+@media(max-width:1100px){#siteClock{margin:8px 0 0;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:5px 12px;padding:6px}#clockTime{font-size:24px}#clockDate{font-size:13px}}
+@media print{#siteClock{display:none}}
 </style></head><body class="lockedFront">
 <aside class="side"><div class="sbrand"><span class="logo"><img id="sidebarLogo" alt="H&amp;S TECH logo"></span><div><b>H&amp;S TECH</b><small>PRODUCTION REPORT</small></div></div>
 <nav><button data-t="dk" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Dashboard</button><button data-t="rp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></svg>Report</button><button data-t="in"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>Data Entry</button><button data-t="hs"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>History &amp; Search</button><button data-t="db"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg>Data</button></nav>
-<div class="sprof"><span class="av">TH</span><div><b>A TUẤN INNOVATION</b><small>0969.846.222</small></div></div></aside>
+<button type="button" id="siteClock"><span id="zoneName"></span><strong id="clockTime"></strong><span id="clockDate"></span></button><div class="sprof"><span class="av">TH</span><div><b>A TUẤN INNOVATION</b><small>0969.846.222</small></div></div></aside>
 <div class="content"><header class="top"><div><h1>PRODUCTION REPORT <span class="fr">FRONT</span></h1><small>H&amp;S TECH · Production data by shift, line and model</small></div><div class="hr"><span class="lang-switch" aria-label="Language"><button type="button" id="langEn" aria-label="English" title="English"><svg viewBox="0 0 60 36" role="img" aria-label="United Kingdom flag"><path fill="#012169" d="M0 0h60v36H0z"/><path stroke="#fff" stroke-width="7" d="m0 0 60 36M60 0 0 36"/><path stroke="#c8102e" stroke-width="3" d="m0 0 60 36M60 0 0 36"/><path stroke="#fff" stroke-width="12" d="M30 0v36M0 18h60"/><path stroke="#c8102e" stroke-width="6" d="M30 0v36M0 18h60"/></svg><span>EN</span></button><button type="button" id="langVi" aria-label="Tiếng Việt" title="Tiếng Việt"><svg viewBox="0 0 60 36" role="img" aria-label="Vietnam flag"><path fill="#da251d" d="M0 0h60v36H0z"/><path fill="#ff0" d="m30 5 3.2 9.2 9.7.2-7.7 5.8 2.8 9.3-8-5.5-8 5.5 2.8-9.3-7.7-5.8 9.7-.2z"/></svg><span>VI</span></button><button type="button" id="langKo" aria-label="한국어" title="한국어"><svg viewBox="0 0 60 40" aria-hidden="true"><path fill="white" d="M0 0h60v40H0z"/><g transform="translate(30 20) rotate(33.69)"><circle r="10" fill="#cd2e3a"/><path fill="#0047a0" d="M-10 0a5 5 0 0 0 10 0a5 5 0 0 1 10 0a10 10 0 0 1-20 0"/><path stroke="#111" stroke-width="1.65" d="M-19 -5v10m2.5 -10v10m2.5 -10v10M14 -5v4.5m0 1v4.5M16.5 -5v4.5m0 1v4.5M19 -5v4.5m0 1v4.5"/><path transform="rotate(-67.38)" stroke="#111" stroke-width="1.65" d="M-19 -5v10m2.5 -10v4.5m0 1v4.5M-14 -5v10M14 -5v4.5m0 1v4.5M16.5 -5v10M19 -5v4.5m0 1v4.5"/></g></svg><span>KO</span></button></span><button class="b g" id="themeToggle" type="button" aria-label="Switch to light theme">☀️ Light</button><span id="cnt"></span><button class="b" id="svb"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg>Save</button></div></header>
 <div id="frontSync" role="region" aria-label="Báo cáo chung FRONT">
  <span class="cloudLabel">FRONT · Báo cáo chung</span>
@@ -511,15 +521,15 @@ body[data-theme] :is(td.ok,b.ok,.rk.ok,.tl.ok){color:var(--ok)!important}
 <div class="dc"><h4>Week · Latest 4 Weeks</h4><div class="cb2"><canvas id="c5"></canvas></div><div class="wrap"><table id="t5"></table></div></div>
 <div class="dc"><h4>Day · Latest 6 Days</h4><div class="cb2"><canvas id="c6"></canvas></div><div class="wrap"><table id="t6"></table></div></div></div>
 <div class="dc"><h4>PRODUCTION BY MODEL <span class="pc"></span></h4><div class="cb2"><canvas id="c3"></canvas></div></div>
-<div class="dc"><h4>HS ST BY LINE <span class="pc"></span></h4><div class="cb2"><canvas id="c2"></canvas></div></div>
+<div class="dc"><h4>ST Efficiency BY LINE <span class="pc"></span></h4><div class="cb2"><canvas id="c2"></canvas></div></div>
 <div class="dc dct"><h4>TOTAL PRODUCTION BY SHIFT</h4><div id="tot" class="tot3"></div></div>
 
 <div class="dc wf"><h4>TOP 5 LOWEST PERFORMANCE BY SHIFT</h4>
 <div class="t4"><div class="sec"><h5>BY MODEL · SHIFT A</h5><div id="tA"></div></div><div class="sec"><h5>BY MODEL · SHIFT C</h5><div id="tC"></div></div><div class="sec"><h5>BY LINE · SHIFT A</h5><div id="lA"></div></div><div class="sec"><h5>BY LINE · SHIFT C</h5><div id="lC"></div></div></div>
 <table style="display:none"><tbody id="hot"></tbody></table></div>
-<div class="dc wf"><h4>UPH &amp; HS ST BY SHIFT · LINE</h4>
+<div class="dc wf"><h4>UPH &amp; ST Efficiency BY SHIFT · LINE</h4>
 <div class="wrap"><table id="gt" class="gt2"></table></div></div>
-<div class="dc wf"><h4>HS ST · Line × Month</h4><div class="wrap"><table id="hm"></table></div></div></div></section>
+<div class="dc wf"><h4>ST Efficiency · Line × Month</h4><div class="wrap"><table id="hm"></table></div></div></div></section>
 <section id="rp" class="tab">
  <div class="bar"><span class="selhost"></span><label>Day report (reference)<input type="date" id="ref"></label>
  <label>Displayed Model<select id="rm" onchange="render()"></select></label><button class="b" id="xr">Export Report to Excel</button><button class="b g" onclick="print()">Print</button><button class="b g" onclick="snap(document.getElementById('rpc'),'report.png')">📷 Capture &amp; Copy</button></div>
@@ -527,7 +537,7 @@ body[data-theme] :is(td.ok,b.ok,.rk.ok,.tl.ok){color:var(--ok)!important}
  <div class="wrap" style="margin:10px 0"><table class="mini" id="mini"></table></div>
  <h3 class="report-section-title"><span class="num">2</span>PERFORMANCE BY LINE</h3>
  <div class="wrap"><table id="pv"></table></div></div>
- <p class="noprint" style="color:var(--mu);font-size:12px">Columns: 2 years · 3 months · 4 weeks · 6 latest days from the reference date. UPH = Production Qty ÷ (W/T × Line Qty). HS ST = UPH ÷ UPH ST (weighted average by run hours). HS ST values below 80% are shown in red. Line Qty in the Total row is the total number of operating line-days.</p>
+ <p class="noprint" style="color:var(--mu);font-size:12px">Columns: 2 years · 3 months · 4 weeks · 6 latest days from the reference date. UPH = Production Qty ÷ (W/T × Line Qty). ST Efficiency = UPH ÷ UPH ST (weighted average by run hours). ST Efficiency values below 80% are shown in red. Line Qty in the Total row is the total number of operating line-days.</p>
 </section>
 <section id="in" class="tab">
  <h3 id="ft">Add Record</h3>
@@ -585,12 +595,12 @@ const VI={
  "No Data":"Chưa có dữ liệu","Go to Data → Import Excel (xlsx, xlsb…) → select a sheet → Load Data. Or enter records manually in Data Entry.":"Vào tab Dữ liệu → Nhập Excel (xlsx, xlsb…) → chọn sheet → Nạp dữ liệu. Hoặc nhập tay ở tab Nhập liệu.",
  "Year":"Năm","Month":"Tháng","Week":"Tuần","Day":"Ngày","Shift":"Ca","Line":"Line","Model":"Model","All":"Tất cả","All Shifts":"Tất cả ca","Shift A":"Ca A","Shift C":"Ca C",
  "Month · Latest 3 Months":"Tháng · 3 tháng gần nhất","Week · Latest 4 Weeks":"Tuần · 4 tuần gần nhất","Day · Latest 6 Days":"Ngày · 6 ngày gần nhất",
- "PRODUCTION BY MODEL":"SẢN LƯỢNG THEO MODEL","HS ST BY LINE":"HS ST THEO LINE","TOTAL PRODUCTION BY SHIFT":"TỔNG SẢN LƯỢNG THEO CA",
- "HS ST · Line × Month":"HS ST · Line × Tháng","TOP 5 LOWEST PERFORMANCE BY SHIFT":"TOP 5 HIỆU SUẤT THẤP NHẤT THEO CA",
+ "PRODUCTION BY MODEL":"SẢN LƯỢNG THEO MODEL","ST Efficiency BY LINE":"HIỆU SUẤT ST THEO LINE","TOTAL PRODUCTION BY SHIFT":"TỔNG SẢN LƯỢNG THEO CA",
+ "ST Efficiency · Line × Month":"HIỆU SUẤT ST · Line × Tháng","TOP 5 LOWEST PERFORMANCE BY SHIFT":"TOP 5 HIỆU SUẤT THẤP NHẤT THEO CA",
  "BY MODEL · SHIFT A":"THEO MODEL · CA A","BY MODEL · SHIFT C":"THEO MODEL · CA C","BY LINE · SHIFT A":"THEO LINE · CA A","BY LINE · SHIFT C":"THEO LINE · CA C",
- "UPH & HS ST BY SHIFT · LINE":"UPH & HS ST THEO CA · LINE","PERFORMANCE BY SHIFT":"HIỆU SUẤT THEO CA","PERFORMANCE BY LINE":"HIỆU SUẤT THEO LINE",
+ "UPH & ST EFFICIENCY BY SHIFT · LINE":"UPH & HIỆU SUẤT ST THEO CA · LINE","PERFORMANCE BY SHIFT":"HIỆU SUẤT THEO CA","PERFORMANCE BY LINE":"HIỆU SUẤT THEO LINE",
  "Day report (reference)":"Ngày báo cáo (mốc)","Displayed Model":"Model hiển thị","Export Report to Excel":"Xuất Excel báo cáo","Print":"In",
- "Columns: 2 years · 3 months · 4 weeks · 6 latest days from the reference date. UPH = Production Qty ÷ (W/T × Line Qty). HS ST = UPH ÷ UPH ST (weighted average by run hours). HS ST values below 80% are shown in red. Line Qty in the Total row is the total number of operating line-days.":"Cột: 2 năm · 3 tháng · 4 tuần · 6 ngày gần nhất tính từ ngày mốc. UPH = Q’ty SX ÷ (W/T × Q’ty line). HS ST = UPH ÷ UPH ST (bình quân gia quyền theo giờ chạy). Số HS ST màu đỏ khi dưới 80%. Q’ty line ở dòng Total là tổng số line-ngày chạy.",
+ "Columns: 2 years · 3 months · 4 weeks · 6 latest days from the reference date. UPH = Production Qty ÷ (W/T × Line Qty). ST Efficiency = UPH ÷ UPH ST (weighted average by run hours). ST Efficiency values below 80% are shown in red. Line Qty in the Total row is the total number of operating line-days.":"Cột: 2 năm · 3 tháng · 4 tuần · 6 ngày gần nhất tính từ ngày mốc. UPH = Q’ty SX ÷ (W/T × Q’ty line). HIỆU SUẤT ST = UPH ÷ UPH ST (bình quân gia quyền theo giờ chạy). Số HIỆU SUẤT ST màu đỏ khi dưới 80%. Q’ty line ở dòng Total là tổng số line-ngày chạy.",
  "Add Record":"Thêm bản ghi","Edit Record":"Sửa bản ghi","Production Qty":"Q’ty SX","W/T (Hours)":"W/T (giờ)","Line Qty":"Q’ty line","UPH ST (Standard)":"UPH ST (chuẩn)","Notes":"Ghi chú","Save Record":"Lưu bản ghi","Clear Form":"Làm mới form",
  "Search":"Tìm kiếm","From Date":"Từ ngày","To Date":"Đến ngày","Display Type":"Kiểu hiển thị","Standard":"Chuẩn","Original Excel Columns":"Cột gốc Excel","Export Excel (Filtered Results)":"Xuất Excel (kết quả lọc)",
  "Import Excel (xlsx, xlsb, xlsm, xls) / CSV":"Nhập Excel (xlsx, xlsb, xlsm, xls) / CSV","Select Sheet to Load":"Chọn sheet cần nạp","Load Data":"Nạp dữ liệu","Backup JSON":"Sao lưu","Delete All":"Xóa toàn bộ",
@@ -599,11 +609,11 @@ const VI={
  " (and Notes if available). Load Data automatically saves the shared report for all devices.":" (và Ghi chú nếu có). Load Data tự lưu báo cáo chung cho tất cả các máy.",
  "The import file must contain these columns: Day, Shift, Line, Model, Production Qty, W/T, Line Qty, UPH ST (and Notes if available). Load Data automatically saves the shared report for all devices.":"File nhập cần có các cột: Day, Shift, Line, Model, Production Qty, W/T, Line Qty, UPH ST (và Ghi chú nếu có). Dữ liệu lưu trong trình duyệt này; hãy sao lưu JSON định kỳ.",
  "PERFORMANCE & UPH BY MODEL":"HIỆU SUẤT & UPH THEO MODEL","Export Excel":"Xuất Excel",
- "SELECT PERIOD":"CHỌN KỲ","Latest":"Mới nhất","Category":"Phân loại","Row Count":"Số dòng","Overall UPH":"UPH chung","Overall HS ST":"HS ST chung","Shift A UPH":"UPH ca A","Shift A HS ST":"HS ST ca A","Shift C UPH":"UPH ca C","Shift C HS ST":"HS ST ca C",
- "Title":"Tiêu đề","Q’ty":"Q’ty","Average":"Trung bình","Total":"Tổng","Total (A+C)":"Tổng (A+C)","HS ST AVG":"HS ST TB","Q’ty SX":"Q’ty SX","Q’ty line":"Q’ty line","YEAR":"NĂM",
+ "SELECT PERIOD":"CHỌN KỲ","Latest":"Mới nhất","Category":"Phân loại","Row Count":"Số dòng","Overall UPH":"UPH chung","Overall ST Efficiency":"HIỆU SUẤT ST chung","Shift A UPH":"UPH ca A","Shift A ST Efficiency":"HIỆU SUẤT ST ca A","Shift C UPH":"UPH ca C","Shift C ST Efficiency":"HIỆU SUẤT ST ca C",
+ "Title":"Tiêu đề","Q’ty":"Q’ty","Average":"Trung bình","Total":"Tổng","Total (A+C)":"Tổng (A+C)","ST Efficiency AVG":"HIỆU SUẤT ST TB","Q’ty SX":"Q’ty SX","Q’ty line":"Q’ty line","YEAR":"NĂM",
  "Language":"Ngôn ngữ","All Valid Sheets (✓)":"Tất cả sheet hợp lệ (✓)","Manual Entry":"Nhập tay","Replace all data with the backup":"Thay toàn bộ dữ liệu bằng bản sao lưu","rows":"dòng",
- "Total Production":"Tổng sản lượng","Average UPH":"UPH trung bình","Performance (HS ST)":"Hiệu suất (HS ST)","Lines With Low HS (<80%) / Operating Lines":"Line HS thấp (<80%) / Line vận hành",
- "Total A+C":"Tổng A+C","Sheet":"Sheet","UPH A":"UPH A","UPH C":"UPH C","ST% A":"ST% A","ST% C":"ST% C","UPH & HS ST BY MONTH":"UPH & HS ST THEO THÁNG","UPH & HS ST BY WEEK":"UPH & HS ST THEO TUẦN","UPH & HS ST BY DAY":"UPH & HS ST THEO NGÀY",
+ "Total Production":"Tổng sản lượng","Average UPH":"UPH trung bình","ST efficiency":"Hiệu suất ST","Lines With Low HS (<80%) / Operating Lines":"Line HS thấp (<80%) / Line vận hành",
+ "Total A+C":"Tổng A+C","Sheet":"Sheet","UPH A":"UPH A","UPH C":"UPH C","ST% A":"ST% A","ST% C":"ST% C","UPH & ST EFFICIENCY BY MONTH":"UPH & HIỆU SUẤT ST THEO THÁNG","UPH & ST EFFICIENCY BY WEEK":"UPH & HIỆU SUẤT ST THEO TUẦN","UPH & ST EFFICIENCY BY DAY":"UPH & HIỆU SUẤT ST THEO NGÀY",
  "Capture library has not loaded":"Chưa tải được thư viện chụp ảnh","Capturing…":"Đang chụp…","Image copied – paste (Ctrl+V) into Word/Excel":"Đã sao chép ảnh – dán (Ctrl+V) vào Word/Excel","Copy failed; PNG downloaded":"Không sao chép được, đã tải ảnh PNG","Capture error:":"Lỗi chụp:",
  "Unable to save to browser":"Không lưu được vào trình duyệt","Unable to save theme preference":"Không thể lưu lựa chọn giao diện","Unable to read saved theme":"Không thể đọc giao diện đã lưu","Enter Day, Line, Model and W/T":"Điền đủ Day, Line, Model và W/T","Record updated":"Đã cập nhật","Record saved":"Đã lưu","Delete this record?":"Xóa bản ghi này?",
  "File downloaded":"Đã tải file","File saved":"Đã lưu file","Unable to download:":"Không tải được:",
@@ -644,22 +654,22 @@ const KO={
  "Week · Latest 4 Weeks": "주별 · 최근 4주",
  "Day · Latest 6 Days": "일별 · 최근 6일",
  "PRODUCTION BY MODEL": "모델별 생산량",
- "HS ST BY LINE": "라인별 HS ST",
+ "ST Efficiency BY LINE": "라인별 ST 효율",
  "TOTAL PRODUCTION BY SHIFT": "근무조별 총생산량",
- "HS ST · Line × Month": "HS ST · 라인별 월간 실적",
+ "ST Efficiency · Line × Month": "ST 효율 · 라인별 월간 실적",
  "TOP 5 LOWEST PERFORMANCE BY SHIFT": "근무조별 효율 하위 5개 항목",
  "BY MODEL · SHIFT A": "모델별 · A조",
  "BY MODEL · SHIFT C": "모델별 · C조",
  "BY LINE · SHIFT A": "라인별 · A조",
  "BY LINE · SHIFT C": "라인별 · C조",
- "UPH & HS ST BY SHIFT · LINE": "근무조 및 라인별 UPH와 HS ST",
+ "UPH & ST EFFICIENCY BY SHIFT · LINE": "근무조 및 라인별 UPH와 ST 효율",
  "PERFORMANCE BY SHIFT": "근무조별 효율",
  "PERFORMANCE BY LINE": "라인별 효율",
  "Day report (reference)": "보고서 기준일",
  "Displayed Model": "표시할 모델",
  "Export Report to Excel": "보고서 Excel 내보내기",
  "Print": "인쇄",
- "Columns: 2 years · 3 months · 4 weeks · 6 latest days from the reference date. UPH = Production Qty ÷ (W/T × Line Qty). HS ST = UPH ÷ UPH ST (weighted average by run hours). HS ST values below 80% are shown in red. Line Qty in the Total row is the total number of operating line-days.": "기준일을 기준으로 최근 2년, 3개월, 4주, 6일의 실적을 표시합니다. UPH = 생산량 ÷ (W/T × 라인 수). HS ST = UPH ÷ 기준 UPH (가동 시간 가중평균). HS ST가 80% 미만이면 빨간색으로 표시합니다. 합계 행의 라인 수는 일별 가동 라인 수의 합계입니다.",
+ "Columns: 2 years · 3 months · 4 weeks · 6 latest days from the reference date. UPH = Production Qty ÷ (W/T × Line Qty). ST Efficiency = UPH ÷ UPH ST (weighted average by run hours). ST Efficiency values below 80% are shown in red. Line Qty in the Total row is the total number of operating line-days.": "기준일을 기준으로 최근 2년, 3개월, 4주, 6일의 실적을 표시합니다. UPH = 생산량 ÷ (W/T × 라인 수). ST 효율 = UPH ÷ 기준 UPH (가동 시간 가중평균). ST 효율가 80% 미만이면 빨간색으로 표시합니다. 합계 행의 라인 수는 일별 가동 라인 수의 합계입니다.",
  "Add Record": "생산 실적 추가",
  "Edit Record": "생산 실적 수정",
  "Production Qty": "생산량",
@@ -692,17 +702,17 @@ const KO={
  "Category": "구분",
  "Row Count": "행 수",
  "Overall UPH": "전체 UPH",
- "Overall HS ST": "전체 HS ST",
+ "Overall ST Efficiency": "전체 ST 효율",
  "Shift A UPH": "A조 UPH",
- "Shift A HS ST": "A조 HS ST",
+ "Shift A ST Efficiency": "A조 ST 효율",
  "Shift C UPH": "C조 UPH",
- "Shift C HS ST": "C조 HS ST",
+ "Shift C ST Efficiency": "C조 ST 효율",
  "Title": "항목",
  "Q’ty": "수량",
  "Average": "평균",
  "Total": "합계",
  "Total (A+C)": "합계 (A+C)",
- "HS ST AVG": "평균 HS ST",
+ "ST Efficiency AVG": "평균 ST 효율",
  "Q’ty SX": "생산량",
  "Q’ty line": "라인 수",
  "YEAR": "연도",
@@ -713,7 +723,7 @@ const KO={
  "rows": "행",
  "Total Production": "총생산량",
  "Average UPH": "평균 UPH",
- "Performance (HS ST)": "생산 효율 (HS ST)",
+ "ST efficiency": "ST 효율",
  "Lines With Low HS (<80%) / Operating Lines": "저효율 라인 (80% 미만) / 가동 라인",
  "Total A+C": "A+C 합계",
  "Sheet": "시트",
@@ -721,9 +731,9 @@ const KO={
  "UPH C": "C조 UPH",
  "ST% A": "A조 ST%",
  "ST% C": "C조 ST%",
- "UPH & HS ST BY MONTH": "월별 UPH 및 HS ST",
- "UPH & HS ST BY WEEK": "주별 UPH 및 HS ST",
- "UPH & HS ST BY DAY": "일별 UPH 및 HS ST",
+ "UPH & ST EFFICIENCY BY MONTH": "월별 UPH 및 ST 효율",
+ "UPH & ST EFFICIENCY BY WEEK": "주별 UPH 및 ST 효율",
+ "UPH & ST EFFICIENCY BY DAY": "일별 UPH 및 ST 효율",
  "Capture library has not loaded": "캡처 라이브러리를 불러오지 못했습니다",
  "Capturing…": "캡처 중…",
  "Image copied – paste (Ctrl+V) into Word/Excel": "이미지 복사 완료 · Word 또는 Excel에 붙여넣으세요 (Ctrl+V)",
@@ -784,6 +794,8 @@ const KO={
  "📷 Capture & Copy": "화면 캡처 및 복사"
 };
 Object.assign(VI,{"Edit":"Sửa","Delete":"Xóa","☀️ Light":"☀ Sáng","🌙 Dark":"☾ Tối","📷 Capture & Copy":"Chụp & sao chép","Total Production:":"Tổng sản lượng:"});
+Object.assign(VI,{"ST Efficiency":"HIỆU SUẤT ST","ST Efficiency:":"Hiệu suất ST:"});
+Object.assign(KO,{"ST Efficiency":"ST 효율","ST Efficiency:":"ST 효율:"});
 const REV=Object.fromEntries(Object.entries(VI).map(([en,vi])=>[vi,en]));
 const originalText=new WeakMap();
 const translatedNodes=new WeakSet();
@@ -828,7 +840,7 @@ function translateText(text){
 function translateNode(node){
  const raw=node.nodeValue;
  if(!raw||!raw.trim())return;
- const el=node.parentElement;
+ const el=node.parentElement; if(!node.isConnected||el?.closest("#siteClock"))return;
  if(el?.matches('#pv td[rowspan="4"],.rk span:nth-child(2),#gt tbody tr:not(.travg,.tr9) td,#hm tbody td:first-child'))return;
  if(!el||el.closest('script,style,svg,datalist,.lang-switch'))return;
  if(el.matches('option')&&el.value&&el.value!=="*"&&['sl','so','rm','shs'].includes(el.parentElement.id))return;
@@ -838,7 +850,29 @@ function translateNode(node){
  const next=original.replace(/^(\s*)([\s\S]*?)(\s*)$/,(_,a,t,b)=>a+translateText(t)+b);
  if(raw!==next){translatedNodes.add(node);node.nodeValue=next}
 }
+
+const localeForReport=()=>({vi:'vi-VN',ko:'ko-KR',en:'en-GB'})[lang];
+let koreaTime=false,clockFormat,dateFormat;
+function showTime(){
+ const now=new Date();
+ $("clockTime").textContent=clockFormat.format(now);
+ const date=dateFormat.format(now);
+ if($("clockDate").textContent!==date)$("clockDate").textContent=date;
+}
+function configureClock(){
+ const timeZone=koreaTime?'Asia/Seoul':'Asia/Ho_Chi_Minh';
+ const cities={vi:['Việt Nam','Hàn Quốc'],en:['Vietnam','South Korea'],ko:['베트남','한국']}[lang];
+ $("zoneName").textContent=cities[+koreaTime]+(koreaTime?' · UTC+9':' · UTC+7');
+ $("siteClock").title=({vi:'Chuyển sang giờ ',ko:'시간대 변경 · ',en:'Switch time zone to '})[lang]+cities[+!koreaTime];
+ clockFormat=new Intl.DateTimeFormat('en-GB',{timeZone,hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
+ dateFormat=new Intl.DateTimeFormat(localeForReport(),{timeZone,weekday:'short',day:'2-digit',month:'2-digit',year:'numeric'});
+ showTime();
+}
+$("siteClock").onclick=()=>{koreaTime=!koreaTime;configureClock()};
+setInterval(()=>{if(clockFormat&&!document.hidden)showTime()},1000);
+document.addEventListener("visibilitychange",()=>{if(clockFormat)showTime()});
 function applyLanguage(){
+ configureClock();
  document.documentElement.lang=lang;
  document.title=tr("H&S TECH · Production Report FRONT");
  $("langEn").classList.toggle("on",lang==="en");
@@ -1069,7 +1103,7 @@ function renderOld(){
  let h='<thead><tr><th rowspan="2" class="l">Shift</th><th rowspan="2" class="l">Model</th><th rowspan="2" class="l">Line</th><th rowspan="2" class="l">Category</th>';
  [["Year",2],["Month",3],["Week",4],["Day",6]].forEach(([g,n])=>h+=`<th colspan="${n}" class="${GC[g]}">${g}</th>`);
  h+="</tr><tr>"+P.map(p=>`<th class="${GC[p.g]}">${p.l}</th>`).join("")+"</tr></thead>";
- const M=[["q","Q’ty SX"],["w","W/T"],["u","UPH"],["p","HS ST"]],T=[["q","Q’ty SX"],["w","W/T"],["n","Q’ty line"],["u","UPH"],["p","HS ST"]];
+ const M=[["q","Q’ty SX"],["w","W/T"],["u","UPH"],["p","ST Efficiency"]],T=[["q","Q’ty SX"],["w","W/T"],["n","Q’ty line"],["u","UPH"],["p","ST Efficiency"]];
  B.groups.forEach(g=>{const span=g.rows.length*4+5;let first=true;
   g.rows.forEach(r=>{h+='<tbody class="cb">';M.forEach(([k,n],i)=>{h+="<tr>"+(first&&i==0?`<td class="c" rowspan="${span}">${g.sh}</td>`:"")+(i==0?`<td class="c" rowspan="4">${r.m}</td><td class="c" rowspan="4">${r.l}</td>`:"")+`<td class="lab">${n}</td>`+r.c.map(v=>cell(v,k)).join("")+"</tr>"});first=false;h+="</tbody>"});
   if(!g.rows.length)h+=`<tbody><tr><td class="c" rowspan="5">${g.sh}</td><td colspan="3"></td>${"<td></td>".repeat(P.length)}</tr></tbody>`.replace('rowspan="5"','rowspan="1"');
@@ -1091,8 +1125,8 @@ function hist(){const q=$("q").value.toLowerCase(),a=$("f1").value,b=$("f2").val
  return db.filter(r=>(!s||r.shift==s)&&(!a||r.date>=a)&&(!b||r.date<=b)&&(!q||[r.line,r.model,r.note,r.date].join(" ").toLowerCase().includes(q))).sort((x,y)=>y.date.localeCompare(x.date)||x.line.localeCompare(y.line))}
 const calc=r=>{const u=r.wt>0&&r.ql>0?r.qty/r.wt/r.ql:0;return{u,p:r.st?u/r.st:0}};
 function renderH0(){const rs=hist(),t=agg(rs);
- $("hk").innerHTML=`<span>${rs.length} records</span>`+(t?`<span>Total Production: <b>${f0(t.q)}</b></span><span>UPH: <b>${f0(t.uph)}</b></span><span>HS ST: <b class="${cls(t.pct,1)}">${(t.pct*100).toFixed(1)}%</b></span>`:"");
- $("ht").innerHTML="<thead><tr>"+["Day","Week","Shift","Line","Model","Production Qty","W/T","Line Qty","UPH","UPH ST","HS ST","Notes",""].map(x=>`<th>${x}</th>`).join("")+"</tr></thead><tbody>"+rs.slice(0,500).map(r=>{const c=calc(r);return`<tr><td>${r.date}</td><td>W${iso(r.date)[1]}</td><td>${r.shift}</td><td>${r.line}</td><td>${r.model}</td><td>${f0(r.qty)}</td><td>${f2(r.wt)}</td><td>${r.ql}</td><td>${f0(c.u)}</td><td>${f0(r.st)}</td><td class="pct ${cls(c.p)}">${Math.round(c.p*100)}%</td><td class="l">${esc(r.note||"")}</td><td><button class="b g" onclick="ed('${r.id}')">Edit</button> <button class="b g" onclick="del('${r.id}')">Delete</button></td></tr>`}).join("")+"</tbody>"}
+ $("hk").innerHTML=`<span>${rs.length} records</span>`+(t?`<span>Total Production: <b>${f0(t.q)}</b></span><span>UPH: <b>${f0(t.uph)}</b></span><span>ST Efficiency: <b class="${cls(t.pct,1)}">${(t.pct*100).toFixed(1)}%</b></span>`:"");
+ $("ht").innerHTML="<thead><tr>"+["Day","Week","Shift","Line","Model","Production Qty","W/T","Line Qty","UPH","UPH ST","ST Efficiency","Notes",""].map(x=>`<th>${x}</th>`).join("")+"</tr></thead><tbody>"+rs.slice(0,500).map(r=>{const c=calc(r);return`<tr><td>${r.date}</td><td>W${iso(r.date)[1]}</td><td>${r.shift}</td><td>${r.line}</td><td>${r.model}</td><td>${f0(r.qty)}</td><td>${f2(r.wt)}</td><td>${r.ql}</td><td>${f0(c.u)}</td><td>${f0(r.st)}</td><td class="pct ${cls(c.p)}">${Math.round(c.p*100)}%</td><td class="l">${esc(r.note||"")}</td><td><button class="b g" onclick="ed('${r.id}')">Edit</button> <button class="b g" onclick="del('${r.id}')">Delete</button></td></tr>`}).join("")+"</tbody>"}
 const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function lists(){const u=k=>[...new Set(db.map(r=>r[k]))].sort().map(v=>`<option value="${esc(v)}">`).join("");$("ll").innerHTML=u("line");$("lm").innerHTML=u("model");{const el=$("rm"),v=el.value,ms=[...new Set(db.map(r=>r.model))].sort();el.innerHTML='<option value="">All</option>'+ms.map(m=>`<option>${m}</option>`).join("");el.value=ms.includes(v)?v:""}}
 const CH={},THEME_KEY="uph_f2_theme_v1";
@@ -1130,10 +1164,10 @@ function dash0(){
  const lA=lines.map(l=>({l,v:agg(cur.filter(r=>r.line==l))})).filter(x=>x.v).sort((p,q)=>q.v.pct-p.v.pct),low=lA.filter(x=>x.v.pct<.7).length;
  const sp=f=>{const v=ser.map(s=>s?f(s):null),nn=v.filter(x=>x!=null);if(nn.length<2)return"";const mn=Math.min(...nn),rg=(Math.max(...nn)-mn)||1;return `<svg viewBox="0 0 100 28" preserveAspectRatio="none"><polyline fill="none" stroke="#22d3ee" stroke-width="2" points="${v.map((x,i)=>x==null?"":(i*100/11).toFixed(1)+","+(26-(x-mn)/rg*24).toFixed(1)).filter(Boolean).join(" ")}"/></svg>`};
  const dt=(x,z,pc)=>{if(x==null||!z)return"";const d=pc?(x-z)*100:(x-z)/z*100;return `<small class="${d>=0?"up":"dn"}">${d>=0?"▲":"▼"} ${Math.abs(d).toFixed(1)}% vs previous period</small>`};
- const K=[["Average UPH",a?f0(a.uph):"–",dt(a&&a.uph,b&&b.uph),sp(s=>s.uph)],["Performance (HS ST)",a?Math.round(a.pct*100)+"%":"–",dt(a&&a.pct,b&&b.pct,1),sp(s=>s.pct)],["Total Production",a?f0(a.q):"–",dt(a&&a.q,b&&b.q),sp(s=>s.q)],["Lines Below 70%",low+" / "+lA.length,"",""]];
- $("kp").innerHTML=K.map(k=>`<div class="kc"><span>${k[0]}</span><b class="${k[0]==="Performance (HS ST)"&&parseFloat(k[1])>=80?"ok":""}">${k[1]}</b>${k[2]}${k[3]}</div>`).join("");
+ const K=[["Average UPH",a?f0(a.uph):"–",dt(a&&a.uph,b&&b.uph),sp(s=>s.uph)],["ST efficiency",a?Math.round(a.pct*100)+"%":"–",dt(a&&a.pct,b&&b.pct,1),sp(s=>s.pct)],["Total Production",a?f0(a.q):"–",dt(a&&a.q,b&&b.q),sp(s=>s.q)],["Lines Below 70%",low+" / "+lA.length,"",""]];
+ $("kp").innerHTML=K.map(k=>`<div class="kc"><span>${k[0]}</span><b class="${k[0]==="ST efficiency"&&parseFloat(k[1])>=80?"ok":""}">${k[1]}</b>${k[2]}${k[3]}</div>`).join("");
  const ax={x:{ticks:{color:TC},grid:{display:false}},y:{ticks:{color:TC},grid:{color:GC2},beginAtZero:true}},op={responsive:true,maintainAspectRatio:false};
- mk("c1",{data:{labels:ms.map(([yy,m])=>m==1?"T1/"+String(yy).slice(2):"T"+m),datasets:[{type:"bar",label:"UPH",data:ser.map(s=>s?Math.round(s.uph):null),backgroundColor:"#22d3ee",borderRadius:4,yAxisID:"y"},{type:"line",label:"HS ST %",data:ser.map(s=>s?Math.round(s.pct*100):null),borderColor:"#fbbf24",backgroundColor:"#fbbf24",tension:.35,yAxisID:"y2"}]},options:{...op,plugins:{legend:{labels:{color:TC}}},scales:{...ax,y2:{position:"right",min:40,max:100,grid:{drawOnChartArea:false},ticks:{color:TC,callback:v=>v+"%"}}}}});
+ mk("c1",{data:{labels:ms.map(([yy,m])=>m==1?"T1/"+String(yy).slice(2):"T"+m),datasets:[{type:"bar",label:"UPH",data:ser.map(s=>s?Math.round(s.uph):null),backgroundColor:"#22d3ee",borderRadius:4,yAxisID:"y"},{type:"line",label:tr("ST Efficiency")+" %",data:ser.map(s=>s?Math.round(s.pct*100):null),borderColor:"#fbbf24",backgroundColor:"#fbbf24",tension:.35,yAxisID:"y2"}]},options:{...op,plugins:{legend:{labels:{color:TC}}},scales:{...ax,y2:{position:"right",min:40,max:100,grid:{drawOnChartArea:false},ticks:{color:TC,callback:v=>v+"%"}}}}});
  const effColors=lA.map(x=>x.v.pct>=.9?"#22c55e":x.v.pct>=.8?"#fbbf24":"#fca5a5");
  mk("c2",{type:"bar",data:{labels:lA.map(x=>x.l),datasets:[{
   data:lA.map(x=>Math.round(x.v.pct*100)),backgroundColor:effColors,
@@ -1141,7 +1175,7 @@ function dash0(){
   borderWidth:1,borderRadius:7,borderSkipped:false,barPercentage:.72,categoryPercentage:.78
  }]},options:{...op,indexAxis:"y",interaction:{mode:"nearest",intersect:true},layout:{padding:{right:8}},plugins:{
   legend:{display:false},
-  tooltip:{backgroundColor:"rgba(15,23,42,.94)",titleColor:"#fff",bodyColor:"#fff",borderColor:"rgba(255,255,255,.18)",borderWidth:1,padding:10,displayColors:false,callbacks:{label:c=>`HS ST: ${c.parsed.x}%`}}
+  tooltip:{backgroundColor:"rgba(15,23,42,.94)",titleColor:"#fff",bodyColor:"#fff",borderColor:"rgba(255,255,255,.18)",borderWidth:1,padding:10,displayColors:false,callbacks:{label:c=>`${tr("ST Efficiency")}: ${c.parsed.x}%`}}
  },onClick:(e,el)=>{if(el.length){$("sl").value=lA[el[0].index].l;dash()}},onHover:(e,el)=>{e.native.target.style.cursor=el.length?"pointer":"default"},scales:{
   x:{min:0,max:100,ticks:{color:TC,stepSize:20,callback:v=>v+"%",font:{size:10},padding:7},grid:{color:GC2},border:{display:false}},
   y:{ticks:{color:TC,font:{size:11},padding:7},grid:{display:false},border:{display:false}}
@@ -1158,7 +1192,7 @@ function dash0(){
  },onClick:(e,el)=>{if(el.length){$("so").value=mA[el[0].index].m;dash()}}}});
  let h="<thead><tr><th>Line</th>"+[...Array(12)].map((_,i)=>`<th>T${i+1}</th>`).join("")+"</tr></thead><tbody>";
  lines.filter(l=>base.some(r=>r.line==l)).forEach(l=>{h+=`<tr><td>${l}</td>`+[...Array(12)].map((_,i)=>{const v=agg(base.filter(r=>r.line==l&&inP(r,y,i+1)));return v?`<td class="${rc(v.pct)}">${Math.round(v.pct*100)}%</td>`:"<td></td>"}).join("")+"</tr>"});
- {const tr=(t,f)=>`<tr class="tr9"><td>${t}</td>`+[...Array(12)].map((_,i)=>{const v=agg(base.filter(r=>inP(r,y,i+1)));return`<td>${v?f(v):"–"}</td>`}).join("")+"</tr>";  h+=tr(translateText("HS ST AVG"),v=>meetsTarget(v.pct)?`<span class="ok">${Math.round(v.pct*100)}%</span>`:Math.round(v.pct*100)+"%")}
+ {const tr=(t,f)=>`<tr class="tr9"><td>${t}</td>`+[...Array(12)].map((_,i)=>{const v=agg(base.filter(r=>inP(r,y,i+1)));return`<td>${v?f(v):"–"}</td>`}).join("")+"</tr>";  h+=tr(translateText("ST Efficiency AVG"),v=>meetsTarget(v.pct)?`<span class="ok">${Math.round(v.pct*100)}%</span>`:Math.round(v.pct*100)+"%")}
  $("hm").innerHTML=h+"</tbody>";
  $("hot").innerHTML=[...new Set(cur.map(r=>r.line+"|"+r.model))].map(k=>{const[l,m]=k.split("|");return{l,m,v:agg(cur.filter(r=>r.line==l&&r.model==m))}}).filter(x=>x.v).sort((p,q)=>p.v.pct-q.v.pct).slice(0,5).map(x=>`<tr><td>${x.l} · ${x.m}</td><td>${f0(x.v.uph)}</td><td class="pct ${cls(x.v.pct)}">${Math.round(x.v.pct*100)}%</td></tr>`).join("")}
 let RT=[];
@@ -1187,13 +1221,13 @@ function summaryTable(P,A,C,total,groups,empty="-"){
  const mean=(a,c,value,format)=>a.map((v,i)=>{const vals=[v,c[i]].filter(Boolean).map(value);return vals.length?format(vals.reduce((sum,n)=>sum+n,0)/vals.length):empty});
  const rows=[
   ["UPH","A",u(A)],["UPH","C",u(C)],["UPH","Average",mean(A,C,v=>v.uph,f0)],
-  ["HS ST","A",p(A)],["HS ST","C",p(C)],["HS ST","Average",mean(A,C,v=>v.pct,v=>Math.round(v*100)+"%")],
+  ["ST Efficiency","A",p(A)],["ST Efficiency","C",p(C)],["ST Efficiency","Average",mean(A,C,v=>v.pct,v=>Math.round(v*100)+"%")],
   ["Q’ty","A",q(A)],["Q’ty","C",q(C)],["Q’ty","Total",q(total)]
  ];
  const head=groups
   ?"<thead><tr><th rowspan=\"2\">Title</th><th rowspan=\"2\">Shift</th>"+groups.map(([g,t,n])=>`<th colspan="${n}" class="${GC[g]}">${t}</th>`).join("")+"</tr><tr>"+P.map(x=>`<th class="${GC[x.g]}">${x.l}</th>`).join("")+"</tr></thead>"
   :"<thead><tr><th>Title</th><th>Shift</th>"+P.map(x=>`<th class="${GC[x.g]||""}">${x.l}</th>`).join("")+"</tr></thead>";
- return head+"<tbody>"+rows.map((r,i)=>`<tr class="${r[1]=="Average"?"avg":r[1]=="Total"?"total":""}">${i%3==0?`<td class="mtitle" rowspan="3">${r[0]}</td>`:""}<td>${r[1]}</td>${r[2].map(v=>`<td${r[0]=="HS ST"&&parseFloat(v)>=80?' class="ok"':r[0]=="HS ST"&&parseFloat(v)<80?' class="bad"':""}>${v}</td>`).join("")}</tr>`).join("")+"</tbody>"
+ return head+"<tbody>"+rows.map((r,i)=>`<tr class="${r[1]=="Average"?"avg":r[1]=="Total"?"total":""}">${i%3==0?`<td class="mtitle" rowspan="3">${r[0]}</td>`:""}<td>${r[1]}</td>${r[2].map(v=>`<td${r[0]=="ST Efficiency"&&parseFloat(v)>=80?' class="ok"':r[0]=="ST Efficiency"&&parseFloat(v)<80?' class="bad"':""}>${v}</td>`).join("")}</tr>`).join("")+"</tbody>"
 }
 function render(){
  $("cnt").textContent=db.length+" records";
@@ -1201,7 +1235,7 @@ function render(){
  let h='<thead><tr><th rowspan="2" class="l">Shift</th><th rowspan="2" class="l">Model</th><th rowspan="2" class="l">Line</th><th rowspan="2" class="l">Category</th>';
  GR.forEach(([g,t,n])=>h+=`<th colspan="${n}" class="${GC[g]}">${t}</th>`);
  h+="</tr><tr>"+P.map(p=>`<th class="${GC[p.g]}">${p.l}</th>`).join("")+"</tr></thead><tbody>";
- const M=[["q","Q’ty SX"],["w","W/T"],["u","UPH"],["p","HS ST"]],T=[["q","Q’ty SX"],["w","W/T"],["n","Q’ty line"],["u","UPH"],["p","HS ST"]],lb=(k,n)=>`<td class="lab${k=="q"?" qb":""}">${n}</td>`;
+ const M=[["q","Q’ty SX"],["w","W/T"],["u","UPH"],["p","ST Efficiency"]],T=[["q","Q’ty SX"],["w","W/T"],["n","Q’ty line"],["u","UPH"],["p","ST Efficiency"]],lb=(k,n)=>`<td class="lab${k=="q"?" qb":""}">${n}</td>`;
  B.groups.forEach(g=>{const R=[...g.rows,{m:"",l:"",c:P.map(()=>null)}],span=R.length*4+5;
   R.forEach((r,ri)=>M.forEach(([k,n],i)=>{h+=`<tr${i==3?' class="e"':""}>`+(ri==0&&i==0?`<td class="c" rowspan="${span}">${g.sh}</td>`:"")+(i==0?`<td class="c" rowspan="4">${r.m}</td><td class="c" rowspan="4">${r.l}</td>`:"")+lb(k,n)+r.c.map((v,j)=>c2(v,k,P[j],"row")).join("")+"</tr>"}));
   T.forEach(([k,n],i)=>{h+='<tr class="ta">'+(i==0?`<td colspan="2" rowspan="5" class="c">Total ${g.sh}</td>`:"")+lb(k,n)+g.tot.map((v,j)=>c2(v,k,P[j],"tot")).join("")+"</tr>"})});
@@ -1219,21 +1253,34 @@ function dash2(){
  const rows=db.filter(r=>(!ln||r.line==ln)&&(!md||r.model==md)&&(ln||md||ACT.has(r.line+"|"+r.model))),inY=rows.filter(r=>+r.date.slice(0,4)==y&&(!mo||+r.date.slice(5,7)==mo));
  const ref=curRef(),P=periods(ref);
  const AA=P.map(p=>agg(rows.filter(r=>r.shift=="A"&&p.t(r)))),CC=P.map(p=>agg(rows.filter(r=>r.shift=="C"&&p.t(r))));
- [["c1","t1","Month","UPH & HS ST BY MONTH"],["c5","t5","Week","UPH & HS ST BY WEEK"],["c6","t6","Day","UPH & HS ST BY DAY"]].forEach(([cv,tb,g,tt])=>{const ix=P.map((p,i)=>p.g==g?i:-1).filter(i=>i>=0),Q=ix.map(i=>P[i]),a=ix.map(i=>AA[i]),c=ix.map(i=>CC[i]);
+ [["c1","t1","Month","UPH & ST EFFICIENCY BY MONTH"],["c5","t5","Week","UPH & ST EFFICIENCY BY WEEK"],["c6","t6","Day","UPH & ST EFFICIENCY BY DAY"]].forEach(([cv,tb,g,tt])=>{const ix=P.map((p,i)=>p.g==g?i:-1).filter(i=>i>=0),Q=ix.map(i=>P[i]),a=ix.map(i=>AA[i]),c=ix.map(i=>CC[i]);
   pchart(cv,Q,a,c,TC,GC2,tr(tt));
   const total=a.map((v,i)=>{const value=(v?v.q:0)+(c[i]?c[i].q:0);return value?{q:value}:null}),table=$(tb);
   table.classList.add("summary-table");table.innerHTML=summaryTable(Q,a,c,total,null,"–");
  });
  const selectedPeriods=P.filter(p=>p.g==KP),selectedPeriod=selectedPeriods[selectedPeriods.length-1]||P[P.length-1];
  const ct=rows.filter(selectedPeriod.t).filter(r=>!sh||r.shift==sh),t5=(shift,key)=>{const m=new Map();ct.filter(r=>r.shift==shift).forEach(r=>{(m.get(r[key])||m.set(r[key],[]).get(r[key])).push(r)});return[...m].map(([k,a])=>({k,v:agg(a),models:key=="line"?[...new Set(a.map(r=>r.model))].sort():[]})).filter(x=>x.v).sort((p,q)=>p.v.pct-q.v.pct).slice(0,5)};
- const tb5=(el,arr,nm)=>{$(el).innerHTML=`<thead><tr><th>${nm}</th><th>Production Qty</th><th>UPH</th><th>HS ST</th></tr></thead><tbody>`+(arr.length?arr.map(x=>`<tr><td>${esc(String(x.k))}</td><td>${f0(x.v.q)}</td><td>${f0(x.v.uph)}</td><td class="pct ${cls(x.v.pct)}">${Math.round(x.v.pct*100)}%</td></tr>`).join(""):'<tr><td colspan="4">No Data</td></tr>')+"</tbody>"};
+ const tb5=(el,arr,nm)=>{$(el).innerHTML=`<thead><tr><th>${nm}</th><th>Production Qty</th><th>UPH</th><th>ST Efficiency</th></tr></thead><tbody>`+(arr.length?arr.map(x=>`<tr><td>${esc(String(x.k))}</td><td>${f0(x.v.q)}</td><td>${f0(x.v.uph)}</td><td class="pct ${cls(x.v.pct)}">${Math.round(x.v.pct*100)}%</td></tr>`).join(""):'<tr><td colspan="4">No Data</td></tr>')+"</tbody>"};
  $("tA").innerHTML=rk(t5("A","model"));$("tC").innerHTML=rk(t5("C","model"));$("lA").innerHTML=tl(t5("A","line"));$("lC").innerHTML=tl(t5("C","line"));
- {const gi=P.map((p,i)=>p.g==KP?i:-1).filter(i=>i>=0),cp=P[gi[gi.length-1]],pp=P[gi[gi.length-2]]||{l:"",t:()=>false},sr=rows.filter(r=>!sh||r.shift==sh),ag=p=>agg(sr.filter(p.t)),a=ag(cp),b=ag(pp),ser=gi.map(i=>ag(P[i]));
+ {const gi=P.map((p,i)=>p.g==KP?i:-1).filter(i=>i>=0),cp=P[gi[gi.length-1]],sr=rows.filter(r=>!sh||r.shift==sh),ag=p=>agg(sr.filter(p.t)),a=ag(cp),ser=gi.map(i=>ag(P[i]));
+ let pp=P[gi[gi.length-2]],b=pp?ag(pp):null;
+ if(KP==="Day"&&a){
+  // Search all earlier operating days, independent of the six-day chart window.
+  const matches=r=>(!sh||r.shift===sh)&&(!ln||r.line===ln)&&(!md||r.model===md)&&r.wt>0&&r.ql>0;
+  let prior="";
+  for(const r of db)if(r.date<ref&&r.date>prior&&matches(r))prior=r.date;
+  b=prior?agg(db.filter(r=>r.date===prior&&matches(r))):null;
+  if(b){
+   const options={timeZone:"UTC",day:"2-digit",month:lang==="vi"?"2-digit":"short"};
+   if(prior.slice(0,4)!==ref.slice(0,4))options.year="numeric";
+   pp={l:new Intl.DateTimeFormat(localeForReport(),options).format(new Date(prior+"T00:00:00Z"))};
+  }
+ }
  const spk=v=>{const nn=v.filter(x=>x!=null);if(nn.length<2)return"";const mn=Math.min(...nn),rg=(Math.max(...nn)-mn)||1,n=v.length-1||1;return `<svg viewBox="0 0 100 28" preserveAspectRatio="none"><polyline fill="none" stroke="#38e0ff" stroke-width="2" points="${v.map((x,i)=>x==null?"":(i*100/n).toFixed(1)+","+(26-(x-mn)/rg*24).toFixed(1)).filter(Boolean).join(" ")}"/></svg>`};
- const dt=(x,z,pc)=>{if(x==null||!z)return"";const d=pc=="ea"?(x-z):pc?(x-z)*100:(x-z)/z*100;return `<small class="${d>=0?"up":"dn"}">${d>=0?"▲":"▼"} ${pc=="ea"?f0(Math.abs(d))+" EA":Math.abs(d).toFixed(1)+"%"} vs ${pp.l}</small>`};
+ const dt=(x,z,pc)=>{if(x==null||z==null)return"";const d=pc=="ea"?(x-z):pc?(x-z)*100:(x-z)/z*100;return `<small class="${d>=0?"up":"dn"}">${d>=0?"▲":"▼"} ${pc=="ea"?f0(Math.abs(d))+" EA":Math.abs(d).toFixed(1)+"%"} vs ${pp.l}</small>`};
  const m=new Map();sr.filter(cp.t).forEach(r=>{(m.get(r.line)||m.set(r.line,[]).get(r.line)).push(r)});const LL=[...m.values()].map(agg).filter(Boolean),lo=LL.filter(x=>x.pct<.8).length,nl=LL.length;
- const K=[["Total Production",a?f0(a.q):"–",dt(a&&a.q,b&&b.q,"ea"),spk(ser.map(s=>s?s.q:null))],["Average UPH",a?f0(a.uph):"–",dt(a&&a.uph,b&&b.uph,"ea"),spk(ser.map(s=>s?s.uph:null))],["Performance (HS ST)",a?Math.round(a.pct*100)+"%":"–",dt(a&&a.pct,b&&b.pct,1),spk(ser.map(s=>s?s.pct:null))],["Lines With Low HS (<80%) / Operating Lines",lo+" / "+nl,`<small class="${lo?"dn":"up"}">${nl?Math.round(lo/nl*100):0}% of lines need improvement</small>`,""]];
- $("kp").innerHTML=K.map(k=>`<div class="kc"><span>${k[0]}</span><b class="${k[0]==="Performance (HS ST)"&&parseFloat(k[1])>=80?"ok":""}">${k[1]}</b>${k[2]}${k[3]}</div>`).join("");
+ const K=[["Total Production",a?f0(a.q):"–",dt(a&&a.q,b&&b.q,"ea"),spk(ser.map(s=>s?s.q:null))],["Average UPH",a?f0(a.uph):"–",dt(a&&a.uph,b&&b.uph,"ea"),spk(ser.map(s=>s?s.uph:null))],["ST efficiency",a?Math.round(a.pct*100)+"%":"–",dt(a&&a.pct,b&&b.pct,1),spk(ser.map(s=>s?s.pct:null))],["Lines With Low HS (<80%) / Operating Lines",lo+" / "+nl,`<small class="${lo?"dn":"up"}">${nl?Math.round(lo/nl*100):0}% of lines need improvement</small>`,""]];
+ $("kp").innerHTML=K.map(k=>`<div class="kc"><span>${k[0]}</span><b class="${k[0]==="ST efficiency"&&parseFloat(k[1])>=80?"ok":""}">${k[1]}</b>${k[2]}${k[3]}</div>`).join("");
  $("kcap").textContent=KN[KP]+" "+cp.l+" · Shift: "+(sh||"All");document.querySelectorAll(".pc").forEach(s=>s.textContent="· "+$("kcap").textContent);
  document.querySelectorAll("#kseg button").forEach(b=>b.classList.toggle("on",b.dataset.kp==KP));document.querySelectorAll("#cseg button").forEach(b=>b.classList.toggle("on",b.dataset.ca==sh))}
 {const li=g=>{let k=-1;P.forEach((p,i)=>{if(p.g==g)k=i});return P[k]},sm=(s,p)=>rows.filter(r=>r.shift==s&&p.t(r)).reduce((t,r)=>t+r.qty,0),blk=(t,p)=>{const qa=sm("A",p),qc=sm("C",p),s=qa+qc,pa=s?Math.round(qa/s*100):50;return`<div class="tb"><div class="tt">${t} · ${p.l}</div><div class="tn">${f0(s)}</div><div class="tr"><span class="a">Shift A: ${f0(qa)}</span><span class="c">Shift C: ${f0(qc)}</span></div><div class="sp2"><i class="a" style="width:${pa}%"></i><i class="c" style="width:${100-pa}%"></i></div></div>`};const ps=[["Day",li("Day")],["Week",li("Week")],["Month",li("Month")]],QQ=ps.map(([t,p])=>({A:sm("A",p),C:sm("C",p)}));
@@ -1250,7 +1297,7 @@ function dash2(){
   if(avg)body.push(`<tr class="travg"><td>Average</td>${rh(avg)}</tr>`)
  });
  const avg2=!sh&&shiftAverages.A&&shiftAverages.C?average([shiftAverages.A,shiftAverages.C]):null;
- $("gt").innerHTML="<thead><tr>"+nm.map(n=>`<th>${n}</th>`).join("")+"<th>Q’ty SX</th><th>W/T</th><th>UPH</th><th>UPH ST</th><th>HS ST</th></tr></thead><tbody>"+body.join("")+(avg2?`<tr class="tr9"><td colspan="${nm.length}"><b>AVERAGE<br>(A&amp;C)</b></td>`+rh(avg2)+"</tr>":"")+"</tbody>"}
+ $("gt").innerHTML="<thead><tr>"+nm.map(n=>`<th>${n}</th>`).join("")+"<th>Q’ty SX</th><th>W/T</th><th>UPH</th><th>UPH ST</th><th>ST Efficiency</th></tr></thead><tbody>"+body.join("")+(avg2?`<tr class="tr9"><td colspan="${nm.length}"><b>AVERAGE<br>(A&amp;C)</b></td>`+rh(avg2)+"</tr>":"")+"</tbody>"}
 window.pick=i=>{const [shift,line]=RT[i].k;$("ss").value=shift;$("sl").value=line;dash()};
 const LBL1={id:"lbl",afterDatasetsDraw(c){const x=c.ctx,ds=c.data.datasets;x.save();x.font="bold 10px sans-serif";x.textAlign="center";x.textBaseline="middle";
  ds.forEach((d,i)=>{if(d.type=="bar")c.getDatasetMeta(i).data.forEach((p,j)=>{const v=d.data[j];if(v!=null&&!p.skip){x.fillStyle="#333";x.fillText(v,p.x,(p.y+p.base)/2)}})});
@@ -1362,7 +1409,7 @@ document.addEventListener("click",e=>{const k=e.target.closest("[data-kp]");if(k
 $("sw").innerHTML=[...Array(53)].map((_,i)=>`<option value="${i+1}">Week ${i+1}</option>`).join("");
 [["sy","y"],["sm","m"],["sw","w"]].forEach(([id,k])=>$(id).addEventListener("change",()=>{if($(id).value)setK(k,+$(id).value)}));
 function all(){lists();if(SEL.auto)selFromDate(curRef());syncInputs();dash();render();renderH();renderM();prev();syncInputs();if(!window._r){window._r=1;uiRestore()}}
-function prev(){const r=form();if(!r){$("prev").textContent="";return}const c=calc(r);$("prev").innerHTML=`<span>UPH: <b>${f0(c.u)}</b></span><span>HS ST: <b class="${cls(c.p)}">${Math.round(c.p*100)}%</b></span>`}
+function prev(){const r=form();if(!r){$("prev").textContent="";return}const c=calc(r);$("prev").innerHTML=`<span>UPH: <b>${f0(c.u)}</b></span><span>ST Efficiency: <b class="${cls(c.p)}">${Math.round(c.p*100)}%</b></span>`}
 function form(){const r={date:$("fd").value,shift:$("fs").value,line:$("fl").value.trim(),model:$("fm").value.trim().toUpperCase(),qty:+$("fq").value,wt:+$("fw").value,ql:+$("fn").value||1,st:+$("fu").value,note:$("fo").value.trim()};return r.date&&r.line&&r.model&&r.wt>0?r:null}
 $("sv").onclick=()=>{if(writing||conflict||!onlineView)return;const r=form();if(!r)return toast("Enter Day, Line, Model and W/T");
  if(/[<>"\x00-\x1f]/.test(r.line+r.model)||![r.wt,r.qty,r.st,r.ql].every(Number.isFinite))return toast("Kiểm tra tên line, model và số liệu");
@@ -1379,11 +1426,11 @@ function tab(t){document.querySelectorAll(".tab").forEach(x=>x.classList.toggle(
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>tab(b.dataset.t));
 async function saveFile(name,data){if(!dl){await dlBlob(name,new Blob([data]));return toast("File downloaded")}try{await dl.save({filename:name,data});toast("File saved")}catch(e){if(e.code!="declined")toast("Unable to download: "+(e.message||e.code))}}
 const xl=wb=>XLSX.write(wb,{type:"array",bookType:"xlsx"});
-$("xh").onclick=()=>{const rs=hist().map(r=>{const c=calc(r);return{"Day":r.date,"Week":"W"+iso(r.date)[1],"Shift":r.shift,"Line":r.line,"Model":r.model,"Production Qty":r.qty,"W/T":r.wt,"Line Qty":r.ql,"UPH":Math.round(c.u),"UPH ST":r.st,"HS ST":+(c.p*100).toFixed(0)/100,"Notes":r.note||""}});
+$("xh").onclick=()=>{const rs=hist().map(r=>{const c=calc(r);return{"Day":r.date,"Week":"W"+iso(r.date)[1],"Shift":r.shift,"Line":r.line,"Model":r.model,"Production Qty":r.qty,"W/T":r.wt,"Line Qty":r.ql,"UPH":Math.round(c.u),"UPH ST":r.st,"ST Efficiency":+(c.p*100).toFixed(0)/100,"Notes":r.note||""}});
  const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(rs),"History");saveFile("uph-f2-history.xlsx",xl(wb))};
 $("xr").onclick=()=>{const B=render(),rows=[["UPH F2 C/F GMES RESULTS · Reference "+B.ref],["Shift","Model","Line","Category",...B.P.map(p=>p.g+" "+p.l)]];
  const v=(x,k)=>!x?"":k=="q"?Math.round(x.q):k=="w"?+x.wt.toFixed(2):k=="n"?+x.ql.toFixed(1):k=="u"?Math.round(x.uph):+x.pct.toFixed(2);
- const MM=[["q","Production Qty"],["w","W/T"],["u","UPH"],["p","HS ST"]],TT=[["q","Production Qty"],["w","W/T"],["n","Line Qty"],["u","UPH"],["p","HS ST"]];
+ const MM=[["q","Production Qty"],["w","W/T"],["u","UPH"],["p","ST Efficiency"]],TT=[["q","Production Qty"],["w","W/T"],["n","Line Qty"],["u","UPH"],["p","ST Efficiency"]];
  B.groups.forEach(g=>{g.rows.forEach(r=>MM.forEach(([k,n])=>rows.push([g.sh,r.m,r.l,n,...r.c.map(x=>v(x,k))])));TT.forEach(([k,n])=>rows.push(["Total "+g.sh,"","",n,...g.tot.map(x=>v(x,k))]))});
  TT.forEach(([k,n])=>rows.push(["Total (A+C)","","",n,...B.all.map(x=>v(x,k))]));
  const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(rows),"Report");saveFile("uph-f2-report.xlsx",xl(wb))};
@@ -1437,10 +1484,10 @@ $("xh").onclick=()=>{if($("hv").value!="x")return xh0();const cols=xcolsAll(),ro
 function mrows(){const a=$("m1").value,b=$("m2").value,rs=db.filter(r=>(!a||r.date>=a)&&(!b||r.date<=b));
  return [...new Set(rs.map(r=>r.model))].sort().map(m=>{const q=rs.filter(r=>r.model==m);return[m,q.length,agg(q),agg(q.filter(r=>r.shift=="A")),agg(q.filter(r=>r.shift=="C"))]})}
 function renderM(){const c=(v,k)=>!v?"<td></td>":k=="p"?`<td class="pct ${cls(v.pct)}">${Math.round(v.pct*100)}%</td>`:`<td>${f0(v.uph)}</td>`;
- $("mt").innerHTML="<thead><tr><th>Model</th><th>Row Count</th><th>Production Qty</th><th>Overall UPH</th><th>Overall HS ST</th><th>Shift A UPH</th><th>Shift A HS ST</th><th>Shift C UPH</th><th>Shift C HS ST</th></tr></thead><tbody>"+mrows().map(([m,n,t,A,C])=>`<tr><td>${esc(m)}</td><td>${n}</td><td>${t?f0(t.q):""}</td>${c(t,"u")}${c(t,"p")}${c(A,"u")}${c(A,"p")}${c(C,"u")}${c(C,"p")}</tr>`).join("")+"</tbody>"}
+ $("mt").innerHTML="<thead><tr><th>Model</th><th>Row Count</th><th>Production Qty</th><th>Overall UPH</th><th>Overall ST Efficiency</th><th>Shift A UPH</th><th>Shift A ST Efficiency</th><th>Shift C UPH</th><th>Shift C ST Efficiency</th></tr></thead><tbody>"+mrows().map(([m,n,t,A,C])=>`<tr><td>${esc(m)}</td><td>${n}</td><td>${t?f0(t.q):""}</td>${c(t,"u")}${c(t,"p")}${c(A,"u")}${c(A,"p")}${c(C,"u")}${c(C,"p")}</tr>`).join("")+"</tbody>"}
 ["m1","m2"].forEach(i=>$(i).oninput=renderM);
 $("xm").onclick=()=>{const v=(x,k)=>x?(k=="p"?+x.pct.toFixed(2):Math.round(x.uph)):"";
- const rows=mrows().map(([m,n,t,A,C])=>({"Model":m,"Row Count":n,"Production Qty":t?Math.round(t.q):0,"Overall UPH":v(t),"Overall HS ST":v(t,"p"),"Shift A UPH":v(A),"Shift A HS ST":v(A,"p"),"Shift C UPH":v(C),"Shift C HS ST":v(C,"p")}));
+ const rows=mrows().map(([m,n,t,A,C])=>({"Model":m,"Row Count":n,"Production Qty":t?Math.round(t.q):0,"Overall UPH":v(t),"Overall ST Efficiency":v(t,"p"),"Shift A UPH":v(A),"Shift A ST Efficiency":v(A,"p"),"Shift C UPH":v(C),"Shift C ST Efficiency":v(C,"p")}));
  const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(rows),"By Model");saveFile("performance-by-model.xlsx",xl(wb))};
 renderM();
 $("fd").value=S(new Date());
