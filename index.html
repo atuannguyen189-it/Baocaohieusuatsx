@@ -527,7 +527,7 @@ body[data-theme=light] #siteClock{background:white}
 <div class="dc wf"><h4>TOP 5 LOWEST PERFORMANCE BY SHIFT</h4>
 <div class="t4"><div class="sec"><h5>BY MODEL · SHIFT A</h5><div id="tA"></div></div><div class="sec"><h5>BY MODEL · SHIFT C</h5><div id="tC"></div></div><div class="sec"><h5>BY LINE · SHIFT A</h5><div id="lA"></div></div><div class="sec"><h5>BY LINE · SHIFT C</h5><div id="lC"></div></div></div>
 <table style="display:none"><tbody id="hot"></tbody></table></div>
-<div class="dc wf"><h4>UPH &amp; ST Efficiency BY SHIFT · LINE</h4>
+<div class="dc wf"><h4>UPH &amp; ST EFFICIENCY BY SHIFT · LINE</h4>
 <div class="wrap"><table id="gt" class="gt2"></table></div></div>
 <div class="dc wf"><h4>ST Efficiency · Line × Month</h4><div class="wrap"><table id="hm"></table></div></div></div></section>
 <section id="rp" class="tab">
@@ -610,9 +610,9 @@ const VI={
  "The import file must contain these columns: Day, Shift, Line, Model, Production Qty, W/T, Line Qty, UPH ST (and Notes if available). Load Data automatically saves the shared report for all devices.":"File nhập cần có các cột: Day, Shift, Line, Model, Production Qty, W/T, Line Qty, UPH ST (và Ghi chú nếu có). Dữ liệu lưu trong trình duyệt này; hãy sao lưu JSON định kỳ.",
  "PERFORMANCE & UPH BY MODEL":"HIỆU SUẤT & UPH THEO MODEL","Export Excel":"Xuất Excel",
  "SELECT PERIOD":"CHỌN KỲ","Latest":"Mới nhất","Category":"Phân loại","Row Count":"Số dòng","Overall UPH":"UPH chung","Overall ST Efficiency":"HIỆU SUẤT ST chung","Shift A UPH":"UPH ca A","Shift A ST Efficiency":"HIỆU SUẤT ST ca A","Shift C UPH":"UPH ca C","Shift C ST Efficiency":"HIỆU SUẤT ST ca C",
- "Title":"Tiêu đề","Q’ty":"Q’ty","Average":"Trung bình","Total":"Tổng","Total (A+C)":"Tổng (A+C)","ST Efficiency AVG":"HIỆU SUẤT ST TB","Q’ty SX":"Q’ty SX","Q’ty line":"Q’ty line","YEAR":"NĂM",
+ "Title":"Tiêu đề","Q’ty":"Q’ty","Average":"Trung bình","Total":"Tổng","Total (A+C)":"Tổng (A+C)","Average ST Efficiency":"HIỆU SUẤT ST TRUNG BÌNH","Q’ty SX":"Q’ty SX","Q’ty line":"Q’ty line","YEAR":"NĂM",
  "Language":"Ngôn ngữ","All Valid Sheets (✓)":"Tất cả sheet hợp lệ (✓)","Manual Entry":"Nhập tay","Replace all data with the backup":"Thay toàn bộ dữ liệu bằng bản sao lưu","rows":"dòng",
- "Total Production":"Tổng sản lượng","Average UPH":"UPH trung bình","ST efficiency":"Hiệu suất ST","Lines With Low HS (<80%) / Operating Lines":"Line HS thấp (<80%) / Line vận hành",
+ "Total Production":"Tổng sản lượng","Average UPH":"UPH trung bình","ST efficiency":"Hiệu suất ST","Lines Below 80% Efficiency / Operating Lines":"Line có hiệu suất dưới 80% / Line vận hành",
  "Total A+C":"Tổng A+C","Sheet":"Sheet","UPH A":"UPH A","UPH C":"UPH C","ST% A":"ST% A","ST% C":"ST% C","UPH & ST EFFICIENCY BY MONTH":"UPH & HIỆU SUẤT ST THEO THÁNG","UPH & ST EFFICIENCY BY WEEK":"UPH & HIỆU SUẤT ST THEO TUẦN","UPH & ST EFFICIENCY BY DAY":"UPH & HIỆU SUẤT ST THEO NGÀY",
  "Capture library has not loaded":"Chưa tải được thư viện chụp ảnh","Capturing…":"Đang chụp…","Image copied – paste (Ctrl+V) into Word/Excel":"Đã sao chép ảnh – dán (Ctrl+V) vào Word/Excel","Copy failed; PNG downloaded":"Không sao chép được, đã tải ảnh PNG","Capture error:":"Lỗi chụp:",
  "Unable to save to browser":"Không lưu được vào trình duyệt","Unable to save theme preference":"Không thể lưu lựa chọn giao diện","Unable to read saved theme":"Không thể đọc giao diện đã lưu","Enter Day, Line, Model and W/T":"Điền đủ Day, Line, Model và W/T","Record updated":"Đã cập nhật","Record saved":"Đã lưu","Delete this record?":"Xóa bản ghi này?",
@@ -712,7 +712,7 @@ const KO={
  "Average": "평균",
  "Total": "합계",
  "Total (A+C)": "합계 (A+C)",
- "ST Efficiency AVG": "평균 ST 효율",
+ "Average ST Efficiency": "평균 ST 효율",
  "Q’ty SX": "생산량",
  "Q’ty line": "라인 수",
  "YEAR": "연도",
@@ -724,7 +724,7 @@ const KO={
  "Total Production": "총생산량",
  "Average UPH": "평균 UPH",
  "ST efficiency": "ST 효율",
- "Lines With Low HS (<80%) / Operating Lines": "저효율 라인 (80% 미만) / 가동 라인",
+ "Lines Below 80% Efficiency / Operating Lines": "저효율 라인 (80% 미만) / 가동 라인",
  "Total A+C": "A+C 합계",
  "Sheet": "시트",
  "UPH A": "A조 UPH",
@@ -1192,7 +1192,7 @@ function dash0(){
  },onClick:(e,el)=>{if(el.length){$("so").value=mA[el[0].index].m;dash()}}}});
  let h="<thead><tr><th>Line</th>"+[...Array(12)].map((_,i)=>`<th>T${i+1}</th>`).join("")+"</tr></thead><tbody>";
  lines.filter(l=>base.some(r=>r.line==l)).forEach(l=>{h+=`<tr><td>${l}</td>`+[...Array(12)].map((_,i)=>{const v=agg(base.filter(r=>r.line==l&&inP(r,y,i+1)));return v?`<td class="${rc(v.pct)}">${Math.round(v.pct*100)}%</td>`:"<td></td>"}).join("")+"</tr>"});
- {const tr=(t,f)=>`<tr class="tr9"><td>${t}</td>`+[...Array(12)].map((_,i)=>{const v=agg(base.filter(r=>inP(r,y,i+1)));return`<td>${v?f(v):"–"}</td>`}).join("")+"</tr>";  h+=tr(translateText("ST Efficiency AVG"),v=>meetsTarget(v.pct)?`<span class="ok">${Math.round(v.pct*100)}%</span>`:Math.round(v.pct*100)+"%")}
+ {const tr=(t,f)=>`<tr class="tr9"><td>${t}</td>`+[...Array(12)].map((_,i)=>{const v=agg(base.filter(r=>inP(r,y,i+1)));return`<td>${v?f(v):"–"}</td>`}).join("")+"</tr>";  h+=tr(translateText("Average ST Efficiency"),v=>meetsTarget(v.pct)?`<span class="ok">${Math.round(v.pct*100)}%</span>`:Math.round(v.pct*100)+"%")}
  $("hm").innerHTML=h+"</tbody>";
  $("hot").innerHTML=[...new Set(cur.map(r=>r.line+"|"+r.model))].map(k=>{const[l,m]=k.split("|");return{l,m,v:agg(cur.filter(r=>r.line==l&&r.model==m))}}).filter(x=>x.v).sort((p,q)=>p.v.pct-q.v.pct).slice(0,5).map(x=>`<tr><td>${x.l} · ${x.m}</td><td>${f0(x.v.uph)}</td><td class="pct ${cls(x.v.pct)}">${Math.round(x.v.pct*100)}%</td></tr>`).join("")}
 let RT=[];
@@ -1279,7 +1279,7 @@ function dash2(){
  const spk=v=>{const nn=v.filter(x=>x!=null);if(nn.length<2)return"";const mn=Math.min(...nn),rg=(Math.max(...nn)-mn)||1,n=v.length-1||1;return `<svg viewBox="0 0 100 28" preserveAspectRatio="none"><polyline fill="none" stroke="#38e0ff" stroke-width="2" points="${v.map((x,i)=>x==null?"":(i*100/n).toFixed(1)+","+(26-(x-mn)/rg*24).toFixed(1)).filter(Boolean).join(" ")}"/></svg>`};
  const dt=(x,z,pc)=>{if(x==null||z==null)return"";const d=pc=="ea"?(x-z):pc?(x-z)*100:(x-z)/z*100;return `<small class="${d>=0?"up":"dn"}">${d>=0?"▲":"▼"} ${pc=="ea"?f0(Math.abs(d))+" EA":Math.abs(d).toFixed(1)+"%"} vs ${pp.l}</small>`};
  const m=new Map();sr.filter(cp.t).forEach(r=>{(m.get(r.line)||m.set(r.line,[]).get(r.line)).push(r)});const LL=[...m.values()].map(agg).filter(Boolean),lo=LL.filter(x=>x.pct<.8).length,nl=LL.length;
- const K=[["Total Production",a?f0(a.q):"–",dt(a&&a.q,b&&b.q,"ea"),spk(ser.map(s=>s?s.q:null))],["Average UPH",a?f0(a.uph):"–",dt(a&&a.uph,b&&b.uph,"ea"),spk(ser.map(s=>s?s.uph:null))],["ST efficiency",a?Math.round(a.pct*100)+"%":"–",dt(a&&a.pct,b&&b.pct,1),spk(ser.map(s=>s?s.pct:null))],["Lines With Low HS (<80%) / Operating Lines",lo+" / "+nl,`<small class="${lo?"dn":"up"}">${nl?Math.round(lo/nl*100):0}% of lines need improvement</small>`,""]];
+ const K=[["Total Production",a?f0(a.q):"–",dt(a&&a.q,b&&b.q,"ea"),spk(ser.map(s=>s?s.q:null))],["Average UPH",a?f0(a.uph):"–",dt(a&&a.uph,b&&b.uph,"ea"),spk(ser.map(s=>s?s.uph:null))],["ST efficiency",a?Math.round(a.pct*100)+"%":"–",dt(a&&a.pct,b&&b.pct,1),spk(ser.map(s=>s?s.pct:null))],["Lines Below 80% Efficiency / Operating Lines",lo+" / "+nl,`<small class="${lo?"dn":"up"}">${nl?Math.round(lo/nl*100):0}% of lines need improvement</small>`,""]];
  $("kp").innerHTML=K.map(k=>`<div class="kc"><span>${k[0]}</span><b class="${k[0]==="ST efficiency"&&parseFloat(k[1])>=80?"ok":""}">${k[1]}</b>${k[2]}${k[3]}</div>`).join("");
  $("kcap").textContent=KN[KP]+" "+cp.l+" · Shift: "+(sh||"All");document.querySelectorAll(".pc").forEach(s=>s.textContent="· "+$("kcap").textContent);
  document.querySelectorAll("#kseg button").forEach(b=>b.classList.toggle("on",b.dataset.kp==KP));document.querySelectorAll("#cseg button").forEach(b=>b.classList.toggle("on",b.dataset.ca==sh))}
