@@ -501,11 +501,61 @@ body[data-theme=light] #siteClock{background:white}
 #clockDate{font-size:15px;font-weight:600}
 @media(max-width:1100px){#siteClock{margin:8px 0 0;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:5px 12px;padding:6px}#clockTime{font-size:24px}#clockDate{font-size:13px}}
 @media print{#siteClock{display:none}}
+#appearance{width:min(420px,96vw);max-height:94dvh;margin:auto 2vw auto auto;padding:0;background:#242424;color:var(--tx);border:1px solid var(--bd);border-radius:18px;box-shadow:0 14px 60px #0005;overflow:auto}
+body[data-theme=light] #appearance{background:#fff}
+#appearance::backdrop{background:#0002}
+#appearance [hidden]{display:none!important}
+.prefHead,.prefFoot{position:sticky;background:inherit;padding:14px 18px;z-index:2}
+.prefHead{top:0;border-bottom:1px solid var(--ln);justify-content:space-between}
+.prefHead h2{font-size:19px;margin:0}
+.prefFoot{bottom:0;border-top:1px solid var(--ln);justify-content:flex-end}
+.prefBody{padding:0 18px 12px}
+.prefBody p{line-height:1.5;font-size:13px}
+#appearance label{display:block;flex:1;min-width:0;font-size:13px;font-weight:600;margin:8px 0;color:var(--tx)}
+#appearance :is(input,select){min-width:0;width:100%;margin:5px 0;font-size:14px;accent-color:var(--highlight)}
+#appearance input[type=range]{display:block;padding:0}
+#appearance output{float:right;color:var(--highlight)}
+#appearance button{white-space:normal}
+#prefStatus{color:var(--mu);font-size:13px;margin-top:8px}
+#wallPreview{height:84px;border-radius:10px;background:center/cover;margin:10px 0}
+#wallpaper{position:fixed;inset:-24px;background:center/cover no-repeat;pointer-events:none;z-index:-1}
+body.hasWall{isolation:isolate}
+body.hasWall header.top{background:var(--panel-base);border-radius:12px;padding:10px 14px}
+body[data-theme=light]{--panel-base:#fff}
+body[data-theme=dark]{--panel-base:#292929}
+#appearance .prefRow{margin:16px 0;flex-wrap:wrap}
+#appearance .prefRow button{flex:1;justify-content:center;min-height:42px}
+#appearance button[aria-pressed=true]{outline:2px solid var(--highlight);outline-offset:1px}
+#appearance #removePhoto:enabled{color:var(--bad)}
+#appearance #removePhoto:disabled{cursor:default;opacity:.45}
+#appearance #wallPreview{height:130px}
+#prefOpen{padding:8px 10px}
+#prefOpen svg{width:19px;height:19px}
+@media print{#wallpaper,#appearance,#prefOpen{display:none!important}}
+.prefHead,.prefFoot,.prefRow{display:flex;align-items:center;gap:10px}
 </style></head><body class="lockedFront">
+<div id="wallpaper" hidden aria-hidden="true"></div>
+<dialog id="appearance" aria-labelledby="appearanceTitle">
+ <div class="prefHead"><h2 id="appearanceTitle" data-msg="title"></h2><button id="prefClose" class="b g" aria-label="Close">✕</button></div>
+ <div class="prefBody">
+ <div class="prefRow"><button id="prefLight" class="b g" data-msg="light"></button><button id="prefDark" class="b g" data-msg="dark"></button></div>
+ <h3 data-msg="wall"></h3>
+ <p data-msg="hint"></p>
+ <div id="wallPreview" hidden></div>
+ <div class="prefRow"><button class="b g" id="pickPhoto" data-msg="file"></button><button class="b g" id="removePhoto" data-msg="remove"></button></div>
+ <input id="prefFile" type="file" accept="image/jpeg,image/png,image/webp,image/avif" hidden>
+ <div id="imageGroup" hidden>
+ <label><span data-msg="brightness"></span><output id="brightValue"></output><input type="range" id="brightness" min="0" max="100"></label>
+ <label><span data-msg="blur"></span><output id="blurValue"></output><input type="range" id="blur" min="0" max="20"></label>
+ </div>
+ <div id="prefStatus" role="status"></div>
+ </div>
+ <div class="prefFoot"><button class="b g" id="prefCancel" data-msg="cancel"></button><button class="b" id="prefSave" data-msg="save"></button></div>
+</dialog>
 <aside class="side"><div class="sbrand"><span class="logo"><img id="sidebarLogo" alt="H&amp;S TECH logo"></span><div><b>H&amp;S TECH</b><small>PRODUCTION REPORT</small></div></div>
 <nav><button data-t="dk" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Dashboard</button><button data-t="rp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></svg>Report</button><button data-t="in"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>Data Entry</button><button data-t="hs"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>History &amp; Search</button><button data-t="db"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg>Data</button></nav>
 <button type="button" id="siteClock"><span id="zoneName"></span><strong id="clockTime"></strong><span id="clockDate"></span></button><div class="sprof"><span class="av">TH</span><div><b>A TUẤN INNOVATION</b><small>0969.846.222</small></div></div></aside>
-<div class="content"><header class="top"><div><h1>PRODUCTION REPORT <span class="fr">FRONT</span></h1><small>H&amp;S TECH · Production data by shift, line and model</small></div><div class="hr"><span class="lang-switch" aria-label="Language"><button type="button" id="langEn" aria-label="English" title="English"><svg viewBox="0 0 60 36" role="img" aria-label="United Kingdom flag"><path fill="#012169" d="M0 0h60v36H0z"/><path stroke="#fff" stroke-width="7" d="m0 0 60 36M60 0 0 36"/><path stroke="#c8102e" stroke-width="3" d="m0 0 60 36M60 0 0 36"/><path stroke="#fff" stroke-width="12" d="M30 0v36M0 18h60"/><path stroke="#c8102e" stroke-width="6" d="M30 0v36M0 18h60"/></svg><span>EN</span></button><button type="button" id="langVi" aria-label="Tiếng Việt" title="Tiếng Việt"><svg viewBox="0 0 60 36" role="img" aria-label="Vietnam flag"><path fill="#da251d" d="M0 0h60v36H0z"/><path fill="#ff0" d="m30 5 3.2 9.2 9.7.2-7.7 5.8 2.8 9.3-8-5.5-8 5.5 2.8-9.3-7.7-5.8 9.7-.2z"/></svg><span>VI</span></button><button type="button" id="langKo" aria-label="한국어" title="한국어"><svg viewBox="0 0 60 40" aria-hidden="true"><path fill="white" d="M0 0h60v40H0z"/><g transform="translate(30 20) rotate(33.69)"><circle r="10" fill="#cd2e3a"/><path fill="#0047a0" d="M-10 0a5 5 0 0 0 10 0a5 5 0 0 1 10 0a10 10 0 0 1-20 0"/><path stroke="#111" stroke-width="1.65" d="M-19 -5v10m2.5 -10v10m2.5 -10v10M14 -5v4.5m0 1v4.5M16.5 -5v4.5m0 1v4.5M19 -5v4.5m0 1v4.5"/><path transform="rotate(-67.38)" stroke="#111" stroke-width="1.65" d="M-19 -5v10m2.5 -10v4.5m0 1v4.5M-14 -5v10M14 -5v4.5m0 1v4.5M16.5 -5v10M19 -5v4.5m0 1v4.5"/></g></svg><span>KO</span></button></span><button class="b g" id="themeToggle" type="button" aria-label="Switch to light theme">☀️ Light</button><span id="cnt"></span><button class="b" id="svb"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg>Save</button></div></header>
+<div class="content"><header class="top"><div><h1>PRODUCTION REPORT <span class="fr">FRONT</span></h1><small>H&amp;S TECH · Production data by shift, line and model</small></div><div class="hr"><span class="lang-switch" aria-label="Language"><button type="button" id="langEn" aria-label="English" title="English"><svg viewBox="0 0 60 36" role="img" aria-label="United Kingdom flag"><path fill="#012169" d="M0 0h60v36H0z"/><path stroke="#fff" stroke-width="7" d="m0 0 60 36M60 0 0 36"/><path stroke="#c8102e" stroke-width="3" d="m0 0 60 36M60 0 0 36"/><path stroke="#fff" stroke-width="12" d="M30 0v36M0 18h60"/><path stroke="#c8102e" stroke-width="6" d="M30 0v36M0 18h60"/></svg><span>EN</span></button><button type="button" id="langVi" aria-label="Tiếng Việt" title="Tiếng Việt"><svg viewBox="0 0 60 36" role="img" aria-label="Vietnam flag"><path fill="#da251d" d="M0 0h60v36H0z"/><path fill="#ff0" d="m30 5 3.2 9.2 9.7.2-7.7 5.8 2.8 9.3-8-5.5-8 5.5 2.8-9.3-7.7-5.8 9.7-.2z"/></svg><span>VI</span></button><button type="button" id="langKo" aria-label="한국어" title="한국어"><svg viewBox="0 0 60 40" aria-hidden="true"><path fill="white" d="M0 0h60v40H0z"/><g transform="translate(30 20) rotate(33.69)"><circle r="10" fill="#cd2e3a"/><path fill="#0047a0" d="M-10 0a5 5 0 0 0 10 0a5 5 0 0 1 10 0a10 10 0 0 1-20 0"/><path stroke="#111" stroke-width="1.65" d="M-19 -5v10m2.5 -10v10m2.5 -10v10M14 -5v4.5m0 1v4.5M16.5 -5v4.5m0 1v4.5M19 -5v4.5m0 1v4.5"/><path transform="rotate(-67.38)" stroke="#111" stroke-width="1.65" d="M-19 -5v10m2.5 -10v4.5m0 1v4.5M-14 -5v10M14 -5v4.5m0 1v4.5M16.5 -5v10M19 -5v4.5m0 1v4.5"/></g></svg><span>KO</span></button></span><button type="button" class="b g" id="prefOpen" aria-haspopup="dialog" aria-controls="appearance"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4l.6 2.5 2 .9 2.2-1.2 2.8 3-1.3 2.2.7 1.7 2 .7v3.4l-2.4.6-.9 1.7 1 2-3 2.3-2-1.4-1.6.6-.5 2H10l-.6-2.3-1.9-.8-2.2 1.2-2.7-3 1.2-2.2-.8-1.8-2-.6V10l2.4-.7.9-1.8-1.1-2L6 3l2.1 1.3 1.4-.5z" transform="translate(1 1) scale(.91)"/><circle cx="12" cy="12" r="3.5"/></svg></button><button class="b g" id="themeToggle" type="button" aria-label="Switch to light theme">☀️ Light</button><span id="cnt"></span><button class="b" id="svb"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg>Save</button></div></header>
 <div id="frontSync" role="region" aria-label="Báo cáo chung FRONT">
  <span class="cloudLabel">FRONT · Báo cáo chung</span>
  <span id="syncStatus" role="status">Đang tải dữ liệu…</span>
@@ -840,7 +890,7 @@ function translateText(text){
 function translateNode(node){
  const raw=node.nodeValue;
  if(!raw||!raw.trim())return;
- const el=node.parentElement; if(!node.isConnected||el?.closest("#siteClock"))return;
+ const el=node.parentElement; if(!node.isConnected||el?.closest("#siteClock,#appearance"))return;
  if(el?.matches('#pv td[rowspan="4"],.rk span:nth-child(2),#gt tbody tr:not(.travg,.tr9) td,#hm tbody td:first-child'))return;
  if(!el||el.closest('script,style,svg,datalist,.lang-switch'))return;
  if(el.matches('option')&&el.value&&el.value!=="*"&&['sl','so','rm','shs'].includes(el.parentElement.id))return;
@@ -871,7 +921,7 @@ function configureClock(){
 $("siteClock").onclick=()=>{koreaTime=!koreaTime;configureClock()};
 setInterval(()=>{if(clockFormat&&!document.hidden)showTime()},1000);
 document.addEventListener("visibilitychange",()=>{if(clockFormat)showTime()});
-function applyLanguage(){
+function applyLanguage(){appearanceLabels();
  configureClock();
  document.documentElement.lang=lang;
  document.title=tr("H&S TECH · Production Report FRONT");
@@ -1491,6 +1541,111 @@ $("xm").onclick=()=>{const v=(x,k)=>x?(k=="p"?+x.pct.toFixed(2):Math.round(x.uph
  const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(rows),"By Model");saveFile("performance-by-model.xlsx",xl(wb))};
 renderM();
 $("fd").value=S(new Date());
+function appearanceLabels(){
+ const labels={
+ vi:["Cài đặt giao diện","Sáng","Tối","Hình nền tùy chọn","Ảnh chỉ lưu trong trình duyệt này. Xóa ảnh để dùng lại nền mặc định của chế độ đang chọn.","Chọn ảnh","Xóa hình nền","Độ sáng","Làm mờ","Hủy","Lưu","Đóng","Không đọc được ảnh. Hãy chọn ảnh JPG, PNG, WebP hoặc AVIF.","Không thể lưu hình nền trên thiết bị này.","Đã lưu giao diện"],
+ en:["Appearance","Light","Dark","Optional wallpaper","Images stay in this browser. Remove the image to restore the selected theme’s background.","Choose image","Remove wallpaper","Brightness","Blur","Cancel","Save","Close","Choose a valid JPG, PNG, WebP or AVIF image.","Unable to save wallpaper on this device.","Appearance saved"],
+ ko:["화면 설정","라이트 모드","다크 모드","배경 이미지 (선택)","이미지는 이 브라우저에만 저장됩니다. 이미지를 삭제하면 선택한 모드의 기본 배경으로 돌아갑니다.","이미지 선택","배경 삭제","밝기","흐림","취소","저장","닫기","JPG, PNG, WebP 또는 AVIF 이미지를 선택하세요.","이 기기에 배경을 저장할 수 없습니다.","화면 설정이 저장되었습니다"]
+ }[lang];
+ const words=Object.fromEntries("title light dark wall hint file remove brightness blur cancel save close invalid error saved".split(" ").map((k,i)=>[k,labels[i]]));
+ $("appearance").querySelectorAll("[data-msg]").forEach(e=>e.textContent=words[e.dataset.msg]);
+ $("prefOpen").title=words.title;
+ $("prefOpen").setAttribute("aria-label",words.title);
+ $("prefClose").setAttribute("aria-label",words.close);
+ return words;
+}
+function initAppearance(){
+ const panel=$("appearance"),wall=$("wallpaper"),preview=$("wallPreview"),file=$("prefFile");
+ let saved=null,draft=null,url="",startMode,writing=false,version=0,dirty=false;
+ function storage(action,value){
+  return new Promise((resolve,reject)=>{
+   const request=indexedDB.open("front-wallpaper-v1",1);
+   request.onupgradeneeded=()=>request.result.createObjectStore("preferences");
+   request.onerror=()=>reject(request.error);
+   request.onblocked=()=>reject(Error("blocked"));
+   request.onsuccess=()=>{
+    const db=request.result;
+    const tx=db.transaction("preferences",action==="get"?"readonly":"readwrite");
+    const store=tx.objectStore("preferences");
+    const op=action==="get"?store.get("background"):value?store.put(value,"background"):store.delete("background");
+    tx.oncomplete=()=>{db.close();resolve(op.result)};
+    tx.onabort=()=>{db.close();reject(tx.error)};
+   };
+  });
+ }
+ function effects(){
+  if(!draft)return;
+  $("brightValue").textContent=draft.brightness+"%";
+  $("blurValue").textContent=draft.blur+"px";
+  wall.style.filter="brightness("+draft.brightness+"%) blur("+draft.blur+"px)";
+  preview.style.filter="brightness("+draft.brightness+"%) blur("+Math.min(4,draft.blur/4)+"px)";
+ }
+ function display(value){
+  draft=value?{...value}:null;
+  if(url)URL.revokeObjectURL(url);
+  url=draft?URL.createObjectURL(draft.image):"";
+  wall.style.backgroundImage=preview.style.backgroundImage=url?'url("'+url+'")':"none";
+  wall.hidden=preview.hidden=$("imageGroup").hidden=$("removePhoto").disabled=!draft;
+  document.body.classList.toggle("hasWall",!!draft);
+  if(draft){$("brightness").value=draft.brightness;$("blur").value=draft.blur;effects()}
+ }
+ function mode(theme){
+  if(document.body.dataset.theme!==theme){
+   setTheme(theme,false);
+   if(onlineView){dash();render()}
+  }
+  $("prefLight").setAttribute("aria-pressed",String(theme==="light"));
+  $("prefDark").setAttribute("aria-pressed",String(theme==="dark"));
+ }
+ const ready=storage("get").then(value=>{saved=value||null;display(saved)}).catch(()=>{});
+ $("prefOpen").onclick=async()=>{
+  await ready;
+  startMode=document.body.dataset.theme;version++;dirty=false;
+  appearanceLabels();mode(startMode);$("prefStatus").textContent="";
+  panel.showModal();
+ };
+ $("prefLight").onclick=()=>mode("light");
+ $("prefDark").onclick=()=>mode("dark");
+ $("pickPhoto").onclick=()=>file.click();
+ file.onchange=async()=>{
+  const image=file.files[0];file.value="";
+  if(!image)return;
+  const token=++version;
+  const src=URL.createObjectURL(image);
+  $("prefSave").disabled=true;
+  try{
+   if(!["image/jpeg","image/png","image/webp","image/avif"].includes(image.type))throw Error();
+   const test=new Image();test.src=src;await test.decode();
+   if(version!==token)return;
+   display({image,brightness:85,blur:0});dirty=true;$("prefStatus").textContent="";
+  }catch{if(version===token)$("prefStatus").textContent=appearanceLabels().invalid}
+  finally{URL.revokeObjectURL(src);if(version===token)$("prefSave").disabled=false}
+ };
+ $("removePhoto").onclick=()=>{version++;dirty=true;display(null);$("prefSave").disabled=false;$("prefStatus").textContent=""};
+ for(const key of ["brightness","blur"])$(key).oninput=()=>{
+  if(!draft)return;
+  draft[key]=Number($(key).value);dirty=true;effects();
+ };
+ function cancel(){
+  if(writing)return;
+  version++;$("prefSave").disabled=false;display(saved);mode(startMode);panel.close();
+ }
+ $("prefClose").onclick=$("prefCancel").onclick=cancel;
+ panel.oncancel=e=>{e.preventDefault();cancel()};
+ $("prefSave").onclick=async()=>{
+  if(writing)return;
+  writing=true;panel.inert=true;
+  try{
+   if(dirty)await storage("save",draft);
+   saved=draft?{...draft}:null;
+   setTheme(document.body.dataset.theme,true);
+   panel.close();toast(appearanceLabels().saved);
+  }catch{$("prefStatus").textContent=appearanceLabels().error}
+  finally{writing=false;panel.inert=false}
+ };
+}
+initAppearance();
+
 startFront();
 (async()=>{try{dl=await claude.use("downloads")}catch(e){dl=null}})();
 </script></body></html>
